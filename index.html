@@ -1,380 +1,129 @@
-{\rtf1\ansi\ansicpg1252\deff0{\fonttbl{\f0\fnil Helvetica;}{\f1\fmodern Courier;}}
-\pard\fs34 {\f0 <!DOCTYPE html>}\par
-\pard\fs34 {\f0 <html lang="ru">}\par
-\pard\fs34 {\f0 <head>}\par
-\pard\fs34 {\f0 <meta charset="UTF-8" />}\par
-\pard\fs34 {\f0 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />}\par
-\pard\fs34 {\f0 <title>\u1053?\u1072?\u1096?\u1072? \u1080?\u1089?\u1090?\u1086?\u1088?\u1080?\u1103? \u10084?\u-497?</title>}\par
-\pard\fs34 {\f0 <style>}\par
-\pard\fs34 {\f0 \{}\par
-\pard\fs34 {\f0 box-sizing: border-box;}\par
-\pard\fs34 {\f0 margin: 0;}\par
-\pard\fs34 {\f0 padding: 0;}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 body \{}\par
-\pard\fs34 {\f0 background: radial-gradient(circle at top, #240715 0%, #090205 100%);}\par
-\pard\fs34 {\f0 color: }{\f0 #ffe6f0}{\f0 ;}\par
-\pard\fs34 {\f0 font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;}\par
-\pard\fs34 {\f0 min-height: 100dvh;}\par
-\pard\fs34 {\f0 overflow-x: hidden;}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 #particles}{\f0  \{}\par
-\pard\fs34 {\f0 position: fixed;}\par
-\pard\fs34 {\f0 inset: 0;}\par
-\pard\fs34 {\f0 pointer-events: none;}\par
-\pard\fs34 {\f0 z-index: 1;}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 /* \u1057?\u1090?\u1072?\u1088?\u1090?\u1086?\u1074?\u1099?\u1081? \u1101?\u1082?\u1088?\u1072?\u1085? */}\par
-\pard\fs34 {\f0 #intro}{\f0  \{}\par
-\pard\fs34 {\f0 position: fixed;}\par
-\pard\fs34 {\f0 inset: 0;}\par
-\pard\fs34 {\f0 z-index: 10;}\par
-\pard\fs34 {\f0 background: radial-gradient(circle at center, #240715 0%, #090205 100%);}\par
-\pard\fs34 {\f0 display: flex;}\par
-\pard\fs34 {\f0 flex-direction: column;}\par
-\pard\fs34 {\f0 align-items: center;}\par
-\pard\fs34 {\f0 justify-content: center;}\par
-\pard\fs34 {\f0 text-align: center;}\par
-\pard\fs34 {\f0 padding: 24px;}\par
-\pard\fs34 {\f0 transition: opacity 0.8s ease, visibility 0.8s ease;}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 #intro}{\f0  h1 \{}\par
-\pard\fs34 {\f0 font-size: 1.75rem;}\par
-\pard\fs34 {\f0 font-weight: 500;}\par
-\pard\fs34 {\f0 color: }{\f0 #ffd1e3}{\f0 ;}\par
-\pard\fs34 {\f0 text-shadow: 0 0 20px rgba(255, 77, 148, 0.6);}\par
-\pard\fs34 {\f0 margin-bottom: 12px;}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 #intro}{\f0  p \{}\par
-\pard\fs34 {\f0 font-size: 1rem;}\par
-\pard\fs34 {\f0 color: rgba(255, 194, 220, 0.75);}\par
-\pard\fs34 {\f0 max-width: 340px;}\par
-\pard\fs34 {\f0 margin-bottom: 30px;}\par
-\pard\fs34 {\f0 line-height: 1.5;}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 .glow-btn \{}\par
-\pard\fs34 {\f0 background: linear-gradient(135deg, }{\f0 #ff2a7a}{\f0 , }{\f0 #ff66a3}{\f0 );}\par
-\pard\fs34 {\f0 color: }{\f0 #fff}{\f0 ;}\par
-\pard\fs34 {\f0 border: none;}\par
-\pard\fs34 {\f0 padding: 15px 36px;}\par
-\pard\fs34 {\f0 font-size: 1.05rem;}\par
-\pard\fs34 {\f0 font-weight: 500;}\par
-\pard\fs34 {\f0 border-radius: 50px;}\par
-\pard\fs34 {\f0 cursor: pointer;}\par
-\pard\fs34 {\f0 box-shadow: 0 0 25px rgba(255, 42, 122, 0.65);}\par
-\pard\fs34 {\f0 transition: transform 0.2s ease, box-shadow 0.2s ease;}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 .glow-btn:hover \{}\par
-\pard\fs34 {\f0 transform: scale(1.05);}\par
-\pard\fs34 {\f0 box-shadow: 0 0 35px rgba(255, 42, 122, 0.9);}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 .glow-btn:active \{}\par
-\pard\fs34 {\f0 transform: scale(0.96);}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 /* \u1054?\u1089?\u1085?\u1086?\u1074?\u1085?\u1072?\u1103? \u1083?\u1077?\u1085?\u1090?\u1072? */}\par
-\pard\fs34 {\f0 #story}{\f0  \{}\par
-\pard\fs34 {\f0 position: relative;}\par
-\pard\fs34 {\f0 z-index: 2;}\par
-\pard\fs34 {\f0 max-width: 560px;}\par
-\pard\fs34 {\f0 margin: 0 auto;}\par
-\pard\fs34 {\f0 padding: 60px 20px 100px;}\par
-\pard\fs34 {\f0 display: none;}\par
-\pard\fs34 {\f0 opacity: 0;}\par
-\pard\fs34 {\f0 transition: opacity 1s ease;}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 .story-header \{}\par
-\pard\fs34 {\f0 text-align: center;}\par
-\pard\fs34 {\f0 margin-bottom: 50px;}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 .story-header h2 \{}\par
-\pard\fs34 {\f0 font-size: 1.8rem;}\par
-\pard\fs34 {\f0 color: }{\f0 #ffd6e7}{\f0 ;}\par
-\pard\fs34 {\f0 text-shadow: 0 0 15px rgba(255, 77, 148, 0.7);}\par
-\pard\fs34 {\f0 margin-bottom: 8px;}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 .story-header span \{}\par
-\pard\fs34 {\f0 font-size: 0.9rem;}\par
-\pard\fs34 {\f0 color: rgba(255, 194, 220, 0.65);}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 /* \u1042?\u1077?\u1088?\u1090?\u1080?\u1082?\u1072?\u1083?\u1100?\u1085?\u1072?\u1103? \u1083?\u1080?\u1085?\u1080?\u1103? \u1090?\u1072?\u1081?\u1084?\u1083?\u1072?\u1081?\u1085?\u1072? */}\par
-\pard\fs34 {\f0 .timeline \{}\par
-\pard\fs34 {\f0 position: relative;}\par
-\pard\fs34 {\f0 padding-left: 28px;}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 .timeline::before \{}\par
-\pard\fs34 {\f0 content: "";}\par
-\pard\fs34 {\f0 position: absolute;}\par
-\pard\fs34 {\f0 left: 7px;}\par
-\pard\fs34 {\f0 top: 8px;}\par
-\pard\fs34 {\f0 bottom: 8px;}\par
-\pard\fs34 {\f0 width: 2px;}\par
-\pard\fs34 {\f0 background: linear-gradient(to bottom, }{\f0 #ff2a7a}{\f0 , rgba(255, 42, 122, 0.15));}\par
-\pard\fs34 {\f0 box-shadow: 0 0 10px rgba(255, 42, 122, 0.6);}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 /* \u1050?\u1072?\u1088?\u1090?\u1086?\u1095?\u1082?\u1072? \u1084?\u1086?\u1084?\u1077?\u1085?\u1090?\u1072? */}\par
-\pard\fs34 {\f0 .moment \{}\par
-\pard\fs34 {\f0 position: relative;}\par
-\pard\fs34 {\f0 margin-bottom: 36px;}\par
-\pard\fs34 {\f0 background: rgba(255, 255, 255, 0.04);}\par
-\pard\fs34 {\f0 border: 1px solid rgba(255, 102, 163, 0.25);}\par
-\pard\fs34 {\f0 backdrop-filter: blur(10px);}\par
-\pard\fs34 {\f0 -webkit-backdrop-filter: blur(10px);}\par
-\pard\fs34 {\f0 border-radius: 20px;}\par
-\pard\fs34 {\f0 padding: 20px;}\par
-\pard\fs34 {\f0 box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);}\par
-\pard\fs34 {\f0 opacity: 0;}\par
-\pard\fs34 {\f0 transform: translateY(25px);}\par
-\pard\fs34 {\f0 transition: opacity 0.7s ease, transform 0.7s ease, border-color 0.3s ease;}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 .moment.visible \{}\par
-\pard\fs34 {\f0 opacity: 1;}\par
-\pard\fs34 {\f0 transform: translateY(0);}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 .moment:hover \{}\par
-\pard\fs34 {\f0 border-color: rgba(255, 102, 163, 0.65);}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 /* \u1057?\u1074?\u1077?\u1090?\u1103?\u1097?\u1072?\u1103?\u1089?\u1103? \u1090?\u1086?\u1095?\u1082?\u1072? \u1085?\u1072? \u1083?\u1080?\u1085?\u1080?\u1080? */}\par
-\pard\fs34 {\f0 .moment::before \{}\par
-\pard\fs34 {\f0 content: "";}\par
-\pard\fs34 {\f0 position: absolute;}\par
-\pard\fs34 {\f0 left: -26px;}\par
-\pard\fs34 {\f0 top: 24px;}\par
-\pard\fs34 {\f0 width: 12px;}\par
-\pard\fs34 {\f0 height: 12px;}\par
-\pard\fs34 {\f0 border-radius: 50%;}\par
-\pard\fs34 {\f0 background: }{\f0 #ff4d94}{\f0 ;}\par
-\pard\fs34 {\f0 box-shadow: 0 0 14px }{\f0 #ff2a7a}{\f0 , 0 0 4px }{\f0 #fff}{\f0 ;}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 .moment-date \{}\par
-\pard\fs34 {\f0 display: inline-block;}\par
-\pard\fs34 {\f0 font-size: 0.8rem;}\par
-\pard\fs34 {\f0 font-weight: 600;}\par
-\pard\fs34 {\f0 letter-spacing: 0.5px;}\par
-\pard\fs34 {\f0 color: }{\f0 #ff80b3}{\f0 ;}\par
-\pard\fs34 {\f0 background: rgba(255, 42, 122, 0.15);}\par
-\pard\fs34 {\f0 padding: 4px 12px;}\par
-\pard\fs34 {\f0 border-radius: 20px;}\par
-\pard\fs34 {\f0 margin-bottom: 10px;}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 .moment-title \{}\par
-\pard\fs34 {\f0 font-size: 1.2rem;}\par
-\pard\fs34 {\f0 font-weight: 600;}\par
-\pard\fs34 {\f0 color: }{\f0 #fff}{\f0 ;}\par
-\pard\fs34 {\f0 margin-bottom: 8px;}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 .moment-text \{}\par
-\pard\fs34 {\f0 font-size: 0.95rem;}\par
-\pard\fs34 {\f0 line-height: 1.55;}\par
-\pard\fs34 {\f0 color: rgba(255, 230, 240, 0.85);}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 .moment-photo \{}\par
-\pard\fs34 {\f0 width: 100%;}\par
-\pard\fs34 {\f0 border-radius: 14px;}\par
-\pard\fs34 {\f0 margin-top: 14px;}\par
-\pard\fs34 {\f0 display: block;}\par
-\pard\fs34 {\f0 object-fit: cover;}\par
-\pard\fs34 {\f0 max-height: 280px;}\par
-\pard\fs34 {\f0 border: 1px solid rgba(255, 194, 220, 0.2);}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 /* \u1060?\u1080?\u1085?\u1072?\u1083?\u1100?\u1085?\u1099?\u1081? \u1073?\u1083?\u1086?\u1082? */}\par
-\pard\fs34 {\f0 .finale \{}\par
-\pard\fs34 {\f0 text-align: center;}\par
-\pard\fs34 {\f0 margin-top: 50px;}\par
-\pard\fs34 {\f0 padding: 30px 20px;}\par
-\pard\fs34 {\f0 background: radial-gradient(circle, rgba(255, 42, 122, 0.18) 0%, transparent 75%);}\par
-\pard\fs34 {\f0 border-radius: 24px;}\par
-\pard\fs34 {\f0 opacity: 0;}\par
-\pard\fs34 {\f0 transform: translateY(20px);}\par
-\pard\fs34 {\f0 transition: opacity 0.8s ease, transform 0.8s ease;}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 .finale.visible \{}\par
-\pard\fs34 {\f0 opacity: 1;}\par
-\pard\fs34 {\f0 transform: translateY(0);}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 .finale h3 \{}\par
-\pard\fs34 {\f0 font-size: 1.45rem;}\par
-\pard\fs34 {\f0 color: }{\f0 #ffd6e7}{\f0 ;}\par
-\pard\fs34 {\f0 margin-bottom: 12px;}\par
-\pard\fs34 {\f0 text-shadow: 0 0 15px rgba(255, 77, 148, 0.8);}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 .finale p \{}\par
-\pard\fs34 {\f0 font-size: 0.98rem;}\par
-\pard\fs34 {\f0 color: rgba(255, 230, 240, 0.8);}\par
-\pard\fs34 {\f0 margin-bottom: 24px;}\par
-\pard\fs34 {\f0 line-height: 1.5;}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 {\f0 </style>}\par
-\pard\fs34 {\f0 </head>}\par
-\pard\fs34 {\f0 <body>}\par
-\pard\fs34 {\f0 <canvas id="particles"></canvas>}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 <!-- \u1057?\u1090?\u1072?\u1088?\u1090?\u1086?\u1074?\u1099?\u1081? \u1101?\u1082?\u1088?\u1072?\u1085? -->}\par
-\pard\fs34 {\f0 <div id="intro">}\par
-\pard\fs34 {\f0 <h1>\u1050?\u1072?\u1090?\u1103?, \u1087?\u1086?\u1084?\u1085?\u1080?\u1096?\u1100?, \u1082?\u1072?\u1082? \u1074?\u1089?\u1105? \u1085?\u1072?\u1095?\u1080?\u1085?\u1072?\u1083?\u1086?\u1089?\u1100??</h1>}\par
-\pard\fs34 {\f0 <p>\u1071? \u1089?\u1086?\u1073?\u1088?\u1072?\u1083? \u1079?\u1076?\u1077?\u1089?\u1100? \u1084?\u1086?\u1084?\u1077?\u1085?\u1090?\u1099?, \u1082?\u1086?\u1090?\u1086?\u1088?\u1099?\u1077? \u1076?\u1077?\u1083?\u1072?\u1102?\u1090? \u1084?\u1077?\u1085?\u1103? \u1089?\u1095?\u1072?\u1089?\u1090?\u1083?\u1080?\u1074?\u1099?\u1084? \u1082?\u1072?\u1078?\u1076?\u1099?\u1081? \u1088?\u1072?\u1079?, \u1082?\u1086?\u1075?\u1076?\u1072? \u1103? \u1086? \u1085?\u1080?\u1093? \u1076?\u1091?\u1084?\u1072?\u1102?.</p>}\par
-\pard\fs34 {\f0 <button class="glow-btn" id="startBtn">\u1054?\u1090?\u1082?\u1088?\u1099?\u1090?\u1100? \u1074?\u1086?\u1089?\u1087?\u1086?\u1084?\u1080?\u1085?\u1072?\u1085?\u1080?\u1103? \u10024?</button>}\par
-\pard\fs34 {\f0 </div>}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 <!-- \u1054?\u1089?\u1085?\u1086?\u1074?\u1085?\u1072?\u1103? \u1083?\u1077?\u1085?\u1090?\u1072? -->}\par
-\pard\fs34 {\f0 <main id="story">}\par
-\pard\fs34 {\f0 <div class="story-header">}\par
-\pard\fs34 {\f0 <h2>\u1053?\u1072?\u1096?\u1080? \u1084?\u1086?\u1084?\u1077?\u1085?\u1090?\u1099? \u10084?\u-497?</h2>}\par
-\pard\fs34 {\f0 <span>\u1051?\u1080?\u1089?\u1090?\u1072?\u1081? \u1074?\u1085?\u1080?\u1079?</span>}\par
-\pard\fs34 {\f0 </div>}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 <div class="timeline" id="timeline"></div>}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 <div class="finale" id="finale">}\par
-\pard\fs34 {\f0 <h3>\u1048? \u1101?\u1090?\u1086? \u1090?\u1086?\u1083?\u1100?\u1082?\u1086? \u1085?\u1072?\u1095?\u1072?\u1083?\u1086?...</h3>}\par
-\pard\fs34 {\f0 <p>\u1057?\u1087?\u1072?\u1089?\u1080?\u1073?\u1086? \u1079?\u1072? \u1082?\u1072?\u1078?\u1076?\u1099?\u1081? \u1076?\u1077?\u1085?\u1100?, \u1079?\u1072? \u1090?\u1074?\u1086?\u1102? \u1091?\u1083?\u1099?\u1073?\u1082?\u1091? \u1080? \u1079?\u1072? \u1090?\u1086?, \u1095?\u1090?\u1086? \u1090?\u1099? \u1088?\u1103?\u1076?\u1086?\u1084?. \u1051?\u1102?\u1073?\u1083?\u1102? \u1090?\u1077?\u1073?\u1103?!</p>}\par
-\pard\fs34 {\f0 <button class="glow-btn" id="burstBtn">\u1053?\u1072?\u1078?\u1084?\u1080?, \u1077?\u1089?\u1083?\u1080? \u1091?\u1083?\u1099?\u1073?\u1085?\u1091?\u1083?\u1072?\u1089?\u1100? \u10084?\u-497?</button>}\par
-\pard\fs34 {\f0 </div>}\par
-\pard\fs34 {\f0 </main>}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 <script>}\par
-\pard\fs34 {\f0 // ==========================================}\par
-\pard\fs34 {\f0 // \u1053?\u1040?\u1057?\u1058?\u1056?\u1054?\u1049?\u1050?\u1040? \u1042?\u1054?\u1057?\u1055?\u1054?\u1052?\u1048?\u1053?\u1040?\u1053?\u1048?\u1049? (\u1084?\u1077?\u1085?\u1103?\u1081? \u1090?\u1077?\u1082?\u1089?\u1090? \u1079?\u1076?\u1077?\u1089?\u1100?)}\par
-\pard\fs34 {\f0 // ==========================================}\par
-\pard\fs34 {\f0 const moments = [}\par
-\pard\fs34 {\f0 \{}\par
-\pard\fs34 {\f0 date: "\u1057?\u1072?\u1084?\u1086?\u1077? \u1085?\u1072?\u1095?\u1072?\u1083?\u1086?",}\par
-\pard\fs34 {\f0 title: "\u1053?\u1072?\u1096?\u1072? \u1087?\u1077?\u1088?\u1074?\u1072?\u1103? \u1074?\u1089?\u1090?\u1088?\u1077?\u1095?\u1072? \u10024?",}\par
-\pard\fs34 {\f0 text: "\u1058?\u1086?\u1090? \u1089?\u1072?\u1084?\u1099?\u1081? \u1076?\u1077?\u1085?\u1100?, \u1082?\u1086?\u1075?\u1076?\u1072? \u1074?\u1089?\u1105? \u1080?\u1079?\u1084?\u1077?\u1085?\u1080?\u1083?\u1086?\u1089?\u1100?. \u1044?\u1086? \u1089?\u1080?\u1093? \u1087?\u1086?\u1088? \u1087?\u1086?\u1084?\u1085?\u1102? \u1090?\u1074?\u1086?\u1080? \u1075?\u1083?\u1072?\u1079?\u1072? \u1080? \u1090?\u1086?, \u1082?\u1072?\u1082? \u1083?\u1077?\u1075?\u1082?\u1086? \u1085?\u1072?\u1084? \u1073?\u1099?\u1083?\u1086? \u1074?\u1084?\u1077?\u1089?\u1090?\u1077? \u1089? \u1087?\u1077?\u1088?\u1074?\u1099?\u1093? \u1084?\u1080?\u1085?\u1091?\u1090?.",}\par
-\pard\fs34 {\f0 photo: "" // \u1057?\u1102?\u1076?\u1072? \u1084?\u1086?\u1078?\u1085?\u1086? \u1074?\u1089?\u1090?\u1072?\u1074?\u1080?\u1090?\u1100? \u1080?\u1084?\u1103? \u1092?\u1072?\u1081?\u1083?\u1072? \u1092?\u1086?\u1090?\u1086? (\u1085?\u1072?\u1087?\u1088?\u1080?\u1084?\u1077?\u1088?, "photo1.jpg"), \u1077?\u1089?\u1083?\u1080? \u1079?\u1072?\u1075?\u1088?\u1091?\u1079?\u1080?\u1096?\u1100? \u1077?\u1075?\u1086? \u1074? \u1088?\u1077?\u1087?\u1086?\u1079?\u1080?\u1090?\u1086?\u1088?\u1080?\u1081?}\par
-\pard\fs34 {\f0 \},}\par
-\pard\fs34 {\f0 \{}\par
-\pard\fs34 {\f0 date: "\u1055?\u1077?\u1088?\u1074?\u1099?\u1077? \u1087?\u1088?\u1086?\u1075?\u1091?\u1083?\u1082?\u1080?",}\par
-\pard\fs34 {\f0 title: "\u1056?\u1072?\u1079?\u1075?\u1086?\u1074?\u1086?\u1088?\u1099? \u1086?\u1073?\u1086? \u1074?\u1089?\u1105?\u1084? \u1085?\u1072? \u1089?\u1074?\u1077?\u1090?\u1077? \u-10180?\u-8423?",}\par
-\pard\fs34 {\f0 text: "\u1050?\u1086?\u1075?\u1076?\u1072? \u1074?\u1088?\u1077?\u1084?\u1103? \u1083?\u1077?\u1090?\u1077?\u1083?\u1086? \u1085?\u1077?\u1079?\u1072?\u1084?\u1077?\u1090?\u1085?\u1086?, \u1080? \u1089?\u1086?\u1074?\u1089?\u1077?\u1084? \u1085?\u1077? \u1093?\u1086?\u1090?\u1077?\u1083?\u1086?\u1089?\u1100? \u1087?\u1088?\u1086?\u1097?\u1072?\u1090?\u1100?\u1089?\u1103?, \u1076?\u1072?\u1078?\u1077? \u1077?\u1089?\u1083?\u1080? \u1085?\u1072? \u1091?\u1083?\u1080?\u1094?\u1077? \u1073?\u1099?\u1083?\u1086? \u1087?\u1088?\u1086?\u1093?\u1083?\u1072?\u1076?\u1085?\u1086?.",}\par
-\pard\fs34 {\f0 photo: ""}\par
-\pard\fs34 {\f0 \},}\par
-\pard\fs34 {\f0 \{}\par
-\pard\fs34 {\f0 date: "\u1054?\u1089?\u1086?\u1073?\u1077?\u1085?\u1085?\u1099?\u1081? \u1076?\u1077?\u1085?\u1100?",}\par
-\pard\fs34 {\f0 title: "\u1058?\u1074?\u1086?\u1081? \u1089?\u1084?\u1077?\u1093? \u1080? \u1090?\u1105?\u1087?\u1083?\u1099?\u1077? \u1084?\u1086?\u1084?\u1077?\u1085?\u1090?\u1099? \u9749?",}\par
-\pard\fs34 {\f0 text: "\u1052?\u1086?\u1084?\u1077?\u1085?\u1090?\u1099?, \u1087?\u1086?\u1089?\u1083?\u1077? \u1082?\u1086?\u1090?\u1086?\u1088?\u1099?\u1093? \u1087?\u1086?\u1085?\u1080?\u1084?\u1072?\u1077?\u1096?\u1100?: \u1088?\u1103?\u1076?\u1086?\u1084? \u1080?\u1084?\u1077?\u1085?\u1085?\u1086? \u1090?\u1086?\u1090? \u1095?\u1077?\u1083?\u1086?\u1074?\u1077?\u1082?, \u1089? \u1082?\u1086?\u1090?\u1086?\u1088?\u1099?\u1084? \u1093?\u1086?\u1095?\u1077?\u1090?\u1089?\u1103? \u1076?\u1077?\u1083?\u1080?\u1090?\u1100? \u1074?\u1089?\u1105?.",}\par
-\pard\fs34 {\f0 photo: ""}\par
-\pard\fs34 {\f0 \},}\par
-\pard\fs34 {\f0 \{}\par
-\pard\fs34 {\f0 date: "\u1057?\u1077?\u1075?\u1086?\u1076?\u1085?\u1103?",}\par
-\pard\fs34 {\f0 title: "\u1050?\u1072?\u1078?\u1076?\u1099?\u1081? \u1076?\u1077?\u1085?\u1100? \u1089? \u1090?\u1086?\u1073?\u1086?\u1081? \u-10179?\u-9066?",}\par
-\pard\fs34 {\f0 text: "\u1044?\u1072?\u1078?\u1077? \u1089?\u1072?\u1084?\u1099?\u1077? \u1086?\u1073?\u1099?\u1095?\u1085?\u1099?\u1077? \u1076?\u1085?\u1080? \u1089?\u1090?\u1072?\u1085?\u1086?\u1074?\u1103?\u1090?\u1089?\u1103? \u1086?\u1089?\u1086?\u1073?\u1077?\u1085?\u1085?\u1099?\u1084?\u1080?, \u1087?\u1088?\u1086?\u1089?\u1090?\u1086? \u1087?\u1086?\u1090?\u1086?\u1084?\u1091? \u1095?\u1090?\u1086? \u1074? \u1085?\u1080?\u1093? \u1077?\u1089?\u1090?\u1100? \u1090?\u1099?.",}\par
-\pard\fs34 {\f0 photo: ""}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 {\f0 ];}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 // \u1054?\u1090?\u1088?\u1080?\u1089?\u1086?\u1074?\u1082?\u1072? \u1082?\u1072?\u1088?\u1090?\u1086?\u1095?\u1077?\u1082?}\par
-\pard\fs34 {\f0 const timelineEl = document.getElementById('timeline');}\par
-\pard\fs34 {\f0 moments.forEach(item => \{}\par
-\pard\fs34 {\f0 const card = document.createElement('div');}\par
-\pard\fs34 {\f0 card.className = 'moment';}\par
-\pard\fs34 {\f0 card.innerHTML = `}\par
-\pard\fs34 {\f0 <div class="moment-date">$\{}{\f0 item.date}{\f0 \}</div>}\par
-\pard\fs34 {\f0 <div class="moment-title">$\{item.title\}</div>}\par
-\pard\fs34 {\f0 <div class="moment-text">$\{item.text\}</div>}\par
-\pard\fs34 {\f0 $\{}{\f0 item.photo}{\f0  ? }{\f1 <img class="moment-photo" src="$\{item.photo\}" alt="$\{item.title\}">}{\f0  : ''\}}\par
-\pard\fs34 {\f0 `;}\par
-\pard\fs34 {\f0 timelineEl.appendChild(card);}\par
-\pard\fs34 {\f0 \});}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 // \u1040?\u1085?\u1080?\u1084?\u1072?\u1094?\u1080?\u1103? \u1087?\u1086?\u1103?\u1074?\u1083?\u1077?\u1085?\u1080?\u1103? \u1082?\u1072?\u1088?\u1090?\u1086?\u1095?\u1077?\u1082? \u1087?\u1088?\u1080? \u1087?\u1088?\u1086?\u1082?\u1088?\u1091?\u1090?\u1082?\u1077?}\par
-\pard\fs34 {\f0 const observer = new IntersectionObserver((entries) => \{}\par
-\pard\fs34 {\f0 entries.forEach(entry => \{}\par
-\pard\fs34 {\f0 if (entry.isIntersecting) \{}\par
-\pard\fs34 {\f0 entry.target.classList.add('visible');}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 {\f0 \});}\par
-\pard\fs34 {\f0 \}, \{ threshold: 0.15 \});}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 // \u1047?\u1072?\u1087?\u1091?\u1089?\u1082? \u1086?\u1090?\u1082?\u1088?\u1099?\u1090?\u1082?\u1080?}\par
-\pard\fs34 {\f0 const startBtn = document.getElementById('startBtn');}\par
-\pard\fs34 {\f0 const intro = document.getElementById('intro');}\par
-\pard\fs34 {\f0 const story = document.getElementById('story');}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 startBtn.addEventListener('click', () => \{}\par
-\pard\fs34 {\f0 spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 35);}\par
-\pard\fs34 {\f0 intro.style.opacity = '0';}\par
-\pard\fs34 {\f0 intro.style.visibility = 'hidden';}\par
-\pard\fs34 {\f0 story.style.display = 'block';}\par
-\pard\fs34 {\f0 setTimeout(() => \{}\par
-\pard\fs34 {\f0 story.style.opacity = '1';}\par
-\pard\fs34 {\f0 document.querySelectorAll('.moment, .finale').forEach(el => observer.observe(el));}\par
-\pard\fs34 {\f0 \}, 50);}\par
-\pard\fs34 {\f0 \});}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 // \u1057?\u1072?\u1083?\u1102?\u1090? \u1080?\u1079? \u1089?\u1077?\u1088?\u1076?\u1077?\u1095?\u1077?\u1082? \u1087?\u1086? \u1082?\u1085?\u1086?\u1087?\u1082?\u1077? \u1074? \u1082?\u1086?\u1085?\u1094?\u1077?}\par
-\pard\fs34 {\f0 document.getElementById('burstBtn').addEventListener('click', (e) => \{}\par
-\pard\fs34 {\f0 const rect = e.target.getBoundingClientRect();}\par
-\pard\fs34 {\f0 spawnBurst(rect.left + rect.width / 2, }{\f0 rect.top}{\f0 , 45);}\par
-\pard\fs34 {\f0 \});}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 // \u1060?\u1086?\u1085? \u1089? \u1087?\u1072?\u1076?\u1072?\u1102?\u1097?\u1080?\u1084?\u1080? \u1083?\u1077?\u1087?\u1077?\u1089?\u1090?\u1082?\u1072?\u1084?\u1080? \u1080? \u1089?\u1077?\u1088?\u1076?\u1077?\u1095?\u1082?\u1072?\u1084?\u1080?}\par
-\pard\fs34 {\f0 const pCanvas = document.getElementById('particles');}\par
-\pard\fs34 {\f0 const pCtx = pCanvas.getContext('2d');}\par
-\pard\fs34 {\f0 let pw = pCanvas.width = window.innerWidth;}\par
-\pard\fs34 {\f0 let ph = pCanvas.height = window.innerHeight;}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 window.addEventListener('resize', () => \{}\par
-\pard\fs34 {\f0 pw = pCanvas.width = window.innerWidth;}\par
-\pard\fs34 {\f0 ph = pCanvas.height = window.innerHeight;}\par
-\pard\fs34 {\f0 \});}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 const flakes = [];}\par
-\pard\fs34 {\f0 for (let i = 0; i < 40; i++) \{}\par
-\pard\fs34 {\f0 flakes.push(\{}\par
-\pard\fs34 {\f0 x: Math.random() * pw,}\par
-\pard\fs34 {\f0 y: Math.random() * ph,}\par
-\pard\fs34 {\f0 r: 1.5 + Math.random() * 2.2,}\par
-\pard\fs34 {\f0 sy: 0.4 + Math.random() * 0.8,}\par
-\pard\fs34 {\f0 d: (Math.random() - 0.5) * 0.5,}\par
-\pard\fs34 {\f0 a: 0.25 + Math.random() * 0.6,}\par
-\pard\fs34 {\f0 isHeart: Math.random() > 0.65}\par
-\pard\fs34 {\f0 \});}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 const bursts = [];}\par
-\pard\fs34 {\f0 function spawnBurst(x, y, count) \{}\par
-\pard\fs34 {\f0 for (let i = 0; i < count; i++) \{}\par
-\pard\fs34 {\f0 const angle = Math.random() * Math.PI * 2;}\par
-\pard\fs34 {\f0 const speed = 2 + Math.random() * 6;}\par
-\pard\fs34 {\f0 bursts.push(\{}\par
-\pard\fs34 {\f0 x,}\par
-\pard\fs34 {\f0 y,}\par
-\pard\fs34 {\f0 vx: Math.cos(angle) * speed,}\par
-\pard\fs34 {\f0 vy: Math.sin(angle) * speed - 2,}\par
-\pard\fs34 {\f0 size: 8 + Math.random() * 10,}\par
-\pard\fs34 {\f0 alpha: 1}\par
-\pard\fs34 {\f0 \});}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 {\f0 \}}\par
-\pard\fs34 \par
-\pard\fs34 {\f0 function drawHeart(ctx, x, y, size) \{}\par
-\pard\fs34 {\f0 ctx.beginPath();}\par
-\pard\fs34 {\f0 const topCurveHeight = size * 0.3;}\par
-\pard\fs34 {\f0 ctx.moveTo(x, y + topCurveHeight);}\par
-\pard\fs34 {\f0 ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);}}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Наша история ❤️</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at top,#260716,#080205);color:#ffe6f0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
+#particles{position:fixed;inset:0;pointer-events:none;z-index:1}
+#intro{position:fixed;inset:0;z-index:10;background:radial-gradient(circle at center,#260716,#080205);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .7s ease,visibility .7s ease}
+#intro h1{font-size:1.7rem;color:#ffd1e3;text-shadow:0 0 20px rgba(255,77,148,.6);margin-bottom:12px}
+#intro p{font-size:1rem;color:rgba(255,194,220,.8);max-width:340px;margin-bottom:28px;line-height:1.5}
+.btn{background:linear-gradient(135deg,#ff2a7a,#ff66a3);color:#fff;border:none;padding:15px 34px;font-size:1.05rem;border-radius:50px;cursor:pointer;box-shadow:0 0 25px rgba(255,42,122,.65)}
+.btn:active{transform:scale(.96)}
+#story{position:relative;z-index:2;max-width:540px;margin:0 auto;padding:50px 20px 90px;display:none;opacity:0;transition:opacity .9s ease}
+.header{text-align:center;margin-bottom:44px}
+.header h2{font-size:1.75rem;color:#ffd6e7;text-shadow:0 0 15px rgba(255,77,148,.7);margin-bottom:6px}
+.header span{font-size:.9rem;color:rgba(255,194,220,.65)}
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,#ff2a7a,rgba(255,42,122,.15))}
+.moment{position:relative;margin-bottom:32px;background:rgba(255,255,255,.05);border:1px solid rgba(255,102,163,.3);border-radius:18px;padding:18px;opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.moment.show{opacity:1;transform:translateY(0)}
+.moment::before{content:"";position:absolute;left:-25px;top:22px;width:12px;height:12px;border-radius:50%;background:#ff4d94;box-shadow:0 0 12px #ff2a7a}
+.date{display:inline-block;font-size:.8rem;font-weight:600;color:#ff80b3;background:rgba(255,42,122,.18);padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.title{font-size:1.15rem;font-weight:600;color:#fff;margin-bottom:6px}
+.text{font-size:.95rem;line-height:1.5;color:rgba(255,230,240,.85)}
+.finale{text-align:center;margin-top:44px;padding:28px 18px;background:radial-gradient(circle,rgba(255,42,122,.2),transparent 75%);border-radius:22px;opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.finale.show{opacity:1;transform:translateY(0)}
+.finale h3{font-size:1.4rem;color:#ffd6e7;margin-bottom:10px}
+.finale p{font-size:.95rem;color:rgba(255,230,240,.85);margin-bottom:22px;line-height:1.5}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+
+<div id="intro">
+  <h1>Катя, помнишь, как всё начиналось?</h1>
+  <p>Я собрал здесь моменты, которые делают меня счастливым каждый раз, когда я о них думаю.</p>
+  <button class="btn" id="startBtn">Открыть воспоминания ✨</button>
+</div>
+
+<main id="story">
+  <div class="header">
+    <h2>Наши моменты ❤️</h2>
+    <span>Листай вниз</span>
+  </div>
+  <div class="timeline" id="timeline"></div>
+  <div class="finale" id="finale">
+    <h3>И это только начало...</h3>
+    <p>Спасибо за каждый день, за твою улыбку и за то, что ты рядом. Люблю тебя!</p>
+    <button class="btn" id="burstBtn">Нажми, если улыбнулась ❤️</button>
+  </div>
+</main>
+
+<script>
+var moments = [
+  { date: "Самое начало", title: "Наша первая встреча ✨", text: "Тот самый день, когда всё изменилось. До сих пор помню твои глаза и то, как легко нам было вместе с первых минут." },
+  { date: "Первые прогулки", title: "Разговоры обо всём на свете 🌙", text: "Когда время летело незаметно, и совсем не хотелось прощаться, даже если на улице было прохладно." },
+  { date: "Особенный день", title: "Твой смех и тёплые моменты ☕", text: "Моменты, после которых понимаешь: рядом именно тот человек, с которым хочется делить всё." },
+  { date: "Сегодня", title: "Каждый день с тобой 💖", text: "Даже самые обычные дни становятся особенными, просто потому что в них есть ты." }
+];
+
+var tl = document.getElementById('timeline');
+for (var i = 0; i < moments.length; i++) {
+  var d = document.createElement('div');
+  d.className = 'moment';
+  d.innerHTML = '<div class="date">' + moments[i].date + '</div><div class="title">' + moments[i].title + '</div><div class="text">' + moments[i].text + '</div>';
+  tl.appendChild(d);
+}
+
+function reveal() {
+  var items = document.querySelectorAll('.moment, .finale');
+  var h = window.innerHeight;
+  for (var i = 0; i < items.length; i++) {
+    if (items[i].getBoundingClientRect().top < h - 40) items[i].classList.add('show');
+  }
+}
+window.addEventListener('scroll', reveal);
+
+document.getElementById('startBtn').onclick = function() {
+  spawnBurst(innerWidth / 2, innerHeight / 2, 30);
+  var intro = document.getElementById('intro');
+  var story = document.getElementById('story');
+  intro.style.opacity = '0';
+  intro.style.visibility = 'hidden';
+  story.style.display = 'block';
+  setTimeout(function() { story.style.opacity = '1'; reveal(); }, 50);
+};
+
+document.getElementById('burstBtn').onclick = function(e) {
+  var r = e.target.getBoundingClientRect();
+  spawnBurst(r.left + r.width / 2, r.top, 40);
+};
+
+var c = document.getElementById('particles'), ctx = c.getContext('2d'), pw = c.width = innerWidth, ph = c.height = innerHeight;
+window.onresize = function() { pw = c.width = innerWidth; ph = c.height = innerHeight; };
+
+var flakes = [], bursts = [];
+for (var i = 0; i < 36; i++) flakes.push({ x: Math.random() * pw, y: Math.random() * ph, r: 1.5 + Math.random() * 2, sy: .4 + Math.random() * .8, d: (Math.random() - .5) * .5, a: .3 + Math.random() * .6 });
+
+function spawnBurst(x, y, n) {
+  for (var i = 0; i < n; i++) {
+    var a = Math.random() * Math.PI * 2, s = 2 + Math.random() * 6;
+    bursts.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 2, r: 4 + Math.random() * 4, a: 1 });
+  }
+}
+
+function anim() {
+  ctx.clearRect(0, 0, pw, ph);
+  for (var i = 0; i < flakes.length; i++) {
+    var f = flakes[i]; f.y += f.sy; f.x += f.d + Math.sin(f.y * .015) * .35;
+    if (f.y > ph + 10) { f.y = -10; f.x = Math.random() * pw; }
+    ctx.save(); ctx.globalAlpha = f.a; ctx.fillStyle = '#ff4d94'; ctx.beginPath();
+    ctx.ellipse(f.x, f.y, f.r * 1.7, f.r * .85, f.y * .03, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+  for (var i = bursts.length - 1; i >= 0; i--) {
+    var b = bursts[i]; b.x += b.vx; b.y += b.vy; b.vy += .12; b.a -= .02;
+    if (b.a <= 0) { bursts.splice(i, 1); continue; }
+    ctx.save(); ctx.globalAlpha = b.a; ctx.fillStyle = '#ff3385'; ctx.beginPath();
+    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+  requestAnimationFrame(anim);
+}
+anim();
+</script>
+</body>
+</html>
+
