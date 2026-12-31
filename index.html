@@ -192,23 +192,32 @@ html,body{height:100%;height:100dvh;overflow:hidden;background:#040d1a;color:#e6
   <div class="dog-playground" id="dogPlayground">
     <div class="dog-walker" id="dogWalker" title="Нажми на таксу">
       <div class="dog-bubble" id="dogBubble">Гав! Я слежу за ковриками 🐾</div>
-      <div class="dog-flip" id="dogFlip">
-        <div class="css-dog">
-          <div class="css-dog-inner">
-            <div class="dog-tail"></div>
-            <div class="dog-leg leg-b2"></div>
-            <div class="dog-leg leg-f2"></div>
-            <div class="dog-body"></div>
-            <div class="dog-collar"></div>
-            <div class="dog-leg leg-b1"></div>
-            <div class="dog-leg leg-f1"></div>
-            <div class="dog-head"><div class="dog-eye"></div></div>
-            <div class="dog-snout"><div class="dog-nose"></div></div>
-            <div class="dog-ear"></div>
-          </div>
-        </div>
+            <div class="dog-flip" id="dogFlip">
+        <svg viewBox="0 0 120 55" width="95" height="44" xmlns="http://w3.org" style="display:block;overflow:visible">
+          <!-- Хвост -->
+          <path d="M18 28 Q6 20 10 12" stroke="#d97706" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+          <!-- Задние лапы -->
+          <rect x="22" y="34" width="6" height="14" rx="3" fill="#92400e"/>
+          <rect x="29" y="35" width="6" height="14" rx="3" fill="#b45309"/>
+          <!-- Передние лапы -->
+          <rect x="68" y="34" width="6" height="14" rx="3" fill="#92400e"/>
+          <rect x="75" y="35" width="6" height="14" rx="3" fill="#b45309"/>
+          <!-- Длинное тело -->
+          <rect x="16" y="21" width="68" height="18" rx="9" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>
+          <!-- Голубой ошейник -->
+          <path d="M74 22 Q81 28 83 34" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <!-- Голова и мордочка -->
+          <circle cx="88" cy="20" r="11" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>
+          <ellipse cx="99" cy="22" rx="9" ry="6" fill="#f59e0b"/>
+          <circle cx="107" cy="20.5" r="2.5" fill="#0f172a"/>
+          <!-- Висячее ухо -->
+          <ellipse cx="82" cy="23" rx="4.5" ry="9" transform="rotate(14 82 23)" fill="#92400e"/>
+          <!-- Глаз -->
+          <circle cx="92" cy="17.5" r="2" fill="#0f172a"/>
+          <circle cx="92.7" cy="16.8" r="0.7" fill="#ffffff"/>
+        </svg>
       </div>
-    </div>
+
   </div>
 
   <div class="nav-bar">
