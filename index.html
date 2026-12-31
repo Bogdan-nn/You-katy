@@ -53,60 +53,78 @@ html,body{height:100%;height:100dvh;overflow:hidden;background:#040d1a;color:#e6
 .pill-btn:active{transform:scale(.94)}
 
 .stage{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:9}
-.card{width:100%;max-height:100%;overflow-y:auto;background:linear-gradient(155deg,rgba(255,255,255,.08),rgba(56,189,248,.04));backdrop-filter:blur(12px);border:1px solid rgba(125,211,252,.3);border-radius:22px;padding:14px 16px;box-shadow:0 12px 32px rgba(0,0,0,.38);animation:slideIn .3s ease}
+.card{width:100%;max-height:100%;overflow-y:auto;background:linear-gradient(155deg,rgba(255,255,255,.08),rgba(56,189,248,.04));backdrop-filter:blur(12px);border:1px solid rgba(125,211,252,.3);border-radius:22px;padding:13px 15px;box-shadow:0 12px 32px rgba(0,0,0,.38);animation:slideIn .3s ease}
 .card.finale-card{border-color:rgba(125,211,252,.55);background:linear-gradient(155deg,rgba(14,165,233,.2),rgba(255,255,255,.04));text-align:center}
 @keyframes slideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
-.chat-header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(125,211,252,.18);padding-bottom:8px;margin-bottom:10px}
-.chat-title{font-size:1.05rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:6px}
-.chat-date{font-size:.7rem;color:#7dd3fc;background:rgba(14,165,233,.2);padding:3px 9px;border-radius:12px}
+.chat-header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(125,211,252,.18);padding-bottom:7px;margin-bottom:9px}
+.chat-title{font-size:1.02rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:6px}
+.chat-date{font-size:.69rem;color:#7dd3fc;background:rgba(14,165,233,.2);padding:3px 9px;border-radius:12px}
 
-.chat-box{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
-.msg{max-width:85%;padding:9px 13px;border-radius:16px;font-size:.88rem;line-height:1.45;cursor:pointer;transition:transform .15s}
+.chat-box{display:flex;flex-direction:column;gap:7px;margin-bottom:9px}
+.msg{max-width:85%;padding:8px 12px;border-radius:15px;font-size:.86rem;line-height:1.42;cursor:pointer;transition:transform .15s}
 .msg:active{transform:scale(.97)}
 .msg-her{align-self:flex-start;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.15);border-bottom-left-radius:4px;color:#f0f9ff}
 .msg-me{align-self:flex-end;background:linear-gradient(135deg,#0284c7,#0ea5e9);border-bottom-right-radius:4px;color:#fff;box-shadow:0 4px 12px rgba(2,132,199,.3)}
-.msg-author{display:block;font-size:.68rem;font-weight:700;opacity:.75;margin-bottom:2px}
-.chat-note{font-size:.84rem;line-height:1.48;color:rgba(224,242,254,.85);background:rgba(4,16,32,.45);padding:9px 12px;border-radius:14px;border-left:3px solid #38bdf8;cursor:pointer}
+.msg-author{display:block;font-size:.66rem;font-weight:700;opacity:.75;margin-bottom:2px}
+.chat-note{font-size:.82rem;line-height:1.45;color:rgba(224,242,254,.85);background:rgba(4,16,32,.45);padding:8px 11px;border-radius:13px;border-left:3px solid #38bdf8;cursor:pointer}
 
-.finale-card .slide-text{margin-bottom:9px;font-size:.87rem;line-height:1.5}
-.finale-soul{background:rgba(2,132,199,.16);border:1px solid rgba(125,211,252,.35);border-radius:14px;padding:10px 12px;margin:8px 0 10px;font-size:.86rem;line-height:1.52;color:#f0f9ff}
-.farewell-line{font-weight:600;color:#bae6fd;margin:6px 0 10px;font-size:.87rem}
-.capsule-box{background:rgba(4,16,32,.55);border:1px dashed rgba(125,211,252,.45);border-radius:14px;padding:9px;margin-bottom:8px}
-.capsule-text{font-size:.82rem;color:#e0f2fe;min-height:32px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
-.capsule-btn,.env-btn{background:rgba(56,189,248,.22);border:1px solid rgba(125,211,252,.45);color:#fff;font-size:.78rem;font-weight:600;padding:7px 12px;border-radius:16px;cursor:pointer}
-.env-btn{width:100%;margin-bottom:8px}
-.env-letter{display:none;margin-bottom:10px;padding:10px;background:rgba(6,24,46,.85);border:1px solid rgba(125,211,252,.38);border-radius:12px;text-align:left;font-size:.82rem;line-height:1.48;color:#e0f2fe}
+.finale-card .slide-text{margin-bottom:8px;font-size:.85rem;line-height:1.48}
+.finale-soul{background:rgba(2,132,199,.16);border:1px solid rgba(125,211,252,.35);border-radius:13px;padding:9px 11px;margin:7px 0 9px;font-size:.84rem;line-height:1.48;color:#f0f9ff}
+.farewell-line{font-weight:600;color:#bae6fd;margin:5px 0 9px;font-size:.85rem}
+.capsule-box{background:rgba(4,16,32,.55);border:1px dashed rgba(125,211,252,.45);border-radius:13px;padding:8px;margin-bottom:7px}
+.capsule-text{font-size:.8rem;color:#e0f2fe;min-height:30px;display:flex;align-items:center;justify-content:center;margin-bottom:5px}
+.capsule-btn,.env-btn{background:rgba(56,189,248,.22);border:1px solid rgba(125,211,252,.45);color:#fff;font-size:.76rem;font-weight:600;padding:6px 11px;border-radius:15px;cursor:pointer}
+.env-btn{width:100%;margin-bottom:7px}
+.env-letter{display:none;margin-bottom:9px;padding:9px;background:rgba(6,24,46,.85);border:1px solid rgba(125,211,252,.38);border-radius:12px;text-align:left;font-size:.8rem;line-height:1.45;color:#e0f2fe}
 .env-letter.open{display:block}
 
-.controls-strip{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:6px;margin-bottom:4px;z-index:20;flex-shrink:0}
-.cmd-group,.treat-group{display:flex;gap:4px}
-.mini-btn{background:rgba(56,189,248,.15);border:1px solid rgba(125,211,252,.32);color:#e0f2fe;font-size:.72rem;padding:4px 8px;border-radius:12px;cursor:pointer}
+/* Шкала счастья таксы */
+.happy-bar-wrap{display:flex;align-items:center;gap:8px;margin-top:5px;padding:0 2px;flex-shrink:0}
+.happy-label{font-size:.68rem;color:#7dd3fc;white-space:nowrap;font-weight:600}
+.happy-track{flex:1;height:6px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden;border:1px solid rgba(125,211,252,.22)}
+.happy-fill{height:100%;width:20%;background:linear-gradient(90deg,#0284c7,#38bdf8,#bae6fd);border-radius:6px;transition:width .35s ease}
+.happy-pct{font-size:.68rem;color:#bae6fd;min-width:28px;text-align:right;font-weight:700}
+
+/* Панель команд и вкусняшек */
+.controls-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;margin-top:4px;margin-bottom:4px;z-index:20;flex-shrink:0}
+.cmd-group,.treat-group{display:flex;gap:3px}
+.mini-btn{background:rgba(56,189,248,.15);border:1px solid rgba(125,211,252,.32);color:#e0f2fe;font-size:.69rem;padding:4px 7px;border-radius:11px;cursor:pointer}
+.mini-btn:active{transform:scale(.94)}
 .mini-btn.active{background:#0284c7;border-color:#bae6fd;color:#fff;font-weight:600}
-.treat-item{background:rgba(14,165,233,.22);border:1px dashed rgba(125,211,252,.55);color:#fff;font-size:.74rem;padding:4px 8px;border-radius:12px;cursor:grab;touch-action:none}
+.treat-item{background:rgba(14,165,233,.22);border:1px dashed rgba(125,211,252,.55);color:#fff;font-size:.7rem;padding:4px 7px;border-radius:11px;cursor:grab;touch-action:none}
 #dragGhost{position:fixed;z-index:999;font-size:1.8rem;pointer-events:none;transform:translate(-50%,-50%) scale(1.2);display:none}
 
+/* Дорожка таксы, аксессуары и анимации */
 .dog-track{position:relative;width:100%;height:56px;min-height:56px;margin-bottom:6px;background:rgba(56,189,248,.06);border-bottom:1px dashed rgba(125,211,252,.28);border-radius:14px;flex-shrink:0;z-index:16}
 .dog-mover{position:absolute;bottom:2px;left:0;width:96px;height:46px;cursor:pointer;will-change:transform}
 .dog-flip{width:96px;height:46px;transition:transform .3s ease;transform-origin:center bottom}
-.dog-bob{animation:dogStep .42s infinite alternate ease-in-out;transition:transform .3s ease;transform-origin:center bottom}
+.dog-bob{position:relative;width:96px;height:46px;animation:dogStep .42s infinite alternate ease-in-out;transition:transform .3s ease;transform-origin:center bottom}
 .dog-mover.paused .dog-bob{animation:none}
 .dog-mover.pose-sit .dog-bob{transform:rotate(-16deg) translateY(-2px)}
 .dog-mover.pose-lie .dog-bob{transform:scaleY(0.72) translateY(10px)}
+.dog-mover.bark-jump .dog-bob{animation:barkJump .35s ease !important}
+.dog-mover.backflip .dog-bob{animation:doFlip .75s cubic-bezier(.34,1.56,.64,1) !important}
 @keyframes dogStep{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+@keyframes barkJump{0%,100%{transform:translateY(0)}45%{transform:translateY(-13px) rotate(-10deg)}}
+@keyframes doFlip{0%{transform:translateY(0) rotate(0deg)}45%{transform:translateY(-28px) rotate(-180deg)}100%{transform:translateY(0) rotate(-360deg)}}
+
+/* Аксессуары на голове таксы */
+.dog-acc{position:absolute;right:14px;top:-6px;font-size:1.05rem;pointer-events:none;transition:all .25s ease}
+.dog-acc.glasses{right:8px;top:7px;font-size:.92rem}
 
 .dog-heart{position:absolute;top:-20px;left:50%;transform:translateX(-50%) scale(0);font-size:1.3rem;opacity:0;pointer-events:none;transition:all .4s}
 .dog-mover.finale-love .dog-heart{opacity:1;transform:translateX(-50%) scale(1);animation:pulseHeart 1.1s infinite}
 @keyframes pulseHeart{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.25) translateY(-4px)}}
 
-.dog-bubble{position:absolute;bottom:52px;left:50%;transform:translateX(-50%) scale(.9);background:rgba(8,36,66,.96);border:1px solid rgba(125,211,252,.65);color:#f0f9ff;font-size:.74rem;line-height:1.3;padding:7px 10px;border-radius:12px;width:215px;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:25}
+.dog-bubble{position:absolute;bottom:52px;left:50%;transform:translateX(-50%) scale(.9);background:rgba(8,36,66,.96);border:1px solid rgba(125,211,252,.65);color:#f0f9ff;font-size:.73rem;line-height:1.3;padding:7px 10px;border-radius:12px;width:215px;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:25}
 .dog-bubble.show{opacity:1;transform:translateX(-50%) scale(1)}
 
 .nav-bar{display:flex;gap:10px;z-index:18;flex-shrink:0}
-.nav-btn{flex:1;background:rgba(255,255,255,.09);border:1px solid rgba(125,211,252,.3);color:#e0f2fe;padding:11px;border-radius:14px;font-size:.9rem;font-weight:500;cursor:pointer}
+.nav-btn{flex:1;background:rgba(255,255,255,.09);border:1px solid rgba(125,211,252,.3);color:#e0f2fe;padding:10px;border-radius:14px;font-size:.88rem;font-weight:500;cursor:pointer}
 .nav-btn.primary{background:linear-gradient(135deg,#0284c7,#38bdf8);border:none;color:#fff;font-weight:600}
 .nav-btn:disabled{opacity:.3;pointer-events:none}
-.hint{text-align:center;font-size:.66rem;color:rgba(186,230,253,.5);margin-top:4px;flex-shrink:0}
+.hint{text-align:center;font-size:.64rem;color:rgba(186,230,253,.5);margin-top:4px;flex-shrink:0}
 </style>
 </head>
 <body>
@@ -169,25 +187,36 @@ html,body{height:100%;height:100dvh;overflow:hidden;background:#040d1a;color:#e6
 
   <div class="stage" id="stage"></div>
 
+  <!-- Шкала счастья таксы -->
+  <div class="happy-bar-wrap">
+    <span class="happy-label">Счастье таксы 🩵</span>
+    <div class="happy-track"><div class="happy-fill" id="happyFill"></div></div>
+    <span class="happy-pct" id="happyPct">20%</span>
+  </div>
+
+  <!-- Команды, скин и перетаскиваемые вкусняшки -->
   <div class="controls-strip">
     <div class="cmd-group">
-      <button class="mini-btn active" data-pose="walk">🐾 Гулять</button>
+      <button class="mini-btn active" data-pose="walk">🐾</button>
       <button class="mini-btn" data-pose="sit">🐕 Сидеть</button>
       <button class="mini-btn" data-pose="lie">🛌 Лежать</button>
+      <button class="mini-btn" id="barkBtn">🗣️ Голос</button>
+      <button class="mini-btn" id="hatBtn">🎩</button>
     </div>
     <div class="treat-group">
-      <div class="treat-item" data-treat="juice" data-icon="🧃">🧃 Сок</div>
-      <div class="treat-item" data-treat="teos" data-icon="🥣">🥣 Teos</div>
-      <div class="treat-item" data-treat="berry" data-icon="🍓">🍓 Малинка</div>
+      <div class="treat-item" data-treat="juice" data-icon="🧃">🧃</div>
+      <div class="treat-item" data-treat="teos" data-icon="🥣">🥣</div>
+      <div class="treat-item" data-treat="berry" data-icon="🍓">🍓</div>
     </div>
   </div>
 
   <div class="dog-track" id="dogTrack">
     <div class="dog-mover" id="dogMover">
       <div class="dog-heart">🩵</div>
-      <div class="dog-bubble" id="dogBubble">Гав! Перетащи на меня вкусняшку 🐾</div>
+      <div class="dog-bubble" id="dogBubble">Гав! Нажми «Голос» или покорми меня вкусняшкой 🐾</div>
       <div class="dog-flip" id="dogFlip">
         <div class="dog-bob">
+          <div class="dog-acc" id="dogAcc"></div>
           <svg viewBox="0 0 120 55" width="96" height="44" xmlns="http://w3.org" style="display:block;overflow:visible">
             <path d="M18 28 Q6 20 10 12" stroke="#d97706" stroke-width="4.5" stroke-linecap="round" fill="none"/>
             <rect x="22" y="34" width="6" height="14" rx="3" fill="#92400e"/>
@@ -212,10 +241,11 @@ html,body{height:100%;height:100dvh;overflow:hidden;background:#040d1a;color:#e6
     <button class="nav-btn" id="prevBtn">← Назад</button>
     <button class="nav-btn primary" id="nextBtn">Дальше →</button>
   </div>
-  <div class="hint">Нажимай на сообщения, отдавай команды таксе или перетащи на неё вкусняшку 🐾</div>
+  <div class="hint">Накорми таксу на 100% вкусняшками (🧃🥣🍓), чтобы она сделала сальто 🤸‍♂️</div>
 </div>
 
 <script>
+// Квест
 var questData = [
   {q:"Когда была твоя первая смена в Strike Arena?",opts:["15 января","7 число","1 февраля"],ans:1,ok:"В точку! Именно 7 января всё и началось 🎮🩵",err:"Неа, вспомни самую первую стажировку в январе 😉"},
   {q:"Какой мультик был в записке на цветах?",opts:["Король Лев","Рапунцель","Зверополис"],ans:2,ok:"Да! Тот самый «Зверополис» 🦊🐰💐",err:"Почти! Вспомни лиса и зайчиху 🦊"},
@@ -246,7 +276,7 @@ function loadQuest() {
             var app = document.getElementById('app');
             app.style.display = 'flex';
             rebuildProgress();
-            setTimeout(function(){ app.style.opacity = '1'; renderSlide(0); showDogBubble("Гав! Перетащи на меня вкусняшку или нажми на сообщения 🐾"); }, 60);
+            setTimeout(function(){ app.style.opacity = '1'; renderSlide(0); showDogBubble("Гав! Покорми меня до 100%, и я сделаю сальто назад 🤸‍♂️"); }, 60);
           }
         }, 1100);
       } else {
@@ -264,8 +294,18 @@ document.getElementById('toQuizBtn').onclick = function() {
   loadQuest();
 };
 
+// Музыкальная шкатулка + звук «Гав!»
 var audioCtx = null, masterGain = null, musicTimer = null, isMusicPlaying = false, noteStep = 0;
 var romanticNotes = [523.25,659.25,783.99,987.77,880.00,659.25,587.33,783.99,698.46,880.00,1046.50,880.00,587.33,739.99,880.00,987.77];
+
+function initAudio() {
+  if (!audioCtx) {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AC(); masterGain = audioCtx.createGain();
+    masterGain.gain.setValueAtTime(0.8, audioCtx.currentTime); masterGain.connect(audioCtx.destination);
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
 
 function playRomanticNote() {
   if (!audioCtx || !isMusicPlaying) return;
@@ -274,20 +314,32 @@ function playRomanticNote() {
   var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
   osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now);
   g.gain.setValueAtTime(0.0001, now);
-  g.gain.exponentialRampToValueAtTime(0.06, now + 0.08);
+  g.gain.exponentialRampToValueAtTime(0.055, now + 0.08);
   g.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
   osc.connect(g); g.connect(masterGain);
   osc.start(now); osc.stop(now + 1.9);
 }
 
+function playBarkSound() {
+  try {
+    initAudio();
+    var now = audioCtx.currentTime;
+    var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(320, now);
+    osc.frequency.exponentialRampToValueAtTime(640, now + 0.07);
+    osc.frequency.exponentialRampToValueAtTime(210, now + 0.22);
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.exponentialRampToValueAtTime(0.22, now + 0.04);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.start(now); osc.stop(now + 0.25);
+  } catch (e) {}
+}
+
 function startMusic() {
   try {
-    if (!audioCtx) {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new AC(); masterGain = audioCtx.createGain();
-      masterGain.gain.setValueAtTime(0.8, audioCtx.currentTime); masterGain.connect(audioCtx.destination);
-    }
-    if (audioCtx.state === 'suspended') audioCtx.resume();
+    initAudio();
     if (isMusicPlaying) return;
     isMusicPlaying = true;
     document.getElementById('musicBtn').textContent = '🔊 Мелодия';
@@ -300,6 +352,7 @@ document.getElementById('musicBtn').onclick = function() {
   else startMusic();
 };
 
+// Логика таксы: команды, аксессуары, голос и шкала счастья с сальто
 var dogX = 10, dogDir = 1, dogPose = 'walk', isFinaleDog = false, bubbleTimer = null;
 var mover = document.getElementById('dogMover'), dogFlip = document.getElementById('dogFlip'), dogBubble = document.getElementById('dogBubble'), track = document.getElementById('dogTrack');
 
@@ -326,6 +379,7 @@ function showDogBubble(text) {
   bubbleTimer = setTimeout(function() { dogBubble.classList.remove('show'); }, 3200);
 }
 
+// Команды Гулять / Сидеть / Лежать
 document.querySelectorAll('[data-pose]').forEach(function(btn) {
   btn.onclick = function() {
     if (isFinaleDog) return;
@@ -339,16 +393,73 @@ document.querySelectorAll('[data-pose]').forEach(function(btn) {
   };
 });
 
+// Команда Голос!
+var barkCompliments = [
+  "Гав! Ты самая красивая и милая девочка на свете 🩵",
+  "Гав-гав! Твоя улыбка заряжает лучше любого энергетика ✨",
+  "Гав! Напоминаю: ты невероятная и у тебя всё получится 🐾",
+  "Гав! Передаю тебе самые крепкие обнимашки 🤍"
+];
+var barkIdx = 0;
+
+document.getElementById('barkBtn').onclick = function() {
+  playBarkSound();
+  mover.classList.remove('bark-jump'); void mover.offsetWidth; mover.classList.add('bark-jump');
+  showDogBubble(barkCompliments[barkIdx]);
+  barkIdx = (barkIdx + 1) % barkCompliments.length;
+  var r = mover.getBoundingClientRect();
+  spawnBurst(r.left + r.width/2, r.top, 16);
+};
+
+// Смена аксессуаров (шапочки / очки)
+var hats = ["", "🎅", "🎀", "🕶️", "👑"];
+var hatNames = ["Без шапочки", "Новогодний колпачок 🎅", "Милый бантик 🎀", "Крутые очки 😎", "Корона для принцессы 👑"];
+var hatIdx = 0;
+
+document.getElementById('hatBtn').onclick = function() {
+  hatIdx = (hatIdx + 1) % hats.length;
+  var acc = document.getElementById('dogAcc');
+  acc.textContent = hats[hatIdx];
+  acc.className = 'dog-acc' + (hats[hatIdx] === '🕶️' ? ' glasses' : '');
+  showDogBubble("Новый образ: " + hatNames[hatIdx] + " ✨");
+  var r = mover.getBoundingClientRect();
+  spawnBurst(r.left + r.width/2, r.top, 12);
+};
+
+// Шкала счастья и кормление
+var happiness = 20;
+function addHappiness(pts) {
+  happiness = Math.min(100, happiness + pts);
+  document.getElementById('happyFill').style.width = happiness + '%';
+  document.getElementById('happyPct').textContent = happiness + '%';
+
+  if (happiness >= 100) {
+    setTimeout(function() {
+      mover.classList.remove('backflip'); void mover.offsetWidth; mover.classList.add('backflip');
+      playBarkSound();
+      showDogBubble("100% счастья! Обещанное сальто назад выполнено! 🤸‍♂️🩵");
+      var r = mover.getBoundingClientRect();
+      spawnBurst(r.left + r.width/2, r.top - 10, 40);
+      happiness = 20;
+      setTimeout(function() {
+        document.getElementById('happyFill').style.width = '20%';
+        document.getElementById('happyPct').textContent = '20%';
+      }, 1500);
+    }, 350);
+  }
+}
+
 var treatReplies = {
-  juice: "Ням! Апельсиновый сок — сразу вспоминаю твою улыбку 🧃🧡",
-  teos: "Ммм, топовый йогурт Teos! Такса ставит 5+ за презентацию 🥣🩵",
-  berry: "Малинка в шоколаде! Сладкое лекарство для настроения 🍓🍫"
+  juice: "Ням! Апельсиновый сок — сразу вспоминаю твою улыбку 🧃🧡 (+30%)",
+  teos: "Ммм, топовый йогурт Teos! Такса ставит 5+ за презентацию 🥣🩵 (+40%)",
+  berry: "Малинка в шоколаде! Сладкое лекарство для настроения 🍓🍫 (+30%)"
 };
 
 function feedDog(type) {
   showDogBubble(treatReplies[type]);
   var r = mover.getBoundingClientRect();
-  spawnBurst(r.left + r.width/2, r.top + 10, 22);
+  spawnBurst(r.left + r.width/2, r.top + 10, 20);
+  addHappiness(type === 'teos' ? 40 : 30);
 }
 
 var ghost = document.getElementById('dragGhost'), activeTreat = null;
@@ -378,11 +489,13 @@ window.addEventListener('pointerup', function(e) {
 });
 
 mover.onclick = function() {
-  showDogBubble(isFinaleDog ? "Я тоже тебя очень люблю! 🩵" : "Гав-гав! Угости меня вкусняшкой или нажми на команду 🐾");
+  playBarkSound();
+  showDogBubble(isFinaleDog ? "Я тоже тебя очень люблю! 🩵" : "Гав-гав! Покорми меня до 100% или нажми «Голос» 🐾");
   var r = mover.getBoundingClientRect();
   spawnBurst(r.left + r.width/2, r.top + 10, 16);
 };
 
+// Слайды воспоминаний
 var allSlides = [
   {cat:"warm",emoji:"🎮",date:"7 января 2025",title:"Strike Arena • Начало",her:"...",me:"Смотри, вот так нужно ровно протирать компы ✨",note:"Твоя самая первая стажировка, когда ты скромно промолчала, а я проводил тебе первый мастер-класс."},
   {cat:"fun",mood:"fun",emoji:"🧹",date:"Рабочие будни",title:"Ревизор по коврикам",her:"Коврик снова лежит неровно! И тут пыль 👀",me:"Виноват, товарищ начальник, сейчас исправлю 😂",note:"Ученица быстро превзошла учителя и превратила обычную уборку в наш любимый мем."},
