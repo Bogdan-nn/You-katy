@@ -1,4 +1,3 @@
-html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -7,29 +6,36 @@ html
 <title>Наши моменты ✨</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(circle at top,#260716,#080205);color:#ffe6f0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
+body{background:radial-gradient(circle at top,#2b0819,#080205);color:#ffe6f0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
 #particles{position:fixed;inset:0;pointer-events:none;z-index:1}
-#intro{position:fixed;inset:0;z-index:10;background:radial-gradient(circle at center,#260716,#080205);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .7s ease,visibility .7s ease}
-#intro h1{font-size:1.7rem;color:#ffd1e3;text-shadow:0 0 20px rgba(255,77,148,.6);margin-bottom:12px}
-#intro p{font-size:1rem;color:rgba(255,194,220,.8);max-width:340px;margin-bottom:28px;line-height:1.5}
-.btn{background:linear-gradient(135deg,#ff2a7a,#ff66a3);color:#fff;border:none;padding:15px 34px;font-size:1.05rem;border-radius:50px;cursor:pointer;box-shadow:0 0 25px rgba(255,42,122,.65)}
+#intro{position:fixed;inset:0;z-index:10;background:radial-gradient(circle at center,#2b0819,#080205);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .7s ease,visibility .7s ease}
+#intro h1{font-size:1.75rem;color:#ffd6e7;text-shadow:0 0 24px rgba(255,77,148,.65);margin-bottom:14px;letter-spacing:-.01em}
+#intro p{font-size:1rem;color:rgba(255,204,226,.85);max-width:340px;margin-bottom:30px;line-height:1.6}
+.btn{background:linear-gradient(135deg,#ff2a7a,#ff66a3);color:#fff;border:none;padding:15px 36px;font-size:1.05rem;font-weight:500;border-radius:50px;cursor:pointer;box-shadow:0 6px 25px rgba(255,42,122,.5);transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{box-shadow:0 8px 30px rgba(255,42,122,.7)}
 .btn:active{transform:scale(.96)}
-#story{position:relative;z-index:2;max-width:540px;margin:0 auto;padding:50px 20px 90px;display:none;opacity:0;transition:opacity .9s ease}
+#story{position:relative;z-index:2;max-width:540px;margin:0 auto;padding:54px 20px 96px;display:none;opacity:0;transition:opacity .9s ease}
 .header{text-align:center;margin-bottom:44px}
-.header h2{font-size:1.75rem;color:#ffd6e7;text-shadow:0 0 15px rgba(255,77,148,.7);margin-bottom:6px}
-.header span{font-size:.9rem;color:rgba(255,194,220,.65)}
-.timeline{position:relative;padding-left:26px}
-.timeline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,#ff2a7a,rgba(255,42,122,.15))}
-.moment{position:relative;margin-bottom:32px;background:rgba(255,255,255,.05);border:1px solid rgba(255,102,163,.3);border-radius:18px;padding:18px;opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.header h2{font-size:1.8rem;color:#ffd6e7;text-shadow:0 0 18px rgba(255,77,148,.7);margin-bottom:8px;letter-spacing:-.01em}
+.header span{font-size:.9rem;color:rgba(255,194,220,.7);letter-spacing:.02em;display:block}
+.counter-box{margin:22px auto 0;padding:18px 16px;background:linear-gradient(145deg,rgba(255,42,122,.16),rgba(255,255,255,.04));border:1px solid rgba(255,128,179,.32);border-radius:20px;box-shadow:0 8px 28px rgba(255,42,122,.15);max-width:360px}
+.counter-label{font-size:.84rem;color:rgba(255,204,226,.85);margin-bottom:12px;letter-spacing:.02em}
+.counter-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.counter-item{background:rgba(15,4,10,.45);border:1px solid rgba(255,102,163,.2);border-radius:14px;padding:12px 6px}
+.counter-num{font-size:1.45rem;font-weight:700;color:#fff;text-shadow:0 0 12px rgba(255,77,148,.6);line-height:1.1;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.counter-unit{font-size:.74rem;color:#ff8cb9;text-transform:lowercase}
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:2px;background:linear-gradient(to bottom,#ff2a7a,rgba(255,42,122,.12))}
+.moment{position:relative;margin-bottom:28px;background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,128,179,.28);border-radius:20px;padding:20px 22px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
 .moment.show{opacity:1;transform:translateY(0)}
-.moment::before{content:"";position:absolute;left:-25px;top:22px;width:12px;height:12px;border-radius:50%;background:#ff4d94;box-shadow:0 0 12px #ff2a7a}
-.date{display:inline-block;font-size:.8rem;font-weight:600;color:#ff80b3;background:rgba(255,42,122,.18);padding:4px 12px;border-radius:20px;margin-bottom:8px}
-.title{font-size:1.15rem;font-weight:600;color:#fff;margin-bottom:6px}
-.text{font-size:.95rem;line-height:1.55;color:rgba(255,230,240,.85)}
-.finale{text-align:center;margin-top:44px;padding:28px 18px;background:radial-gradient(circle,rgba(255,42,122,.2),transparent 75%);border-radius:22px;opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.moment::before{content:"";position:absolute;left:-27px;top:24px;width:12px;height:12px;border-radius:50%;background:#ff4d94;border:2px solid #260716;box-shadow:0 0 14px #ff2a7a}
+.date{display:inline-block;font-size:.78rem;font-weight:600;color:#ff8cb9;background:rgba(255,42,122,.16);border:1px solid rgba(255,102,163,.2);padding:4px 12px;border-radius:20px;margin-bottom:10px;letter-spacing:.02em}
+.title{font-size:1.15rem;font-weight:600;color:#fff;margin-bottom:8px;line-height:1.35}
+.text{font-size:.95rem;line-height:1.6;color:rgba(255,235,243,.88)}
+.finale{text-align:center;margin-top:48px;padding:32px 22px;background:radial-gradient(circle,rgba(255,42,122,.22),rgba(255,42,122,.04) 70%,transparent 100%);border:1px solid rgba(255,128,179,.22);border-radius:24px;opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .finale.show{opacity:1;transform:translateY(0)}
-.finale h3{font-size:1.4rem;color:#ffd6e7;margin-bottom:10px}
-.finale p{font-size:.95rem;color:rgba(255,230,240,.85);margin-bottom:22px;line-height:1.5}
+.finale h3{font-size:1.45rem;color:#ffd6e7;margin-bottom:12px}
+.finale p{font-size:.95rem;color:rgba(255,235,243,.88);margin-bottom:24px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -37,19 +43,36 @@ body{background:radial-gradient(circle at top,#260716,#080205);color:#ffe6f0;fon
 
 <div id="intro">
   <h1>Катя, загляни сюда на минутку 👋</h1>
-  <p>Собрал тут небольшую подборку наших самых ярких моментов, которые всегда поднимают настроение.</p>
+  <p>Собрал тут небольшую подборку наших самых тёплых и ярких моментов — с 7 января по 8 декабря 2025 года.</p>
   <button class="btn" id="startBtn">Посмотреть ✨</button>
 </div>
 
 <main id="story">
   <div class="header">
     <h2>Наши лучшие моменты ✨</h2>
-    <span>Листай вниз</span>
+    <span>7 января — 8 декабря 2025 • Листай вниз</span>
+    <div class="counter-box">
+      <div class="counter-label">Наша история длилась ровно:</div>
+      <div class="counter-grid">
+        <div class="counter-item">
+          <div class="counter-num">335</div>
+          <div class="counter-unit">дней</div>
+        </div>
+        <div class="counter-item">
+          <div class="counter-num">11</div>
+          <div class="counter-unit">месяцев</div>
+        </div>
+        <div class="counter-item">
+          <div class="counter-num">1</div>
+          <div class="counter-unit">день</div>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="timeline" id="timeline"></div>
   <div class="finale" id="finale">
-    <h3>Дальше — ещё круче! 🚀</h3>
-    <p>Спасибо за твой вайб, смех до слёз и то, что с тобой всегда легко. Сальто назад я, конечно, не сделаю, но ценю каждый наш момент!</p>
+    <h3>Спасибо за эту главу 🤍</h3>
+    <p>Даже если наши пути разошлись, я искренне благодарен за твой вайб, смех до слёз и всё тепло, которое было между нами. Пусть у тебя всё складывается по-настоящему круто!</p>
     <button class="btn" id="burstBtn">Нажми, если улыбнулась 😄</button>
   </div>
 </main>
@@ -57,54 +80,69 @@ body{background:radial-gradient(circle at top,#260716,#080205);color:#ffe6f0;fon
 <script>
 var moments = [
   {
+    date: "7 января 2025 • Точка отсчёта",
+    title: "Strike Arena и наша первая встреча 🎮",
+    text: "Всё началось 7 января 2025 года в Strike Arena: ты сидела на стажировке, скромно пропустила меня и не сказала ни слова. Зато в тот же день я провёл тебе первый мастер-класс по идеальной протирке компьютеров."
+  },
+  {
+    date: "Рабочие будни",
+    title: "Хранительница идеального порядка ✨",
+    text: "Ученица быстро превзошла учителя и стала главным контролёром чистоты: «коврик лежит неровно», «тут снова пыль» — с тобой даже обычная уборка превращалась в наш отдельный повод посмеяться."
+  },
+  {
+    date: "Первые шаги",
+    title: "Наша первая прогулка 🚶‍♂️🌙",
+    text: "Когда рабочие смены остались за дверью, мы впервые пошли гулять и по-настоящему разговорились. Оказалось, что общаться с тобой настолько легко, будто мы знакомы сто лет."
+  },
+  {
+    date: "Маленькие радости",
+    title: "Апельсиновые соки и твоя улыбка 🧃🧡",
+    text: "До сих пор помню, как приносил тебе апельсиновые соки, а ты так искренне им радовалась, что заряжала меня тёплыми эмоциями на целый день вперёд."
+  },
+  {
     date: "7–8 августа",
-    title: "С чего всё началось 🌙",
-    text: "Ночные переписки, первые голосовые и ощущение, будто мы знакомы уже сто лет — с самых первых сообщений попали на одну волну."
+    title: "Ночные переписки на одной волне 💬",
+    text: "Длинные голосовые до ночи, шутки без остановки и ощущение, что нам всегда есть что обсудить."
   },
   {
     date: "9–11 августа",
     title: "Звезда в нике и «фотик щёлкает» 📸",
-    text: "Шутки про статус звезды, уроки вождения с главным страхом «главное не врезаться» и легендарная самая быстрая рука на Диком Западе."
+    text: "Приколы про статус звезды, уроки вождения с главным девизом «главное не врезаться» и легендарная самая быстрая рука на Диком Западе."
   },
   {
     date: "14 августа",
     title: "Кошка породы «майнчкин» 🐾",
-    text: "То самое идеальное сравнение: внешне — само очарование и милота, но при необходимости легко может дать отпор любому."
+    text: "То самое идеальное сравнение: внешне — само очарование и милота, но при необходимости легко может постоять за себя."
   },
   {
     date: "17 августа",
-    title: "Побег через окно второго этажа 🪟😂",
-    text: "Наш «вечер мечты» по сценарию боевика — с адреналином, смехом и спасением от Роксаны."
+    title: "Побег через окно второго этажа 🪟",
+    text: "Наш «вечер мечты» по сценарию настоящего приключения — с адреналином, смехом и спасением от Роксаны."
   },
   {
-    date: "20 августа",
-    title: "Гав! И наши локальные мемы 🐶",
-    text: "Моменты, когда из одной случайной фразы рождается шутка на недели вперёд, от которой невозможно не улыбнуться."
+    date: "20–23 августа",
+    title: "«Гав!», клятвы и сальто назад 🐶🤸‍♂️",
+    text: "Локальные мемы, которые понимаем только мы, и самые серьёзные обещания в мире, которые обязательно должны подкрепляться акробатикой."
   },
   {
-    date: "23 августа",
-    title: "Клятва и сальто назад 🤸‍♂️",
-    text: "Самые серьёзные обещания в мире, которые по законам жанра обязательно должны подкрепляться акробатикой."
+    date: "25–30 августа",
+    title: "Малинка в шоколаде, чокопайки и разговоры по душам 🍓🍫",
+    text: "Лучшее лекарство от любого настроения и те самые искренние разговоры о том, как важно иметь рядом своего человека."
   },
   {
-    date: "25–26 августа",
-    title: "Малинка в шоколаде и чокопайки 🍫🍓",
-    text: "Лучшее лекарство от любого настроения и проявление заботы, которое запоминается сильнее любых громких слов."
-  },
-  {
-    date: "29–30 августа",
-    title: "Разговоры по душам ✨",
-    text: "Те самые тёплые и искренние сообщения о том, как важно иметь рядом человека, который просто понимает и поддерживает без лишних вопросов."
-  },
-  {
-    date: "Начало сентября",
+    date: "Сентябрь",
     title: "Букет «под цвет» и приказ по командировке 💐",
     text: "Авторская флористика ручной сборки и официальное освобождение от всех дел — потому что хорошее настроение важнее расписания."
   },
   {
-    date: "7–10 сентября",
-    title: "Всегда рядом 🤍",
-    text: "Поддержка, когда кто-то приболел, переживания друг за друга и уверенность, что впереди у нас ещё куча крутых историй."
+    date: "Самый трогательный момент",
+    title: "Твои слёзы из-за контракта 🤍",
+    text: "Момент, который я никогда не забуду: когда ты расплакалась, узнав, что я подписываю контракт. Именно тогда стало по-настоящему понятно, насколько сильно мы друг другу дороги."
+  },
+  {
+    date: "8 декабря 2025 • Финал главы",
+    title: "Точка в нашей истории ✨",
+    text: "8 декабря наша история подошла к концу. Но всё, что было между этими двумя датами, останется в памяти как светлое, настоящее и очень тёплое время."
   }
 ];
 
