@@ -13,35 +13,10 @@ html,body{height:100%;height:100dvh;overflow:hidden;background:#040d1a;color:#e6
 #bg.mood-finale{background:radial-gradient(circle at 50% 25%,#133b66,#07172b 65%,#030914)}
 #particles{position:fixed;inset:0;pointer-events:none;z-index:1}
 
-/* Конструктор таксы (работает на 100% телефонов без SVG) */
-.css-dog{position:relative;width:86px;height:44px}
-.css-dog-inner{position:relative;width:100%;height:100%;animation:dogBob .45s infinite alternate ease-in-out}
-.dog-tail{position:absolute;left:4px;top:12px;width:18px;height:5px;background:#b45309;border-radius:4px;transform-origin:right center;animation:wagTail .35s infinite alternate ease-in-out}
-.dog-body{position:absolute;left:16px;top:16px;width:50px;height:16px;background:linear-gradient(180deg,#e68a1e,#b45309);border-radius:10px;box-shadow:0 3px 8px rgba(0,0,0,.4)}
-.dog-collar{position:absolute;left:58px;top:15px;width:6px;height:17px;background:#38bdf8;border-radius:3px;transform:rotate(-14deg);box-shadow:0 0 8px rgba(56,189,248,.6)}
-.dog-head{position:absolute;left:56px;top:6px;width:20px;height:18px;background:linear-gradient(180deg,#e68a1e,#c25e0a);border-radius:10px 10px 8px 8px}
-.dog-snout{position:absolute;left:70px;top:12px;width:14px;height:10px;background:#c25e0a;border-radius:4px 8px 8px 4px}
-.dog-nose{position:absolute;right:-1px;top:1px;width:5px;height:5px;background:#0f172a;border-radius:50%}
-.dog-eye{position:absolute;right:5px;top:5px;width:3.5px;height:3.5px;background:#0f172a;border-radius:50%}
-.dog-eye::after{content:"";position:absolute;top:0.5px;right:0.5px;width:1.2px;height:1.2px;background:#fff;border-radius:50%}
-.dog-ear{position:absolute;left:57px;top:11px;width:8px;height:15px;background:#78350f;border-radius:4px 4px 6px 6px;transform:rotate(12deg)}
-.dog-leg{position:absolute;top:29px;width:5.5px;height:13px;border-radius:3px;transform-origin:top center}
-.leg-b2{left:20px;background:#78350f;animation:walkLegA .45s infinite alternate ease-in-out}
-.leg-b1{left:26px;background:#b45309;animation:walkLegB .45s infinite alternate ease-in-out}
-.leg-f2{left:54px;background:#78350f;animation:walkLegB .45s infinite alternate ease-in-out}
-.leg-f1{left:60px;background:#b45309;animation:walkLegA .45s infinite alternate ease-in-out}
-
-.dog-walker.paused .css-dog-inner,.dog-walker.paused .dog-leg{animation:none}
-.dog-walker.happy .dog-tail{animation:wagTail .14s infinite alternate ease-in-out}
-
-@keyframes dogBob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
-@keyframes wagTail{from{transform:rotate(18deg)}to{transform:rotate(48deg)}}
-@keyframes walkLegA{from{transform:rotate(-22deg)}to{transform:rotate(24deg)}}
-@keyframes walkLegB{from{transform:rotate(24deg)}to{transform:rotate(-22deg)}}
-
 /* Экран приветствия */
-#intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at center,#0d385e,#040d1a);transition:opacity .65s ease,visibility .65s ease}
-.hero-dog-wrap{transform:scale(1.35);margin-bottom:18px;filter:drop-shadow(0 0 16px rgba(56,189,248,.45))}
+#intro{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at center,#0d385e,#040d1a);transition:opacity .65s ease,visibility .65s ease}
+.hero-dog-wrap{margin-bottom:14px;animation:bounceDog 2.2s infinite ease-in-out;filter:drop-shadow(0 0 18px rgba(56,189,248,.45))}
+@keyframes bounceDog{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
 .badge-top{font-size:.8rem;color:#7dd3fc;background:rgba(56,189,248,.14);border:1px solid rgba(125,211,252,.3);padding:6px 14px;border-radius:30px;margin-bottom:14px;letter-spacing:.03em}
 #intro h1{font-size:1.8rem;color:#f0f9ff;text-shadow:0 0 25px rgba(56,189,248,.6);margin-bottom:12px;line-height:1.25}
 #intro p{font-size:.98rem;color:rgba(224,242,254,.88);max-width:340px;margin-bottom:22px;line-height:1.58}
@@ -52,14 +27,14 @@ html,body{height:100%;height:100dvh;overflow:hidden;background:#040d1a;color:#e6
 .btn{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;border:none;padding:15px 36px;font-size:1.02rem;font-weight:600;border-radius:50px;cursor:pointer;box-shadow:0 8px 28px rgba(14,165,233,.45);transition:transform .18s ease}
 .btn:active{transform:scale(.95)}
 
-/* Экран сторис */
-#app{position:relative;z-index:5;height:100%;height:100dvh;max-width:480px;margin:0 auto;display:none;flex-direction:column;padding:10px 16px 12px;opacity:0;transition:opacity .7s ease}
+/* Главный экран сторис */
+#app{position:relative;z-index:5;height:100%;height:100dvh;max-width:480px;margin:0 auto;display:none;flex-direction:column;padding:10px 16px 14px;opacity:0;transition:opacity .7s ease}
 .progress-bar{display:flex;gap:3px;margin-bottom:8px;z-index:10;flex-shrink:0}
 .seg{flex:1;height:3px;background:rgba(255,255,255,.18);border-radius:3px;overflow:hidden}
 .seg-fill{height:100%;width:0;background:#38bdf8;border-radius:3px;transition:width .25s ease}
 .seg.done .seg-fill,.seg.active .seg-fill{width:100%}
 
-/* Фильтры по настроению */
+/* Фильтры */
 .filters{display:flex;gap:6px;margin-bottom:8px;z-index:12;overflow-x:auto;scrollbar-width:none;flex-shrink:0}
 .filters::-webkit-scrollbar{display:none}
 .f-btn{flex:1;white-space:nowrap;background:rgba(255,255,255,.06);border:1px solid rgba(125,211,252,.2);color:rgba(224,242,254,.8);font-size:.76rem;font-weight:500;padding:6px 10px;border-radius:20px;cursor:pointer;transition:all .2s ease}
@@ -72,57 +47,61 @@ html,body{height:100%;height:100dvh;overflow:hidden;background:#040d1a;color:#e6
 .pill-btn:active{transform:scale(.95)}
 
 /* Карточка слайда */
-.stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:9}
-.card{width:100%;max-height:100%;overflow-y:auto;background:linear-gradient(155deg,rgba(255,255,255,.08),rgba(56,189,248,.04));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(125,211,252,.3);border-radius:24px;padding:20px 18px;box-shadow:0 16px 40px rgba(0,0,0,.38);animation:slideIn .35s cubic-bezier(.22,1,.36,1)}
+.stage{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:9}
+.card{width:100%;max-height:100%;overflow-y:auto;background:linear-gradient(155deg,rgba(255,255,255,.08),rgba(56,189,248,.04));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(125,211,252,.3);border-radius:24px;padding:18px 18px;box-shadow:0 16px 40px rgba(0,0,0,.38);animation:slideIn .35s cubic-bezier(.22,1,.36,1)}
 .card.fun{border-color:rgba(56,189,248,.45);background:linear-gradient(155deg,rgba(14,165,233,.14),rgba(255,255,255,.03))}
 .card.calm{border-color:rgba(147,197,253,.35);background:linear-gradient(155deg,rgba(59,130,246,.12),rgba(255,255,255,.02))}
 .card.finale-card{border-color:rgba(125,211,252,.55);background:linear-gradient(155deg,rgba(14,165,233,.2),rgba(255,255,255,.04));text-align:center}
 @keyframes slideIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 
-.slide-emoji{font-size:2rem;margin-bottom:8px;display:block}
-.slide-date{display:inline-block;font-size:.75rem;font-weight:600;color:#7dd3fc;background:rgba(14,165,233,.2);border:1px solid rgba(125,211,252,.28);padding:4px 12px;border-radius:20px;margin-bottom:8px}
-.slide-title{font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:8px;line-height:1.3}
-.slide-text{font-size:.93rem;line-height:1.58;color:rgba(240,249,255,.93)}
-.finale-card .slide-text{margin-bottom:10px;font-size:.91rem}
-.farewell-line{font-weight:600;color:#bae6fd;margin-top:6px;margin-bottom:14px;font-size:.91rem;line-height:1.5}
+.slide-emoji{font-size:1.9rem;margin-bottom:6px;display:block}
+.slide-date{display:inline-block;font-size:.74rem;font-weight:600;color:#7dd3fc;background:rgba(14,165,233,.2);border:1px solid rgba(125,211,252,.28);padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.slide-title{font-size:1.18rem;font-weight:700;color:#fff;margin-bottom:8px;line-height:1.3}
+.slide-text{font-size:.92rem;line-height:1.56;color:rgba(240,249,255,.93)}
+.finale-card .slide-text{margin-bottom:10px;font-size:.9rem}
+.farewell-line{font-weight:600;color:#bae6fd;margin-top:6px;margin-bottom:12px;font-size:.9rem;line-height:1.48}
 
-/* Капсула тёплых слов и новогодний конверт в финале */
+/* Капсула и конверт в финале */
 .capsule-box{background:rgba(4,16,32,.55);border:1px dashed rgba(125,211,252,.45);border-radius:16px;padding:10px;margin-bottom:10px}
-.capsule-text{font-size:.86rem;color:#e0f2fe;line-height:1.4;min-height:38px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.capsule-text{font-size:.85rem;color:#e0f2fe;line-height:1.4;min-height:36px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
 .capsule-btn{background:rgba(56,189,248,.22);border:1px solid rgba(125,211,252,.45);color:#fff;font-size:.78rem;font-weight:600;padding:7px 14px;border-radius:20px;cursor:pointer}
 .capsule-btn:active{transform:scale(.96)}
 
-.env-wrap{margin-bottom:14px}
-.env-btn{width:100%;background:linear-gradient(135deg,rgba(56,189,248,.2),rgba(147,197,253,.18));border:1px solid rgba(125,211,252,.45);color:#f0f9ff;padding:10px 14px;border-radius:14px;font-size:.86rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.env-wrap{margin-bottom:12px}
+.env-btn{width:100%;background:linear-gradient(135deg,rgba(56,189,248,.2),rgba(147,197,253,.18));border:1px solid rgba(125,211,252,.45);color:#f0f9ff;padding:10px 14px;border-radius:14px;font-size:.85rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .env-btn:active{transform:scale(.98)}
-.env-letter{display:none;margin-top:8px;padding:12px;background:rgba(6,24,46,.85);border:1px solid rgba(125,211,252,.38);border-radius:14px;text-align:left;font-size:.86rem;line-height:1.55;color:#e0f2fe;animation:slideIn .35s ease}
+.env-letter{display:none;margin-top:8px;padding:12px;background:rgba(6,24,46,.85);border:1px solid rgba(125,211,252,.38);border-radius:14px;text-align:left;font-size:.85rem;line-height:1.52;color:#e0f2fe;animation:slideIn .35s ease}
 .env-letter.open{display:block}
 
-/* Вкусняшки и гуляющая такса */
-.treats-bar{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px;z-index:15;flex-shrink:0}
-.treats-label{font-size:.72rem;color:rgba(186,230,253,.8)}
-.treat-btn{background:rgba(56,189,248,.16);border:1px solid rgba(125,211,252,.35);color:#e0f2fe;font-size:.74rem;padding:4px 10px;border-radius:14px;cursor:pointer;transition:transform .15s ease,background .2s ease}
+/* Панель угощений */
+.treats-bar{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;margin-bottom:4px;z-index:15;flex-shrink:0}
+.treats-label{font-size:.72rem;color:rgba(186,230,253,.85)}
+.treat-btn{background:rgba(56,189,248,.16);border:1px solid rgba(125,211,252,.35);color:#e0f2fe;font-size:.74rem;padding:5px 10px;border-radius:14px;cursor:pointer;transition:transform .15s ease,background .2s ease}
 .treat-btn:active{transform:scale(.92);background:rgba(56,189,248,.38)}
 
-.dog-playground{position:relative;height:46px;width:100%;margin-top:2px;z-index:14;overflow:visible;flex-shrink:0}
-.dog-walker{position:absolute;bottom:0;left:0;width:86px;height:44px;cursor:pointer;will-change:transform}
-.dog-flip{width:100%;height:100%;transition:transform .2s ease}
+/* ВЫДЕЛЕННАЯ ДОРОЖКА ДЛЯ ТАКСЫ СТРОГО НАД КНОПКАМИ */
+.dog-track{position:relative;width:100%;height:56px;min-height:56px;margin-bottom:8px;background:rgba(56,189,248,.06);border-bottom:1px dashed rgba(125,211,252,.28);border-radius:14px;flex-shrink:0;z-index:16}
+.dog-mover{position:absolute;bottom:2px;left:0;width:96px;height:46px;cursor:pointer;will-change:transform}
+.dog-flip{width:96px;height:46px;transition:transform .2s ease}
+.dog-bob{animation:dogStep .42s infinite alternate ease-in-out}
+.dog-mover.paused .dog-bob{animation:none}
+@keyframes dogStep{from{transform:translateY(0)}to{transform:translateY(-2px)}}
 
 /* Облачко мыслей таксы */
-.dog-bubble{position:absolute;bottom:48px;left:50%;transform:translateX(-50%) scale(.9);background:rgba(10,42,74,.96);backdrop-filter:blur(8px);border:1px solid rgba(125,211,252,.6);color:#f0f9ff;font-size:.76rem;line-height:1.35;padding:8px 12px;border-radius:14px;width:225px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:25}
+.dog-bubble{position:absolute;bottom:52px;left:50%;transform:translateX(-50%) scale(.9);background:rgba(8,36,66,.96);backdrop-filter:blur(8px);border:1px solid rgba(125,211,252,.65);color:#f0f9ff;font-size:.76rem;line-height:1.35;padding:8px 12px;border-radius:14px;width:225px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:25}
 .dog-bubble.show{opacity:1;transform:translateX(-50%) scale(1)}
-.dog-bubble::after{content:"";position:absolute;top:100%;left:50%;margin-left:-6px;border-width:6px;border-style:solid;border-color:rgba(125,211,252,.6) transparent transparent transparent}
+.dog-bubble::after{content:"";position:absolute;top:100%;left:50%;margin-left:-6px;border-width:6px;border-style:solid;border-color:rgba(125,211,252,.65) transparent transparent transparent}
 
-/* Зоны тапа и нижняя навигация */
-.tap-zone{position:fixed;top:100px;bottom:145px;width:20%;z-index:8;cursor:pointer}
+/* Зоны тапа и кнопки навигации */
+.tap-zone{position:fixed;top:100px;bottom:160px;width:18%;z-index:8;cursor:pointer}
 .tap-left{left:0}
 .tap-right{right:0}
 
-.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:6px;z-index:10;flex-shrink:0}
-.nav-btn{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(125,211,252,.28);color:#e0f2fe;padding:11px;border-radius:16px;font-size:.93rem;font-weight:500;cursor:pointer}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:18;flex-shrink:0}
+.nav-btn{flex:1;background:rgba(255,255,255,.09);border:1px solid rgba(125,211,252,.3);color:#e0f2fe;padding:12px;border-radius:16px;font-size:.94rem;font-weight:500;cursor:pointer}
 .nav-btn.primary{background:linear-gradient(135deg,#0284c7,#38bdf8);border:none;color:#fff;font-weight:600;box-shadow:0 4px 18px rgba(14,165,233,.45)}
 .nav-btn:disabled{opacity:.3;pointer-events:none}
-.hint{text-align:center;font-size:.69rem;color:rgba(186,230,253,.48);margin-top:5px;flex-shrink:0}
+.hint{text-align:center;font-size:.69rem;color:rgba(186,230,253,.5);margin-top:6px;flex-shrink:0}
 </style>
 </head>
 <body>
@@ -131,20 +110,21 @@ html,body{height:100%;height:100dvh;overflow:hidden;background:#040d1a;color:#e6
 
 <div id="intro">
   <div class="hero-dog-wrap">
-    <div class="css-dog">
-      <div class="css-dog-inner">
-        <div class="dog-tail"></div>
-        <div class="dog-leg leg-b2"></div>
-        <div class="dog-leg leg-f2"></div>
-        <div class="dog-body"></div>
-        <div class="dog-collar"></div>
-        <div class="dog-leg leg-b1"></div>
-        <div class="dog-leg leg-f1"></div>
-        <div class="dog-head"><div class="dog-eye"></div></div>
-        <div class="dog-snout"><div class="dog-nose"></div></div>
-        <div class="dog-ear"></div>
-      </div>
-    </div>
+    <svg viewBox="0 0 120 55" width="135" height="62" xmlns="http://w3.org" style="display:block;overflow:visible">
+      <path d="M18 28 Q6 20 10 12" stroke="#d97706" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+      <rect x="22" y="34" width="6" height="14" rx="3" fill="#92400e"/>
+      <rect x="29" y="35" width="6" height="14" rx="3" fill="#b45309"/>
+      <rect x="68" y="34" width="6" height="14" rx="3" fill="#92400e"/>
+      <rect x="75" y="35" width="6" height="14" rx="3" fill="#b45309"/>
+      <rect x="16" y="21" width="68" height="18" rx="9" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>
+      <path d="M74 22 Q81 28 83 34" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <circle cx="88" cy="20" r="11" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>
+      <ellipse cx="99" cy="22" rx="9" ry="6" fill="#f59e0b"/>
+      <circle cx="107" cy="20.5" r="2.5" fill="#0f172a"/>
+      <ellipse cx="82" cy="23" rx="4.5" ry="9" transform="rotate(14 82 23)" fill="#92400e"/>
+      <circle cx="92" cy="17.5" r="2" fill="#0f172a"/>
+      <circle cx="92.7" cy="16.8" r="0.7" fill="#ffffff"/>
+    </svg>
   </div>
 
   <div class="badge-top">7 января — 8 декабря 2025</div>
@@ -188,36 +168,30 @@ html,body{height:100%;height:100dvh;overflow:hidden;background:#040d1a;color:#e6
     <button class="treat-btn" data-treat="berry">🍓 Малинка</button>
   </div>
 
-  <!-- Гуляющая такса -->
-  <div class="dog-playground" id="dogPlayground">
-    <div class="dog-walker" id="dogWalker" title="Нажми на таксу">
+  <!-- Выделенная дорожка таксы строго над кнопками -->
+  <div class="dog-track" id="dogTrack">
+    <div class="dog-mover" id="dogMover" title="Нажми на таксу">
       <div class="dog-bubble" id="dogBubble">Гав! Я слежу за ковриками 🐾</div>
-            <div class="dog-flip" id="dogFlip">
-        <svg viewBox="0 0 120 55" width="95" height="44" xmlns="http://w3.org" style="display:block;overflow:visible">
-          <!-- Хвост -->
-          <path d="M18 28 Q6 20 10 12" stroke="#d97706" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-          <!-- Задние лапы -->
-          <rect x="22" y="34" width="6" height="14" rx="3" fill="#92400e"/>
-          <rect x="29" y="35" width="6" height="14" rx="3" fill="#b45309"/>
-          <!-- Передние лапы -->
-          <rect x="68" y="34" width="6" height="14" rx="3" fill="#92400e"/>
-          <rect x="75" y="35" width="6" height="14" rx="3" fill="#b45309"/>
-          <!-- Длинное тело -->
-          <rect x="16" y="21" width="68" height="18" rx="9" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>
-          <!-- Голубой ошейник -->
-          <path d="M74 22 Q81 28 83 34" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" fill="none"/>
-          <!-- Голова и мордочка -->
-          <circle cx="88" cy="20" r="11" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>
-          <ellipse cx="99" cy="22" rx="9" ry="6" fill="#f59e0b"/>
-          <circle cx="107" cy="20.5" r="2.5" fill="#0f172a"/>
-          <!-- Висячее ухо -->
-          <ellipse cx="82" cy="23" rx="4.5" ry="9" transform="rotate(14 82 23)" fill="#92400e"/>
-          <!-- Глаз -->
-          <circle cx="92" cy="17.5" r="2" fill="#0f172a"/>
-          <circle cx="92.7" cy="16.8" r="0.7" fill="#ffffff"/>
-        </svg>
+      <div class="dog-flip" id="dogFlip">
+        <div class="dog-bob">
+          <svg viewBox="0 0 120 55" width="96" height="44" xmlns="http://w3.org" style="display:block;overflow:visible">
+            <path d="M18 28 Q6 20 10 12" stroke="#d97706" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <rect x="22" y="34" width="6" height="14" rx="3" fill="#92400e"/>
+            <rect x="29" y="35" width="6" height="14" rx="3" fill="#b45309"/>
+            <rect x="68" y="34" width="6" height="14" rx="3" fill="#92400e"/>
+            <rect x="75" y="35" width="6" height="14" rx="3" fill="#b45309"/>
+            <rect x="16" y="21" width="68" height="18" rx="9" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>
+            <path d="M74 22 Q81 28 83 34" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <circle cx="88" cy="20" r="11" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>
+            <ellipse cx="99" cy="22" rx="9" ry="6" fill="#f59e0b"/>
+            <circle cx="107" cy="20.5" r="2.5" fill="#0f172a"/>
+            <ellipse cx="82" cy="23" rx="4.5" ry="9" transform="rotate(14 82 23)" fill="#92400e"/>
+            <circle cx="92" cy="17.5" r="2" fill="#0f172a"/>
+            <circle cx="92.7" cy="16.8" r="0.7" fill="#ffffff"/>
+          </svg>
+        </div>
       </div>
-
+    </div>
   </div>
 
   <div class="nav-bar">
@@ -244,21 +218,21 @@ var treatReplies = {
   berry: "Малинка в шоколаде! Сладкое лекарство для самого лучшего настроения 🍓🍫"
 };
 
-// Движение таксы туда-сюда
-var dogX = 10;
+// Движение таксы строго внутри своей дорожки
+var dogX = 8;
 var dogDir = 1;
 var dogPaused = false;
 var bubbleTimer = null;
-var walker = document.getElementById('dogWalker');
+var mover = document.getElementById('dogMover');
 var dogFlip = document.getElementById('dogFlip');
 var dogBubble = document.getElementById('dogBubble');
-var playground = document.getElementById('dogPlayground');
+var track = document.getElementById('dogTrack');
 
 function moveDog() {
-  if (!dogPaused && playground.offsetWidth > 0) {
-    var maxX = playground.offsetWidth - walker.offsetWidth;
+  if (!dogPaused && track.offsetWidth > 0) {
+    var maxX = track.offsetWidth - mover.offsetWidth;
     if (maxX > 10) {
-      dogX += 0.55 * dogDir;
+      dogX += 0.65 * dogDir;
       if (dogX >= maxX) {
         dogX = maxX;
         dogDir = -1;
@@ -268,16 +242,16 @@ function moveDog() {
         dogDir = 1;
         dogFlip.style.transform = 'scaleX(1)';
       }
-      walker.style.transform = 'translateX(' + dogX + 'px)';
+      mover.style.transform = 'translateX(' + dogX + 'px)';
     }
   }
   requestAnimationFrame(moveDog);
 }
 moveDog();
 
-function showDogBubble(text, isHappy) {
+function showDogBubble(text) {
   dogBubble.textContent = text;
-  var rect = walker.getBoundingClientRect();
+  var rect = mover.getBoundingClientRect();
   if (rect.left < 85) {
     dogBubble.style.left = '95px';
   } else if (innerWidth - rect.right < 85) {
@@ -287,34 +261,33 @@ function showDogBubble(text, isHappy) {
   }
 
   dogPaused = true;
-  walker.classList.add('paused');
-  if (isHappy) walker.classList.add('happy');
+  mover.classList.add('paused');
   dogBubble.classList.add('show');
 
   if (bubbleTimer) clearTimeout(bubbleTimer);
   bubbleTimer = setTimeout(function() {
     dogBubble.classList.remove('show');
-    walker.classList.remove('paused', 'happy');
+    mover.classList.remove('paused');
     dogPaused = false;
-  }, 3600);
+  }, 3500);
 }
 
-walker.onclick = function(e) {
+mover.onclick = function(e) {
   e.stopPropagation();
-  showDogBubble(dogPhrases[dogPhraseIdx], true);
+  showDogBubble(dogPhrases[dogPhraseIdx]);
   dogPhraseIdx = (dogPhraseIdx + 1) % dogPhrases.length;
-  var r = walker.getBoundingClientRect();
+  var r = mover.getBoundingClientRect();
   spawnBurst(r.left + r.width / 2, r.top + 10, 16, true);
 };
 
-// Кнопки угощений для таксы
+// Кнопки угощений
 var treatBtns = document.querySelectorAll('.treat-btn');
 for (var i = 0; i < treatBtns.length; i++) {
   treatBtns[i].onclick = function(e) {
     e.stopPropagation();
     var type = this.getAttribute('data-treat');
-    showDogBubble(treatReplies[type], true);
-    var r = walker.getBoundingClientRect();
+    showDogBubble(treatReplies[type]);
+    var r = mover.getBoundingClientRect();
     spawnBurst(r.left + r.width / 2, r.top + 8, 22, true);
   };
 }
@@ -322,7 +295,7 @@ for (var i = 0; i < treatBtns.length; i++) {
 // Пасхалка: 3 быстрых нажатия для новогоднего фейерверка
 var tapTimes = [];
 document.addEventListener('click', function(e) {
-  if (e.target.closest('button') || e.target.closest('.dog-walker')) return;
+  if (e.target.closest('button') || e.target.closest('.dog-mover')) return;
   var now = Date.now();
   tapTimes.push(now);
   tapTimes = tapTimes.filter(function(t) { return now - t < 700; });
@@ -333,7 +306,7 @@ document.addEventListener('click', function(e) {
 });
 
 function launchFireworks() {
-  showDogBubble("С наступающим Новым годом, Катюш! Пусть всё сбудется ✨🎆", true);
+  showDogBubble("С наступающим Новым годом, Катюш! Пусть всё сбудется ✨🎆");
   for (var k = 0; k < 5; k++) {
     (function(delay) {
       setTimeout(function() {
@@ -730,7 +703,7 @@ document.getElementById('startBtn').onclick = function() {
   setTimeout(function() {
     app.style.opacity = '1';
     renderSlide(0);
-    setTimeout(function() { showDogBubble("Гав! Угости меня чем-нибудь вкусненьким снизу 🐾", true); }, 900);
+    setTimeout(function() { showDogBubble("Гав! Угости меня чем-нибудь вкусненьким снизу 🐾"); }, 900);
   }, 60);
 };
 
@@ -843,40 +816,4 @@ function anim() {
 anim();
 </script>
 </body>
- <style>
-<style>
-#app {
-  justify-content: space-between !important;
-  padding-bottom: 24px !important;
-}
-.stage {
-  flex: 1 1 auto !important;
-  max-height: 55vh !important;
-}
-.dog-playground {
-  position: relative !important;
-  width: 100% !important;
-  height: 56px !important;
-  min-height: 56px !important;
-  margin: 4px 0 !important;
-  flex-shrink: 0 !important;
-}
-.dog-walker {
-  bottom: 4px !important;
-  top: auto !important;
-}
-.nav-bar {
-  position: relative !important;
-  margin-top: 0 !important;
-  flex-shrink: 0 !important;
-}
-</style>
-
-</style>
-
-</style>
-
 </html>
-
-
-
