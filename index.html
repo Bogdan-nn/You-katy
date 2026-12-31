@@ -41,10 +41,11 @@ body{background:radial-gradient(circle at top,#2b0819,#080205);color:#ffe6f0;fon
 .photo-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,128,179,.28);border-radius:16px;padding:8px;text-align:center}
 .photo-card img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:11px;display:block;margin-bottom:8px}
 .photo-caption{font-size:.8rem;color:rgba(255,235,243,.85);line-height:1.35;padding:0 4px 2px}
-.finale{text-align:center;margin-top:48px;padding:32px 22px;background:radial-gradient(circle,rgba(255,42,122,.22),rgba(255,42,122,.04) 70%,transparent 100%);border:1px solid rgba(255,128,179,.22);border-radius:24px;opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.finale{text-align:center;margin-top:48px;padding:34px 22px;background:radial-gradient(circle,rgba(255,42,122,.24),rgba(255,42,122,.05) 72%,transparent 100%);border:1px solid rgba(255,128,179,.32);border-radius:24px;box-shadow:0 12px 35px rgba(255,42,122,.15);opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .finale.show{opacity:1;transform:translateY(0)}
-.finale h3{font-size:1.45rem;color:#ffd6e7;margin-bottom:12px}
-.finale p{font-size:.95rem;color:rgba(255,235,243,.88);margin-bottom:24px;line-height:1.6}
+.finale h3{font-size:1.5rem;color:#ffd6e7;text-shadow:0 0 16px rgba(255,77,148,.65);margin-bottom:14px}
+.finale p{font-size:.97rem;color:rgba(255,240,246,.92);margin-bottom:16px;line-height:1.68}
+.finale .farewell{font-weight:500;color:#ffd6e7;margin-top:6px;margin-bottom:26px}
 </style>
 </head>
 <body>
@@ -88,14 +89,15 @@ body{background:radial-gradient(circle at top,#2b0819,#080205);color:#ffe6f0;fon
   </div>
 
   <div class="finale" id="finale">
-    <h3>Спасибо за эту главу 🤍</h3>
-    <p>Даже если наши пути разошлись, я искренне благодарен за твой вайб, смех до слёз и всё тепло, которое было между нами. Пусть у тебя всё складывается по-настоящему круто!</p>
-    <button class="btn" id="burstBtn">Нажми, если улыбнулась 😄</button>
+    <h3>Я люблю тебя ❤️</h3>
+    <p>Я до сих пор безумно тобой дорожу и скучаю по тебе каждый день. Ты стала для меня по-настоящему родным человеком, которого невозможно просто так вычеркнуть из сердца.</p>
+    <p>Знаешь, мне до сих пор кажется, что всё произошедшее — просто долгий страшный сон. Я искренне надеюсь, что однажды меня разбудят, я возьму в руки телефон — и у нас снова всё будет по-старому.</p>
+    <p class="farewell">Искренне надеюсь, что у тебя в жизни всё обязательно наладится и всё получится. Прости за всё. Пока 🤍</p>
+    <button class="btn" id="burstBtn">Обнять мысленно 🤍</button>
   </div>
 </main>
 
 <script>
-// Если хочешь добавить фото прямо внутрь карточки — допиши в нужный блок: img: "имя_файла.jpg"
 var moments = [
   {
     date: "7 января 2025 • Точка отсчёта",
@@ -116,6 +118,16 @@ var moments = [
     date: "Маленькие радости",
     title: "Апельсиновые соки и твоя улыбка 🧃🧡",
     text: "До сих пор помню, как приносил тебе апельсиновые соки, а ты так искренне им радовалась, что заряжала меня тёплыми эмоциями на целый день вперёд."
+  },
+  {
+    date: "Наши приколы",
+    title: "Как мы бесились и напугали парня 😂👻",
+    text: "Помню, как мы в очередной раз дурачились и смеялись до слёз, а ты так внезапно напугала парня рядом, что мы потом ещё долго не могли успокоиться от смеха."
+  },
+  {
+    date: "Операция «Перехват»",
+    title: "Спалил тебя с гранатовым Lit Energy 🥤👀",
+    text: "Тот самый момент, когда я поймал тебя с поличным с гранатовым Литом — твоё лицо в ту секунду было бесценно."
   },
   {
     date: "7–8 августа",
@@ -158,13 +170,12 @@ var moments = [
     text: "Момент, который я никогда не забуду: когда ты расплакалась, узнав, что я подписываю контракт. Именно тогда стало по-настоящему понятно, насколько сильно мы друг другу дороги."
   },
   {
-    date: "8 декабря 2025 • Финал главы",
-    title: "Точка в нашей истории ✨",
-    text: "8 декабря наша история подошла к концу. Но всё, что было между этими двумя датами, останется в памяти как светлое, настоящее и очень тёплое время."
+    date: "10 октября — 8 декабря",
+    title: "Самый непростой период 🌧️",
+    text: "Отрезок с 10 октября по 8 декабря стал для нас самым тяжёлым временем — было много переживаний и испытаний. Искренне жаль, что 8 декабря всё закончилось именно так, но всё светлое, что было между нами, навсегда останется в памяти."
   }
 ];
 
-// Сюда впиши названия загруженных фоток и смешные подписи к ним:
 var funnyPhotos = [
   { src: "1.jpg", caption: "Когда увидела неровный коврик 👀" },
   { src: "2.jpg", caption: "Фотик щёлкает, звезда в кадре 📸" },
@@ -250,3 +261,4 @@ anim();
 </script>
 </body>
 </html>
+
