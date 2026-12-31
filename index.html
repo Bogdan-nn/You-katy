@@ -32,6 +32,15 @@ body{background:radial-gradient(circle at top,#2b0819,#080205);color:#ffe6f0;fon
 .date{display:inline-block;font-size:.78rem;font-weight:600;color:#ff8cb9;background:rgba(255,42,122,.16);border:1px solid rgba(255,102,163,.2);padding:4px 12px;border-radius:20px;margin-bottom:10px;letter-spacing:.02em}
 .title{font-size:1.15rem;font-weight:600;color:#fff;margin-bottom:8px;line-height:1.35}
 .text{font-size:.95rem;line-height:1.6;color:rgba(255,235,243,.88)}
+.moment-img{width:100%;border-radius:14px;margin-top:14px;border:1px solid rgba(255,128,179,.25);display:block;object-fit:cover;max-height:360px}
+.gallery-section{margin-top:44px;opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.gallery-section.show{opacity:1;transform:translateY(0)}
+.gallery-title{text-align:center;font-size:1.35rem;color:#ffd6e7;margin-bottom:6px}
+.gallery-sub{text-align:center;font-size:.88rem;color:rgba(255,194,220,.7);margin-bottom:20px}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.photo-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,128,179,.28);border-radius:16px;padding:8px;text-align:center}
+.photo-card img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:11px;display:block;margin-bottom:8px}
+.photo-caption{font-size:.8rem;color:rgba(255,235,243,.85);line-height:1.35;padding:0 4px 2px}
 .finale{text-align:center;margin-top:48px;padding:32px 22px;background:radial-gradient(circle,rgba(255,42,122,.22),rgba(255,42,122,.04) 70%,transparent 100%);border:1px solid rgba(255,128,179,.22);border-radius:24px;opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .finale.show{opacity:1;transform:translateY(0)}
 .finale h3{font-size:1.45rem;color:#ffd6e7;margin-bottom:12px}
@@ -69,7 +78,15 @@ body{background:radial-gradient(circle at top,#2b0819,#080205);color:#ffe6f0;fon
       </div>
     </div>
   </div>
+
   <div class="timeline" id="timeline"></div>
+
+  <div class="gallery-section" id="gallerySection">
+    <h3 class="gallery-title">Секретный архив кадров 😂📸</h3>
+    <p class="gallery-sub">То, что нельзя было не сохранить</p>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+
   <div class="finale" id="finale">
     <h3>Спасибо за эту главу 🤍</h3>
     <p>Даже если наши пути разошлись, я искренне благодарен за твой вайб, смех до слёз и всё тепло, которое было между нами. Пусть у тебя всё складывается по-настоящему круто!</p>
@@ -78,6 +95,7 @@ body{background:radial-gradient(circle at top,#2b0819,#080205);color:#ffe6f0;fon
 </main>
 
 <script>
+// Если хочешь добавить фото прямо внутрь карточки — допиши в нужный блок: img: "имя_файла.jpg"
 var moments = [
   {
     date: "7 января 2025 • Точка отсчёта",
@@ -146,16 +164,37 @@ var moments = [
   }
 ];
 
+// Сюда впиши названия загруженных фоток и смешные подписи к ним:
+var funnyPhotos = [
+  { src: "1.jpg", caption: "Когда увидела неровный коврик 👀" },
+  { src: "2.jpg", caption: "Фотик щёлкает, звезда в кадре 📸" },
+  { src: "3.jpg", caption: "Тот самый вайб майнчкина 🐾" },
+  { src: "4.jpg", caption: "Без комментариев, просто легенда 😂" }
+];
+
 var tl = document.getElementById('timeline');
 for (var i = 0; i < moments.length; i++) {
   var d = document.createElement('div');
   d.className = 'moment';
-  d.innerHTML = '<div class="date">' + moments[i].date + '</div><div class="title">' + moments[i].title + '</div><div class="text">' + moments[i].text + '</div>';
+  var imgHtml = moments[i].img ? '<img class="moment-img" src="' + moments[i].img + '" alt="">' : '';
+  d.innerHTML = '<div class="date">' + moments[i].date + '</div><div class="title">' + moments[i].title + '</div><div class="text">' + moments[i].text + '</div>' + imgHtml;
   tl.appendChild(d);
 }
 
+var gg = document.getElementById('galleryGrid');
+if (funnyPhotos.length === 0) {
+  document.getElementById('gallerySection').style.display = 'none';
+} else {
+  for (var i = 0; i < funnyPhotos.length; i++) {
+    var p = document.createElement('div');
+    p.className = 'photo-card';
+    p.innerHTML = '<img src="' + funnyPhotos[i].src + '" alt="" onerror="this.parentElement.style.display=\'none\'"><div class="photo-caption">' + funnyPhotos[i].caption + '</div>';
+    gg.appendChild(p);
+  }
+}
+
 function reveal() {
-  var items = document.querySelectorAll('.moment, .finale');
+  var items = document.querySelectorAll('.moment, .gallery-section, .finale');
   var h = window.innerHeight;
   for (var i = 0; i < items.length; i++) {
     if (items[i].getBoundingClientRect().top < h - 40) items[i].classList.add('show');
