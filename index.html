@@ -2,272 +2,352 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Наши моменты ✨</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(circle at top,#2b0819,#080205);color:#ffe6f0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#0d0409;color:#ffe6f0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+#bg{position:fixed;inset:0;z-index:0;background:radial-gradient(circle at 50% 15%,#380a22,#12040b 65%,#070205);transition:background 1.2s ease}
+#bg.mood-calm{background:radial-gradient(circle at 50% 20%,#1b1536,#0a0817 65%,#05040a)}
+#bg.mood-finale{background:radial-gradient(circle at 50% 25%,#2d0a1c,#11040b 65%,#060104)}
 #particles{position:fixed;inset:0;pointer-events:none;z-index:1}
-#intro{position:fixed;inset:0;z-index:10;background:radial-gradient(circle at center,#2b0819,#080205);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .7s ease,visibility .7s ease}
-#intro h1{font-size:1.75rem;color:#ffd6e7;text-shadow:0 0 24px rgba(255,77,148,.65);margin-bottom:14px;letter-spacing:-.01em}
-#intro p{font-size:1rem;color:rgba(255,204,226,.85);max-width:340px;margin-bottom:30px;line-height:1.6}
-.btn{background:linear-gradient(135deg,#ff2a7a,#ff66a3);color:#fff;border:none;padding:15px 36px;font-size:1.05rem;font-weight:500;border-radius:50px;cursor:pointer;box-shadow:0 6px 25px rgba(255,42,122,.5);transition:transform .2s ease,box-shadow .2s ease}
-.btn:hover{box-shadow:0 8px 30px rgba(255,42,122,.7)}
-.btn:active{transform:scale(.96)}
-#story{position:relative;z-index:2;max-width:540px;margin:0 auto;padding:54px 20px 96px;display:none;opacity:0;transition:opacity .9s ease}
-.header{text-align:center;margin-bottom:44px}
-.header h2{font-size:1.8rem;color:#ffd6e7;text-shadow:0 0 18px rgba(255,77,148,.7);margin-bottom:8px;letter-spacing:-.01em}
-.header span{font-size:.9rem;color:rgba(255,194,220,.7);letter-spacing:.02em;display:block}
-.counter-box{margin:22px auto 0;padding:18px 16px;background:linear-gradient(145deg,rgba(255,42,122,.16),rgba(255,255,255,.04));border:1px solid rgba(255,128,179,.32);border-radius:20px;box-shadow:0 8px 28px rgba(255,42,122,.15);max-width:360px}
-.counter-label{font-size:.84rem;color:rgba(255,204,226,.85);margin-bottom:12px;letter-spacing:.02em}
-.counter-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.counter-item{background:rgba(15,4,10,.45);border:1px solid rgba(255,102,163,.2);border-radius:14px;padding:12px 6px}
-.counter-num{font-size:1.45rem;font-weight:700;color:#fff;text-shadow:0 0 12px rgba(255,77,148,.6);line-height:1.1;margin-bottom:4px;font-variant-numeric:tabular-nums}
-.counter-unit{font-size:.74rem;color:#ff8cb9;text-transform:lowercase}
-.timeline{position:relative;padding-left:28px}
-.timeline::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:2px;background:linear-gradient(to bottom,#ff2a7a,rgba(255,42,122,.12))}
-.moment{position:relative;margin-bottom:28px;background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,128,179,.28);border-radius:20px;padding:20px 22px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
-.moment.show{opacity:1;transform:translateY(0)}
-.moment::before{content:"";position:absolute;left:-27px;top:24px;width:12px;height:12px;border-radius:50%;background:#ff4d94;border:2px solid #260716;box-shadow:0 0 14px #ff2a7a}
-.date{display:inline-block;font-size:.78rem;font-weight:600;color:#ff8cb9;background:rgba(255,42,122,.16);border:1px solid rgba(255,102,163,.2);padding:4px 12px;border-radius:20px;margin-bottom:10px;letter-spacing:.02em}
-.title{font-size:1.15rem;font-weight:600;color:#fff;margin-bottom:8px;line-height:1.35}
-.text{font-size:.95rem;line-height:1.6;color:rgba(255,235,243,.88)}
-.moment-img{width:100%;border-radius:14px;margin-top:14px;border:1px solid rgba(255,128,179,.25);display:block;object-fit:cover;max-height:360px}
-.gallery-section{margin-top:44px;opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
-.gallery-section.show{opacity:1;transform:translateY(0)}
-.gallery-title{text-align:center;font-size:1.35rem;color:#ffd6e7;margin-bottom:6px}
-.gallery-sub{text-align:center;font-size:.88rem;color:rgba(255,194,220,.7);margin-bottom:20px}
-.gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.photo-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,128,179,.28);border-radius:16px;padding:8px;text-align:center}
-.photo-card img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:11px;display:block;margin-bottom:8px}
-.photo-caption{font-size:.8rem;color:rgba(255,235,243,.85);line-height:1.35;padding:0 4px 2px}
-.finale{text-align:center;margin-top:48px;padding:34px 22px;background:radial-gradient(circle,rgba(255,42,122,.24),rgba(255,42,122,.05) 72%,transparent 100%);border:1px solid rgba(255,128,179,.32);border-radius:24px;box-shadow:0 12px 35px rgba(255,42,122,.15);opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
-.finale.show{opacity:1;transform:translateY(0)}
-.finale h3{font-size:1.5rem;color:#ffd6e7;text-shadow:0 0 16px rgba(255,77,148,.65);margin-bottom:14px}
-.finale p{font-size:.97rem;color:rgba(255,240,246,.92);margin-bottom:16px;line-height:1.68}
-.finale .farewell{font-weight:500;color:#ffd6e7;margin-top:6px;margin-bottom:26px}
+
+/* Экран приветствия */
+#intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;background:radial-gradient(circle at center,#33091f,#090205);transition:opacity .65s ease,visibility .65s ease}
+.badge-top{font-size:.8rem;color:#ff94c0;background:rgba(255,42,122,.16);border:1px solid rgba(255,102,163,.28);padding:6px 14px;border-radius:30px;margin-bottom:18px;letter-spacing:.03em}
+#intro h1{font-size:1.85rem;color:#ffd6e7;text-shadow:0 0 25px rgba(255,77,148,.6);margin-bottom:14px;line-height:1.25}
+#intro p{font-size:1rem;color:rgba(255,214,231,.85);max-width:340px;margin-bottom:24px;line-height:1.6}
+.intro-stats{display:flex;gap:12px;margin-bottom:32px;background:rgba(255,255,255,.04);border:1px solid rgba(255,128,179,.22);padding:12px 18px;border-radius:18px}
+.stat-col{text-align:center;padding:0 6px}
+.stat-col strong{display:block;font-size:1.25rem;color:#fff}
+.stat-col span{font-size:.72rem;color:#ff8cb9}
+.btn{background:linear-gradient(135deg,#ff2a7a,#ff66a3);color:#fff;border:none;padding:16px 38px;font-size:1.05rem;font-weight:600;border-radius:50px;cursor:pointer;box-shadow:0 8px 28px rgba(255,42,122,.5);transition:transform .18s ease}
+.btn:active{transform:scale(.95)}
+
+/* Экран сторис */
+#app{position:relative;z-index:5;height:100%;max-width:480px;margin:0 auto;display:none;flex-direction:column;padding:14px 16px 20px;opacity:0;transition:opacity .7s ease}
+.progress-bar{display:flex;gap:4px;margin-bottom:14px;z-index:10}
+.seg{flex:1;height:3px;background:rgba(255,255,255,.2);border-radius:3px;overflow:hidden}
+.seg-fill{height:100%;width:0;background:#ff5c9d;border-radius:3px;transition:width .25s ease}
+.seg.done .seg-fill,.seg.active .seg-fill{width:100%}
+
+.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;z-index:10}
+.counter-pill{font-size:.8rem;color:rgba(255,214,231,.8);background:rgba(255,255,255,.07);padding:5px 12px;border-radius:20px}
+.rand-btn{background:rgba(255,255,255,.09);border:1px solid rgba(255,128,179,.3);color:#ffd6e7;font-size:.8rem;padding:5px 12px;border-radius:20px;cursor:pointer}
+.rand-btn:active{transform:scale(.95)}
+
+/* Карточка слайда */
+.stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card{width:100%;max-height:100%;overflow-y:auto;background:linear-gradient(155deg,rgba(255,255,255,.08),rgba(255,255,255,.025));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,128,179,.3);border-radius:26px;padding:26px 22px;box-shadow:0 16px 40px rgba(0,0,0,.35);animation:slideIn .35s cubic-bezier(.22,1,.36,1)}
+.card.calm{border-color:rgba(160,175,255,.3);background:linear-gradient(155deg,rgba(140,160,255,.09),rgba(255,255,255,.02))}
+.card.finale-card{border-color:rgba(255,102,163,.45);background:linear-gradient(155deg,rgba(255,42,122,.16),rgba(255,255,255,.03));text-align:center}
+@keyframes slideIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.slide-emoji{font-size:2.4rem;margin-bottom:14px;display:block}
+.slide-date{display:inline-block;font-size:.78rem;font-weight:600;color:#ff8cb9;background:rgba(255,42,122,.16);border:1px solid rgba(255,102,163,.22);padding:4px 12px;border-radius:20px;margin-bottom:12px}
+.card.calm .slide-date{color:#b4c2ff;background:rgba(130,150,255,.16);border-color:rgba(150,170,255,.25)}
+.slide-title{font-size:1.35rem;font-weight:700;color:#fff;margin-bottom:12px;line-height:1.3}
+.slide-text{font-size:1rem;line-height:1.65;color:rgba(255,238,245,.92)}
+.finale-card .slide-text{margin-bottom:14px;font-size:.98rem}
+.farewell-line{font-weight:600;color:#ffd6e7;margin-top:8px;margin-bottom:20px;font-size:.98rem;line-height:1.55}
+
+/* Зоны тапа и нижняя навигация */
+.tap-zone{position:fixed;top:68px;bottom:76px;width:32%;z-index:8;cursor:pointer}
+.tap-left{left:0}
+.tap-right{right:0}
+
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;z-index:10}
+.nav-btn{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,128,179,.25);color:#ffd6e7;padding:13px;border-radius:16px;font-size:.95rem;font-weight:500;cursor:pointer}
+.nav-btn.primary{background:linear-gradient(135deg,#ff2a7a,#ff66a3);border:none;color:#fff;font-weight:600;box-shadow:0 4px 18px rgba(255,42,122,.4)}
+.nav-btn:disabled{opacity:.3;pointer-events:none}
+.hint{text-align:center;font-size:.75rem;color:rgba(255,194,220,.5);margin-top:8px}
 </style>
 </head>
 <body>
+<div id="bg"></div>
 <canvas id="particles"></canvas>
 
 <div id="intro">
+  <div class="badge-top">7 января — 8 декабря 2025</div>
   <h1>Катя, загляни сюда на минутку 👋</h1>
-  <p>Собрал тут небольшую подборку наших самых тёплых и ярких моментов — с 7 января по 8 декабря 2025 года.</p>
-  <button class="btn" id="startBtn">Посмотреть ✨</button>
+  <p>Собрал нашу историю в одном месте — от самой первой смены в Strike Arena до самых тёплых воспоминаний.</p>
+  <div class="intro-stats">
+    <div class="stat-col"><strong>335</strong><span>дней</span></div>
+    <div class="stat-col"><strong>11</strong><span>месяцев</span></div>
+    <div class="stat-col"><strong>1</strong><span>день</span></div>
+  </div>
+  <button class="btn" id="startBtn">Открыть историю ✨</button>
 </div>
 
-<main id="story">
-  <div class="header">
-    <h2>Наши лучшие моменты ✨</h2>
-    <span>7 января — 8 декабря 2025 • Листай вниз</span>
-    <div class="counter-box">
-      <div class="counter-label">Наша история длилась ровно:</div>
-      <div class="counter-grid">
-        <div class="counter-item">
-          <div class="counter-num">335</div>
-          <div class="counter-unit">дней</div>
-        </div>
-        <div class="counter-item">
-          <div class="counter-num">11</div>
-          <div class="counter-unit">месяцев</div>
-        </div>
-        <div class="counter-item">
-          <div class="counter-num">1</div>
-          <div class="counter-unit">день</div>
-        </div>
-      </div>
-    </div>
+<div id="app">
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="top-bar">
+    <div class="counter-pill" id="slideCounter">1 / 23</div>
+    <button class="rand-btn" id="randBtn">Случайный момент 🎲</button>
   </div>
 
-  <div class="timeline" id="timeline"></div>
+  <div class="tap-zone tap-left" id="tapLeft"></div>
+  <div class="tap-zone tap-right" id="tapRight"></div>
 
-  <div class="gallery-section" id="gallerySection">
-    <h3 class="gallery-title">Секретный архив кадров 😂📸</h3>
-    <p class="gallery-sub">То, что нельзя было не сохранить</p>
-    <div class="gallery-grid" id="galleryGrid"></div>
-  </div>
+  <div class="stage" id="stage"></div>
 
-  <div class="finale" id="finale">
-    <h3>Я люблю тебя ❤️</h3>
-    <p>Я до сих пор безумно тобой дорожу и скучаю по тебе каждый день. Ты стала для меня по-настоящему родным человеком, которого невозможно просто так вычеркнуть из сердца.</p>
-    <p>Знаешь, мне до сих пор кажется, что всё произошедшее — просто долгий страшный сон. Я искренне надеюсь, что однажды меня разбудят, я возьму в руки телефон — и у нас снова всё будет по-старому.</p>
-    <p class="farewell">Искренне надеюсь, что у тебя в жизни всё обязательно наладится и всё получится. Прости за всё. Пока 🤍</p>
-    <button class="btn" id="burstBtn">Обнять мысленно 🤍</button>
+  <div class="nav-bar">
+    <button class="nav-btn" id="prevBtn">← Назад</button>
+    <button class="nav-btn primary" id="nextBtn">Дальше →</button>
   </div>
-</main>
+  <div class="hint">Нажимай на края экрана или свайпай, чтобы листать</div>
+</div>
 
 <script>
-var moments = [
+var slides = [
   {
+    emoji: "🎮",
     date: "7 января 2025 • Точка отсчёта",
-    title: "Strike Arena и наша первая встреча 🎮",
+    title: "Strike Arena и наша первая встреча",
     text: "Всё началось 7 января 2025 года в Strike Arena: ты сидела на стажировке, скромно пропустила меня и не сказала ни слова. Зато в тот же день я провёл тебе первый мастер-класс по идеальной протирке компьютеров."
   },
   {
+    emoji: "✨",
     date: "Рабочие будни",
-    title: "Хранительница идеального порядка ✨",
+    title: "Хранительница идеального порядка",
     text: "Ученица быстро превзошла учителя и стала главным контролёром чистоты: «коврик лежит неровно», «тут снова пыль» — с тобой даже обычная уборка превращалась в наш отдельный повод посмеяться."
   },
   {
+    emoji: "☕",
     date: "Смены вдвоём",
-    title: "Разговоры на сменах обо всём на свете 💬☕",
+    title: "Разговоры на сменах обо всём",
     text: "Как мы просто сидели на сменах и болтали без остановки — с тобой даже самые обычные рабочие часы пролетали незаметно и становились по-настоящему уютными."
   },
   {
+    emoji: "🚶‍♂️",
     date: "Первые шаги",
-    title: "Наша первая прогулка 🚶‍♂️🌙",
+    title: "Наша первая прогулка",
     text: "Когда рабочие смены остались за дверью, мы впервые пошли гулять и по-настоящему разговорились. Оказалось, что общаться с тобой настолько легко, будто мы знакомы сто лет."
   },
   {
+    emoji: "🎬",
     date: "Тот самый вечер",
-    title: "Кино с тобой и Дашей 🎬🍿",
+    title: "Кино с тобой и Дашей",
     text: "Как мы сидели в кино с тобой и Дашей — я тогда безумно боялся тебя позвать, но в тот момент чувствовал себя самым счастливым человеком на свете."
   },
   {
+    emoji: "🌌",
     date: "Ночные откровения",
-    title: "Ночные прогулки и доверие без границ 🌌🤍",
+    title: "Ночные прогулки и доверие без границ",
     text: "Наши долгие ночные прогулки, когда весь город засыпал, а мы могли говорить обо всём. Я делился с тобой своим прошлым, ты открывалась в ответ, и ты всегда поддерживала меня и помогала во всём."
   },
   {
-    date: "Наша история на колёсах",
-    title: "Поездка с Вадимом за поцарапанной машиной 🚗😅",
-    text: "Отдельный кадр в памяти — как мы в первый раз поехали вместе с Вадимом забирать мою машину, которую он умудрился поцарапать. Даже такие ситуации рядом с тобой превращались в историю, которую вспоминаешь с улыбкой."
+    emoji: "🚗",
+    date: "История на колёсах",
+    title: "Поездка с Вадимом за поцарапанной машиной",
+    text: "Отдельный кадр в памяти — как мы в первый раз поехали вместе с Вадимом забирать мою машину, которую он умудрился поцарапать. Даже такие ситуации рядом с тобой превращались в приключение."
   },
   {
+    emoji: "🧃",
     date: "Маленькие радости",
-    title: "Апельсиновые соки и твоя улыбка 🧃🧡",
+    title: "Апельсиновые соки и твоя улыбка",
     text: "До сих пор помню, как приносил тебе апельсиновые соки, а ты так искренне им радовалась, что заряжала меня тёплыми эмоциями на целый день вперёд."
   },
   {
+    emoji: "👻",
     date: "Наши приколы",
-    title: "Как мы бесились и напугали парня 😂👻",
+    title: "Как мы бесились и напугали парня",
     text: "Помню, как мы в очередной раз дурачились и смеялись до слёз, а ты так внезапно напугала парня рядом, что мы потом ещё долго не могли успокоиться от смеха."
   },
   {
+    emoji: "🥤",
     date: "Операция «Перехват»",
-    title: "Спалил тебя с гранатовым Lit Energy 🥤👀",
+    title: "Спалил тебя с гранатовым Lit Energy",
     text: "Тот самый момент, когда я поймал тебя с поличным с гранатовым Литом — твоё лицо в ту секунду было бесценно."
   },
   {
+    emoji: "🌙",
     date: "7–8 августа",
-    title: "Ночные переписки на одной волне 🌙",
+    title: "Ночные переписки на одной волне",
     text: "Длинные голосовые до ночи, шутки без остановки и ощущение, что нам всегда есть что обсудить."
   },
   {
+    emoji: "📸",
     date: "9–11 августа",
-    title: "Звезда в нике и «фотик щёлкает» 📸",
+    title: "Звезда в нике и «фотик щёлкает»",
     text: "Приколы про статус звезды, уроки вождения с главным девизом «главное не врезаться» и легендарная самая быстрая рука на Диком Западе."
   },
   {
+    emoji: "🐾",
     date: "14 августа",
-    title: "Кошка породы «майнчкин» 🐾",
+    title: "Кошка породы «майнчкин»",
     text: "То самое идеальное сравнение: внешне — само очарование и милота, но при необходимости легко может постоять за себя."
   },
   {
+    emoji: "🪟",
     date: "17 августа",
-    title: "Побег через окно второго этажа 🪟",
-    text: "Наш «вечер мечты» по сценарию настоящего приключения — с адреналином, смехом и спасением от Роксаны."
+    title: "Побег через окно второго этажа",
+    text: "Наш «вечер мечты» по сценарию настоящего боевика — с адреналином, смехом и спасением от Роксаны."
   },
   {
+    emoji: "🤸‍♂️",
     date: "20–23 августа",
-    title: "«Гав!», клятвы и сальто назад 🐶🤸‍♂️",
+    title: "«Гав!», клятвы и сальто назад",
     text: "Локальные мемы, которые понимаем только мы, и самые серьёзные обещания в мире, которые обязательно должны подкрепляться акробатикой."
   },
   {
+    emoji: "🍓",
     date: "25–30 августа",
-    title: "Малинка в шоколаде, чокопайки и разговоры по душам 🍓🍫",
-    text: "Лучшее лекарство от любого настроения и те самые искренние разговоры о том, как важно иметь рядом своего человека."
+    title: "Малинка в шоколаде и разговоры по душам",
+    text: "Чокопайки, малинка в шоколаде как лучшее лекарство от любого настроения и те самые искренние разговоры о том, как важно иметь рядом своего человека."
   },
   {
+    emoji: "🚕",
     date: "Забота без границ",
-    title: "Секретный «курьер», который заблудился и спалился 🤒🚕",
+    title: "Секретный «курьер», который заблудился",
     text: "Когда ты заболела, мне стало так жалко тебя и безумно хотелось, чтобы ты поскорее поправилась. Я сказал, что отправил курьера, а сам приехал лично — правда, заблудился по дороге и в итоге спалился."
   },
   {
+    emoji: "💐",
     date: "Сентябрь",
-    title: "Букет «под цвет» и приказ по командировке 💐",
+    title: "Букет «под цвет» и приказ по командировке",
     text: "Авторская флористика ручной сборки и официальное освобождение от всех дел — потому что хорошее настроение важнее расписания."
   },
   {
+    emoji: "🌷",
     date: "Искреннее примирение",
-    title: "Цветы из TikTok и запрет на ленту 🌷📱",
+    title: "Цветы из TikTok и запрет на ленту",
     text: "Когда я тебя обидел и почувствовал огромную вину, а ты говорила, что мне нельзя сидеть в TikTok — но именно оттуда я взял ту самую идею и привёз тебе цветы, чтобы снова увидеть твою улыбку."
   },
   {
+    emoji: "🃏",
     date: "Уютный вечер",
-    title: "Ночёвка, карты и наше «кино» 🃏📺",
+    title: "Ночёвка, карты и наше «кино»",
     text: "Когда ты позвала меня к себе с ночёвкой: хоть финал того вечера и вышел очень обидным, но то, как мы сидели, играли в карты и «типа» что-то смотрели, принесло мне настоящий кайф."
   },
   {
+    emoji: "🤍",
     date: "Самый трогательный момент",
-    title: "Твои слёзы из-за контракта 🤍",
+    title: "Твои слёзы из-за контракта",
+    mood: "calm",
     text: "Момент, который я никогда не забуду: когда ты расплакалась, узнав, что я подписываю контракт. Именно тогда стало по-настоящему понятно, насколько сильно мы друг другу дороги."
   },
   {
+    emoji: "🌧️",
     date: "10 октября — 8 декабря",
-    title: "Самый непростой период 🌧️",
+    title: "Самый непростой период",
+    mood: "calm",
     text: "Отрезок с 10 октября по 8 декабря стал для нас самым тяжёлым временем — было много переживаний и испытаний. Искренне жаль, что 8 декабря всё закончилось именно так, но всё светлое, что было между нами, навсегда останется в памяти."
+  },
+  {
+    emoji: "❤️",
+    date: "Главное",
+    title: "Я люблю тебя",
+    mood: "finale",
+    isFinale: true
   }
 ];
 
-var funnyPhotos = [
-  { src: "1.jpg", caption: "Когда увидела неровный коврик 👀" },
-  { src: "2.jpg", caption: "Фотик щёлкает, звезда в кадре 📸" },
-  { src: "3.jpg", caption: "Тот самый вайб майнчкина 🐾" },
-  { src: "4.jpg", caption: "Без комментариев, просто легенда 😂" }
-];
-
-var tl = document.getElementById('timeline');
-for (var i = 0; i < moments.length; i++) {
-  var d = document.createElement('div');
-  d.className = 'moment';
-  var imgHtml = moments[i].img ? '<img class="moment-img" src="' + moments[i].img + '" alt="">' : '';
-  d.innerHTML = '<div class="date">' + moments[i].date + '</div><div class="title">' + moments[i].title + '</div><div class="text">' + moments[i].text + '</div>' + imgHtml;
-  tl.appendChild(d);
+var idx = 0;
+var pb = document.getElementById('progressBar');
+for (var i = 0; i < slides.length; i++) {
+  var seg = document.createElement('div');
+  seg.className = 'seg';
+  seg.innerHTML = '<div class="seg-fill"></div>';
+  pb.appendChild(seg);
 }
 
-var gg = document.getElementById('galleryGrid');
-if (funnyPhotos.length === 0) {
-  document.getElementById('gallerySection').style.display = 'none';
-} else {
-  for (var i = 0; i < funnyPhotos.length; i++) {
-    var p = document.createElement('div');
-    p.className = 'photo-card';
-    p.innerHTML = '<img src="' + funnyPhotos[i].src + '" alt="" onerror="this.parentElement.style.display=\'none\'"><div class="photo-caption">' + funnyPhotos[i].caption + '</div>';
-    gg.appendChild(p);
+function renderSlide(newIdx) {
+  if (newIdx < 0) newIdx = 0;
+  if (newIdx >= slides.length) newIdx = slides.length - 1;
+  idx = newIdx;
+
+  var s = slides[idx];
+  var bg = document.getElementById('bg');
+  bg.className = s.mood === 'calm' ? 'mood-calm' : (s.mood === 'finale' ? 'mood-finale' : '');
+
+  var segs = document.querySelectorAll('.seg');
+  for (var i = 0; i < segs.length; i++) {
+    segs[i].classList.toggle('done', i < idx);
+    segs[i].classList.toggle('active', i === idx);
+  }
+
+  document.getElementById('slideCounter').textContent = (idx + 1) + ' / ' + slides.length;
+  document.getElementById('prevBtn').disabled = idx === 0;
+
+  var nextBtn = document.getElementById('nextBtn');
+  if (idx === slides.length - 1) {
+    nextBtn.textContent = 'В начало ↺';
+  } else {
+    nextBtn.textContent = 'Дальше →';
+  }
+
+  var stage = document.getElementById('stage');
+  if (s.isFinale) {
+    stage.innerHTML =
+      '<div class="card finale-card">' +
+        '<span class="slide-emoji">❤️</span>' +
+        '<div class="slide-title">Я люблю тебя</div>' +
+        '<div class="slide-text">Я до сих пор безумно тобой дорожу и скучаю по тебе каждый день. Ты стала для меня по-настоящему родным человеком, которого невозможно просто так вычеркнуть из сердца.</div>' +
+        '<div class="slide-text">Знаешь, мне до сих пор кажется, что всё произошедшее — просто долгий страшный сон. Я искренне надеюсь, что однажды меня разбудят, я возьму в руки телефон — и у нас снова всё будет по-старому.</div>' +
+        '<div class="farewell-line">Искренне надеюсь, что у тебя в жизни всё обязательно наладится и всё получится. Прости за всё. Пока 🤍</div>' +
+        '<button class="btn" id="hugBtn">Обнять мысленно 🤍</button>' +
+      '</div>';
+    document.getElementById('hugBtn').onclick = function(e) {
+      var r = e.target.getBoundingClientRect();
+      spawnBurst(r.left + r.width / 2, r.top, 45);
+    };
+    spawnBurst(innerWidth / 2, innerHeight / 3, 25);
+  } else {
+    var cls = 'card' + (s.mood === 'calm' ? ' calm' : '');
+    stage.innerHTML =
+      '<div class="' + cls + '">' +
+        '<span class="slide-emoji">' + s.emoji + '</span>' +
+        '<div class="slide-date">' + s.date + '</div>' +
+        '<div class="slide-title">' + s.title + '</div>' +
+        '<div class="slide-text">' + s.text + '</div>' +
+      '</div>';
   }
 }
-
-function reveal() {
-  var items = document.querySelectorAll('.moment, .gallery-section, .finale');
-  var h = window.innerHeight;
-  for (var i = 0; i < items.length; i++) {
-    if (items[i].getBoundingClientRect().top < h - 40) items[i].classList.add('show');
-  }
-}
-window.addEventListener('scroll', reveal);
 
 document.getElementById('startBtn').onclick = function() {
-  spawnBurst(innerWidth / 2, innerHeight / 2, 30);
+  spawnBurst(innerWidth / 2, innerHeight / 2, 35);
   var intro = document.getElementById('intro');
-  var story = document.getElementById('story');
+  var app = document.getElementById('app');
   intro.style.opacity = '0';
   intro.style.visibility = 'hidden';
-  story.style.display = 'block';
-  setTimeout(function() { story.style.opacity = '1'; reveal(); }, 50);
+  app.style.display = 'flex';
+  setTimeout(function() { app.style.opacity = '1'; renderSlide(0); }, 60);
 };
 
-document.getElementById('burstBtn').onclick = function(e) {
-  var r = e.target.getBoundingClientRect();
-  spawnBurst(r.left + r.width / 2, r.top, 40);
+document.getElementById('prevBtn').onclick = function() { renderSlide(idx - 1); };
+document.getElementById('nextBtn').onclick = function() {
+  if (idx === slides.length - 1) renderSlide(0);
+  else renderSlide(idx + 1);
+};
+document.getElementById('tapLeft').onclick = function() { renderSlide(idx - 1); };
+document.getElementById('tapRight').onclick = function() {
+  if (idx < slides.length - 1) renderSlide(idx + 1);
 };
 
+document.getElementById('randBtn').onclick = function() {
+  var r = Math.floor(Math.random() * (slides.length - 1));
+  if (r === idx) r = (r + 1) % (slides.length - 1);
+  renderSlide(r);
+};
+
+// Свайпы на телефоне
+var touchX = 0;
+document.addEventListener('touchstart', function(e) { touchX = e.changedTouches[0].screenX; }, { passive: true });
+document.addEventListener('touchend', function(e) {
+  var dx = e.changedTouches[0].screenX - touchX;
+  if (Math.abs(dx) > 45) {
+    if (dx < 0 && idx < slides.length - 1) renderSlide(idx + 1);
+    if (dx > 0 && idx > 0) renderSlide(idx - 1);
+  }
+}, { passive: true });
+
+// Частицы на фоне
 var c = document.getElementById('particles'), ctx = c.getContext('2d'), pw = c.width = innerWidth, ph = c.height = innerHeight;
 window.onresize = function() { pw = c.width = innerWidth; ph = c.height = innerHeight; };
 
 var flakes = [], bursts = [];
-for (var i = 0; i < 36; i++) flakes.push({ x: Math.random() * pw, y: Math.random() * ph, r: 1.5 + Math.random() * 2, sy: .4 + Math.random() * .8, d: (Math.random() - .5) * .5, a: .3 + Math.random() * .6 });
+for (var i = 0; i < 32; i++) flakes.push({ x: Math.random() * pw, y: Math.random() * ph, r: 1.5 + Math.random() * 2, sy: .35 + Math.random() * .7, d: (Math.random() - .5) * .4, a: .25 + Math.random() * .55 });
 
 function spawnBurst(x, y, n) {
   for (var i = 0; i < n; i++) {
@@ -279,10 +359,10 @@ function spawnBurst(x, y, n) {
 function anim() {
   ctx.clearRect(0, 0, pw, ph);
   for (var i = 0; i < flakes.length; i++) {
-    var f = flakes[i]; f.y += f.sy; f.x += f.d + Math.sin(f.y * .015) * .35;
+    var f = flakes[i]; f.y += f.sy; f.x += f.d + Math.sin(f.y * .015) * .3;
     if (f.y > ph + 10) { f.y = -10; f.x = Math.random() * pw; }
-    ctx.save(); ctx.globalAlpha = f.a; ctx.fillStyle = '#ff4d94'; ctx.beginPath();
-    ctx.ellipse(f.x, f.y, f.r * 1.7, f.r * .85, f.y * .03, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.globalAlpha = f.a; ctx.fillStyle = slides[idx] && slides[idx].mood === 'calm' ? '#8ea2ff' : '#ff4d94';
+    ctx.beginPath(); ctx.ellipse(f.x, f.y, f.r * 1.7, f.r * .85, f.y * .03, 0, Math.PI * 2); ctx.fill(); ctx.restore();
   }
   for (var i = bursts.length - 1; i >= 0; i--) {
     var b = bursts[i]; b.x += b.vx; b.y += b.vy; b.vy += .12; b.a -= .02;
