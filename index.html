@@ -1092,8 +1092,65 @@ if (enterBtn) {
     }
   };
 }
+var sadIdx = 0;
+document.getElementById('sadBtn').onclick = function() {
+  playBarkSound();
+  document.getElementById('dogAcc').textContent = '🎀';
+  showDogBubble(sadSupportList[sadIdx++ % sadSupportList.length]);
+  if (typeof notifyMe === 'function') notifyMe('🌧 Катя нажала «Грустно»');
+};
+setTimeout(function() { document.getElementById('spL1').classList.add('vis'); }, 350);
+setTimeout(function() { document.getElementById('spL2').classList.add('vis'); }, 1500);
+setTimeout(function() { document.getElementById('spL3').classList.add('vis'); }, 2900);
+setTimeout(function() { document.getElementById('enterSplashBtn').classList.add('vis'); }, 4400);
+document.getElementById('enterSplashBtn').onclick = function() {
+  startMusic();
+  document.getElementById('preSplash').classList.add('hidden');
+  document.getElementById('moodBox').classList.add('open');
+};
+document.body.insertAdjacentHTML('beforeend',
+  '<div class="modal-backdrop" id="moodBox"><div class="modal-box"><h3>Как ты себя сейчас чувствуешь? 🩵</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><button class="pill-btn m-btn">🥰 Тепло</button><button class="pill-btn m-btn">😔 Грустно</button><button class="pill-btn m-btn">🤔 В раздумьях</button><button class="pill-btn m-btn">😂 На веселе</button></div></div></div>' +
+  '<div class="modal-backdrop" id="lockBox"><div class="modal-box"><h3>Секретный доступ 🔐</h3><input id="pinIn" type="password" placeholder="Пароль" style="width:100%;padding:10px;border-radius:12px;border:1px solid #38bdf8;background:#040d1a;color:#fff;text-align:center;margin:8px 0"><div style="font-size:.75rem;color:#7dd3fc;margin-bottom:10px">подсказка твое др))</div><button class="btn" id="pinOk" style="width:100%;margin-bottom:6px">Открыть</button><button class="pill-btn" id="pinNo" style="width:100%">Закрыть</button></div></div>'
+);
+document.querySelectorAll('.m-btn').forEach(function(b) {
+  b.onclick = function() {
+    document.getElementById('moodBox').classList.remove('open');
+    if (typeof notifyMe === 'function') notifyMe('🌡 Настроение Кати: ' + b.textContent);
+  };
+});
+document.getElementById('secretLockBtn').onclick = function() { document.getElementById('lockBox').classList.add('open'); };
+document.getElementById('pinNo').onclick = function() { document.getElementById('lockBox').classList.remove('open'); };
+document.getElementById('pinOk').onclick = function() {
+  if (document.getElementById('pinIn').value.trim() === '3011') {
+    document.querySelector('#lockBox .modal-box').innerHTML = '<h3>Только для тебя 🩵</h3><p>Катюш, ты самый родной человек за весь этот год. Береги себя, я всегда рядом 🤍</p><button class="btn" onclick="document.getElementById(\'lockBox\').classList.remove(\'open\')">Закрыть</button>';
+    if (typeof notifyMe === 'function') notifyMe('🔓 Катя открыла секрет 3011!');
+  } else { document.getElementById('pinIn').value = ''; }
+};
+var rFinal = renderSlide;
+renderSlide = function(i) {
+  rFinal(i);
+  var cur = slides[idx];
+  if (cur && cur.isMap) {
+    document.getElementById('stage').innerHTML = '<div class="card"><h3>📍 Раменское</h3><p><b>1. Strike Arena</b> — место первой встречи 7 января 🎮</p><p style="margin-top:8px"><b>2. Кофеварка</b> — тут всё началось ☕🩵</p></div>';
+  }
+  if (cur && cur.isReconnect) {
+    var box = document.querySelector('#stage .card');
+    if (box && !document.getElementById('fastMsg')) {
+      box.insertAdjacentHTML('beforeend', '<input id="fastMsg" placeholder="Напиши пару слов анонимно..." style="width:100%;padding:9px;border-radius:12px;border:1px solid #38bdf8;background:#040d1a;color:#fff;margin-top:10px"><button class="pill-btn" id="sendFast" style="width:100%;margin-top:6px;padding:8px">Отправить в космос ✨</button>');
+      document.getElementById('sendFast').onclick = function() {
+        var t = document.getElementById('fastMsg').value.trim();
+        if (t && typeof notifyMe === 'function') notifyMe('💌 Ответ Кати: ' + t);
+        this.textContent = 'Отправлено 🩵';
+      };
+    }
+  }
+};
 </script>
 </body>
 </html>
+
+
+
+
 
 
