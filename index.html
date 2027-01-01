@@ -781,7 +781,8 @@ renderSlide = function(newIdx) {
     if (hug && !document.getElementById('tgReplyBtn')) {
       var tg = document.createElement('a');
       tg.id = 'tgReplyBtn'; tg.className = 'tg-btn'; tg.target = '_blank';
-      tg.href = 'https://t.me' + encodeURIComponent(location.href) + '&text=' + encodeURIComponent('Я дошла до конца, накормила таксу на 100% и прочитала все воспоминания 🩵');
+           var tgUser = 'nnska7nn';
+      tg.href = 'https://' + 't.me/' + tgUser + '?text=' + encodeURIComponent('Я дошла до конца, накормила таксу на 100% и прочитала все воспоминания 🩵');
       tg.textContent = '💌 Написать ответ в Telegram';
       hug.parentNode.insertBefore(tg, hug);
     }
