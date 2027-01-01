@@ -1006,13 +1006,14 @@ renderSlide = function(newIdx) {
   }
 };
 // === КНОПКА «ЕСЛИ СТАЛО ГРУСТНО» ===
-var sadSupportList = [
-  '🐾 Такса уже бежит тебя обнимать! Любая грусть временно, а ты — самая лучшая 🩵',
-  '✨ Помни: даже за самыми тёмными тучами всегда есть солнце. Я рядом, просто улыбнись 🤍',
-  '🍓 Срочный рецепт от таксы: глубокий вдох, вкусняшка и мысль о том, как сильно тобой дорожат 🩵',
-  '🛡️ Режим защиты включён! Такса официально прогнала всю грусть с района. У тебя всё получится 💪🐾',
-  '💌 Напоминание на сегодня: ты невероятная, красивая и заслуживаешь только самого тёплого 🩵✨'
-];
+var cutesyPhrases = ['🐾 Такса обнимает! Ты лучшая 🩵', '✨ Улыбнись, я рядом 🤍', '🍓 Вкусняшка и вдох — грусть ушла 🩵'];
+var pCount = 0;
+document.getElementById('sadBtn').onclick = function() {
+  playBarkSound();
+  document.getElementById('dogAcc').textContent = '🎀';
+  showDogBubble(cutesyPhrases[pCount++ % cutesyPhrases.length]);
+};
+
 var sadIdx = 0;
   document.getElementById('sadBtn').onclick = function() {
   playBarkSound();
