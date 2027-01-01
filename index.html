@@ -527,7 +527,9 @@ var allSlides = [
   {cat:'fun',emoji:'🤸‍♂️',title:'Такса, делающая сальто',date:'31 декабря',her:'Она реально сделала сальто назад, когда я её накормила! 😂🩵',me:'Придумывал интерактив с таксой и представлял, как ты будешь тыкать ей вкусняшки.',note:'Ради твоей улыбки можно научить сальто кого угодно.'},
   {cat:'warm',emoji:'🎄',title:'Новогоднее чудо в одном файле',date:'Новый год',her:'Это самый необычный подарок, который мне делали 🩵✨',me:'Собрать целый год наших моментов в одну историю, чтобы она всегда была у тебя под рукой.',note:'Маленькая вселенная, созданная специально для тебя.'},
   {cat:'warm',emoji:'🩵',title:'Всё, что было между строк',date:'Навсегда',her:'Спасибо за всё, что мы пережили вместе 🤍',me:'Каждое сообщение, каждый кружочек и каждая встреча — это история, которой я искренне дорожу.',note:'Перелистывай дальше — там 100 причин, почему ты особенная.'},
-  {isFinale:true}
+    {isFinale:true},
+  {isReconnect:true}
+
 ];
 
 var warmReasons = [
@@ -937,6 +939,53 @@ renderSlide = function(newIdx) {
 
 document.getElementById('closeCouponBtn').onclick = function() {
   document.getElementById('couponModal').classList.remove('open');
+};
+// === УВЕДОМЛЕНИЯ В TELEGRAM + ОТДЕЛЬНЫЙ СЛАЙД «ВЕРНУТЬ ОБЩЕНИЕ» ===
+var TG_BOT_TOKEN = '9219477161:AAE0uTLGGmywZfZiivAEpC3_ilsAoSvfbRY';
+var TG_CHAT_ID = '93372553';
+
+function notifyMe(text) {
+  var apiBase = 'https://api.' + 'telegram.org/bot';
+  var url = apiBase + TG_BOT_TOKEN + '/sendMessage?chat_id=' + TG_CHAT_ID + '&text=' + encodeURIComponent(text);
+  fetch(url).catch(function(){});
+}
+
+// 1. Уведомление сразу при заходе на сайт
+notifyMe('👀 Катя зашла на сайт! (' + new Date().toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'}) + ')');
+
+// 2. Уведомление при прохождении квеста
+var origOpenMain = openMainApp;
+openMainApp = function() {
+  origOpenMain();
+  notifyMe('✅ Катя прошла мини-квест и открыла воспоминания!');
+};
+
+// 3. Отрисовка отдельного последнего слайда «Вернуть общение»
+var renderBeforeReconnect = renderSlide;
+renderSlide = function(newIdx) {
+  renderBeforeReconnect(newIdx);
+  var s = slides[idx];
+  if (s && s.isReconnect) {
+    document.getElementById('bg').className = 'mood-finale';
+    mover.classList.add('finale-love');
+    var stage = document.getElementById('stage');
+    stage.innerHTML =
+      '<div class="card finale-card">' +
+        '<div style="font-size:2.2rem;margin-bottom:8px">🩵✨</div>' +
+        '<div class="chat-title" style="justify-content:center;margin-bottom:10px">Может, начнём всё с чистого листа?</div>' +
+        '<div class="slide-text">Если после всех этих воспоминаний внутри стало хоть капельку теплее и ты тоже скучаешь по нашему общению — просто нажми на кнопку ниже.</div>' +
+        '<div class="finale-soul">Никакого давления и лишних слов. Просто напиши мне, если захочешь поговорить или увидеться — я всегда буду рад твоему сообщению 🤍</div>' +
+        '<a class="tg-btn" id="reconnectBtn" target="_blank" style="padding:14px;font-size:1rem;margin-top:6px">💬 Вернуть общение 🩵</a>' +
+      '</div>';
+
+    var rBtn = document.getElementById('reconnectBtn');
+    var tgUser = 'nnska7nn';
+    rBtn.href = 'https://' + 't.me/' + tgUser + '?text=' + encodeURIComponent('Привет! Я посмотрела весь сайт... давай пообщаемся 🩵');
+    rBtn.onclick = function() {
+      notifyMe('🔥 Катя нажала кнопку «Вернуть общение 🩵»!');
+    };
+    notifyMe('👀 Катя дошла до последнего слайда «Вернуть общение»!');
+  }
 };
 
 </script>
