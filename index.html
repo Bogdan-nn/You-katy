@@ -1,659 +1,642 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Для самой лучшей ✨🩵</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
-html,body{height:100%;height:100dvh;overflow:hidden;background:#040d1a;color:#e6f4ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-#bg{position:fixed;inset:0;z-index:0;background:radial-gradient(circle at 50% 15%,#0c3559,#06182c 60%,#030a14);transition:background 1.2s ease}
-#bg.mood-fun{background:radial-gradient(circle at 50% 15%,#0e446e,#071e36 60%,#030c17)}
-#bg.mood-calm{background:radial-gradient(circle at 50% 20%,#112a54,#061126 65%,#020712)}
-#bg.mood-finale{background:radial-gradient(circle at 50% 25%,#133b66,#07172b 65%,#030914)}
-#particles{position:fixed;inset:0;pointer-events:none;z-index:1}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Для Кати 🩵 — Наши воспоминания</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-.overlay-screen{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at center,#0d385e,#040d1a);transition:opacity .5s,visibility .5s}
-.overlay-screen.hidden{opacity:0;visibility:hidden;pointer-events:none}
-.hero-dog-wrap{margin-bottom:12px;animation:bounceDog 2.2s infinite ease-in-out}
-@keyframes bounceDog{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
-.badge-top{font-size:.78rem;color:#7dd3fc;background:rgba(56,189,248,.14);border:1px solid rgba(125,211,252,.3);padding:5px 14px;border-radius:30px;margin-bottom:12px}
-.overlay-screen h1{font-size:1.7rem;color:#f0f9ff;margin-bottom:10px}
-.overlay-screen p{font-size:.94rem;color:rgba(224,242,254,.88);max-width:340px;margin-bottom:20px;line-height:1.5}
-.intro-stats{display:flex;gap:12px;margin-bottom:24px;background:rgba(255,255,255,.05);border:1px solid rgba(125,211,252,.25);padding:10px 18px;border-radius:18px}
-.stat-col{text-align:center;padding:0 6px}
-.stat-col strong{display:block;font-size:1.15rem;color:#fff}
-.stat-col span{font-size:.7rem;color:#7dd3fc}
-.btn{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;border:none;padding:14px 32px;font-size:1rem;font-weight:600;border-radius:50px;cursor:pointer;box-shadow:0 8px 25px rgba(14,165,233,.45)}
-.btn:active{transform:scale(.95)}
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0%, #020617 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow-x: hidden;
+      padding: 16px;
+      position: relative;
+    }
 
-.quiz-card{width:100%;max-width:390px;background:rgba(12,42,74,.75);backdrop-filter:blur(12px);border:1px solid rgba(125,211,252,.35);border-radius:24px;padding:20px 16px}
-.quiz-step{font-size:.75rem;color:#7dd3fc;font-weight:600;margin-bottom:6px;text-transform:uppercase}
-.quiz-q{font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:14px;line-height:1.35}
-.quiz-opts{display:flex;flex-direction:column;gap:8px}
-.q-opt{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(125,211,252,.3);color:#f0f9ff;padding:12px 14px;border-radius:14px;font-size:.92rem;cursor:pointer;text-align:left}
-.q-opt.wrong{background:rgba(244,63,94,.25);border-color:#fb7185;animation:shake .3s}
-.q-opt.right{background:linear-gradient(135deg,#0284c7,#38bdf8);border-color:#bae6fd;font-weight:700}
-.quiz-msg{margin-top:10px;font-size:.84rem;min-height:20px;color:#bae6fd}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+    #particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
 
-#app{position:relative;z-index:5;height:100%;height:100dvh;max-width:480px;margin:0 auto;display:none;flex-direction:column;padding:8px 14px 10px;opacity:0;transition:opacity .6s}
-.progress-bar{display:flex;gap:3px;margin-bottom:6px;flex-shrink:0}
-.seg{flex:1;height:3px;background:rgba(255,255,255,.18);border-radius:3px}
-.seg.done,.seg.active{background:#38bdf8}
+    .top-bar {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 2;
+      padding: 4px 2px;
+    }
 
-.filters{display:flex;gap:5px;margin-bottom:6px;flex-shrink:0}
-.f-btn{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(125,211,252,.2);color:rgba(224,242,254,.8);font-size:.74rem;padding:5px 8px;border-radius:18px;cursor:pointer}
-.f-btn.active{background:rgba(14,165,233,.4);border-color:#7dd3fc;color:#fff;font-weight:600}
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      color: #bae6fd;
+      letter-spacing: 0.3px;
+    }
 
-.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;flex-shrink:0}
-.counter-pill{font-size:.74rem;color:#bae6fd;background:rgba(255,255,255,.07);padding:4px 10px;border-radius:18px}
-.top-actions{display:flex;gap:5px}
-.pill-btn{background:rgba(255,255,255,.08);border:1px solid rgba(125,211,252,.3);color:#e0f2fe;font-size:.73rem;padding:4px 9px;border-radius:18px;cursor:pointer}
-.pill-btn:active{transform:scale(.94)}
+    .counter {
+      font-size: 13px;
+      color: #94a3b8;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
 
-.stage{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:9}
-.card{width:100%;max-height:100%;overflow-y:auto;background:linear-gradient(155deg,rgba(255,255,255,.08),rgba(56,189,248,.04));backdrop-filter:blur(12px);border:1px solid rgba(125,211,252,.3);border-radius:22px;padding:13px 15px;box-shadow:0 12px 32px rgba(0,0,0,.38);animation:slideIn .3s ease}
-.card.finale-card{border-color:rgba(125,211,252,.55);background:linear-gradient(155deg,rgba(14,165,233,.2),rgba(255,255,255,.04));text-align:center}
-@keyframes slideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .progress-wrap {
+      width: 100%;
+      max-width: 460px;
+      height: 4px;
+      background: rgba(148, 163, 184, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 14px;
+      z-index: 2;
+    }
 
-.chat-header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(125,211,252,.18);padding-bottom:7px;margin-bottom:9px}
-.chat-title{font-size:1.02rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:6px}
-.chat-date{font-size:.69rem;color:#7dd3fc;background:rgba(14,165,233,.2);padding:3px 9px;border-radius:12px}
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #bae6fd);
+      transition: width 0.3s ease;
+    }
 
-.chat-box{display:flex;flex-direction:column;gap:7px;margin-bottom:9px}
-.msg{max-width:85%;padding:8px 12px;border-radius:15px;font-size:.86rem;line-height:1.42;cursor:pointer;transition:transform .15s}
-.msg:active{transform:scale(.97)}
-.msg-her{align-self:flex-start;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.15);border-bottom-left-radius:4px;color:#f0f9ff}
-.msg-me{align-self:flex-end;background:linear-gradient(135deg,#0284c7,#0ea5e9);border-bottom-right-radius:4px;color:#fff;box-shadow:0 4px 12px rgba(2,132,199,.3)}
-.msg-author{display:block;font-size:.66rem;font-weight:700;opacity:.75;margin-bottom:2px}
-.chat-note{font-size:.82rem;line-height:1.45;color:rgba(224,242,254,.85);background:rgba(4,16,32,.45);padding:8px 11px;border-radius:13px;border-left:3px solid #38bdf8;cursor:pointer}
+    #stage {
+      width: 100%;
+      max-width: 460px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
 
-.finale-card .slide-text{margin-bottom:8px;font-size:.85rem;line-height:1.48}
-.finale-soul{background:rgba(2,132,199,.16);border:1px solid rgba(125,211,252,.35);border-radius:13px;padding:9px 11px;margin:7px 0 9px;font-size:.84rem;line-height:1.48;color:#f0f9ff}
-.farewell-line{font-weight:600;color:#bae6fd;margin:5px 0 9px;font-size:.85rem}
-.capsule-box{background:rgba(4,16,32,.55);border:1px dashed rgba(125,211,252,.45);border-radius:13px;padding:8px;margin-bottom:7px}
-.capsule-text{font-size:.8rem;color:#e0f2fe;min-height:30px;display:flex;align-items:center;justify-content:center;margin-bottom:5px}
-.capsule-btn,.env-btn{background:rgba(56,189,248,.22);border:1px solid rgba(125,211,252,.45);color:#fff;font-size:.76rem;font-weight:600;padding:6px 11px;border-radius:15px;cursor:pointer}
-.env-btn{width:100%;margin-bottom:7px}
-.env-letter{display:none;margin-bottom:9px;padding:9px;background:rgba(6,24,46,.85);border:1px solid rgba(125,211,252,.38);border-radius:12px;text-align:left;font-size:.8rem;line-height:1.45;color:#e0f2fe}
-.env-letter.open{display:block}
+    .card {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 24px;
+      padding: 22px 18px;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.75), 0 0 25px rgba(56, 189, 248, 0.08);
+      animation: fadeUp 0.35s ease;
+    }
 
-/* Шкала счастья таксы */
-.happy-bar-wrap{display:flex;align-items:center;gap:8px;margin-top:5px;padding:0 2px;flex-shrink:0}
-.happy-label{font-size:.68rem;color:#7dd3fc;white-space:nowrap;font-weight:600}
-.happy-track{flex:1;height:6px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden;border:1px solid rgba(125,211,252,.22)}
-.happy-fill{height:100%;width:20%;background:linear-gradient(90deg,#0284c7,#38bdf8,#bae6fd);border-radius:6px;transition:width .35s ease}
-.happy-pct{font-size:.68rem;color:#bae6fd;min-width:28px;text-align:right;font-weight:700}
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
 
-/* Панель команд и вкусняшек */
-.controls-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;margin-top:4px;margin-bottom:4px;z-index:20;flex-shrink:0}
-.cmd-group,.treat-group{display:flex;gap:3px}
-.mini-btn{background:rgba(56,189,248,.15);border:1px solid rgba(125,211,252,.32);color:#e0f2fe;font-size:.69rem;padding:4px 7px;border-radius:11px;cursor:pointer}
-.mini-btn:active{transform:scale(.94)}
-.mini-btn.active{background:#0284c7;border-color:#bae6fd;color:#fff;font-weight:600}
-.treat-item{background:rgba(14,165,233,.22);border:1px dashed rgba(125,211,252,.55);color:#fff;font-size:.7rem;padding:4px 7px;border-radius:11px;cursor:grab;touch-action:none}
-#dragGhost{position:fixed;z-index:999;font-size:1.8rem;pointer-events:none;transform:translate(-50%,-50%) scale(1.2);display:none}
+    .chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    }
 
-/* Дорожка таксы, аксессуары и анимации */
-.dog-track{position:relative;width:100%;height:56px;min-height:56px;margin-bottom:6px;background:rgba(56,189,248,.06);border-bottom:1px dashed rgba(125,211,252,.28);border-radius:14px;flex-shrink:0;z-index:16}
-.dog-mover{position:absolute;bottom:2px;left:0;width:96px;height:46px;cursor:pointer;will-change:transform}
-.dog-flip{width:96px;height:46px;transition:transform .3s ease;transform-origin:center bottom}
-.dog-bob{position:relative;width:96px;height:46px;animation:dogStep .42s infinite alternate ease-in-out;transition:transform .3s ease;transform-origin:center bottom}
-.dog-mover.paused .dog-bob{animation:none}
-.dog-mover.pose-sit .dog-bob{transform:rotate(-16deg) translateY(-2px)}
-.dog-mover.pose-lie .dog-bob{transform:scaleY(0.72) translateY(10px)}
-.dog-mover.bark-jump .dog-bob{animation:barkJump .35s ease !important}
-.dog-mover.backflip .dog-bob{animation:doFlip .75s cubic-bezier(.34,1.56,.64,1) !important}
-@keyframes dogStep{from{transform:translateY(0)}to{transform:translateY(-2px)}}
-@keyframes barkJump{0%,100%{transform:translateY(0)}45%{transform:translateY(-13px) rotate(-10deg)}}
-@keyframes doFlip{0%{transform:translateY(0) rotate(0deg)}45%{transform:translateY(-28px) rotate(-180deg)}100%{transform:translateY(0) rotate(-360deg)}}
+    .chat-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #e0f2fe;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-/* Аксессуары на голове таксы */
-.dog-acc{position:absolute;right:14px;top:-6px;font-size:1.05rem;pointer-events:none;transition:all .25s ease}
-.dog-acc.glasses{right:8px;top:7px;font-size:.92rem}
+    .chat-date {
+      font-size: 12px;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
 
-.dog-heart{position:absolute;top:-20px;left:50%;transform:translateX(-50%) scale(0);font-size:1.3rem;opacity:0;pointer-events:none;transition:all .4s}
-.dog-mover.finale-love .dog-heart{opacity:1;transform:translateX(-50%) scale(1);animation:pulseHeart 1.1s infinite}
-@keyframes pulseHeart{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.25) translateY(-4px)}}
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
 
-.dog-bubble{position:absolute;bottom:52px;left:50%;transform:translateX(-50%) scale(.9);background:rgba(8,36,66,.96);border:1px solid rgba(125,211,252,.65);color:#f0f9ff;font-size:.73rem;line-height:1.3;padding:7px 10px;border-radius:12px;width:215px;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:25}
-.dog-bubble.show{opacity:1;transform:translateX(-50%) scale(1)}
+    .msg {
+      padding: 12px 14px;
+      border-radius: 18px;
+      font-size: 14.5px;
+      line-height: 1.48;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
 
-.nav-bar{display:flex;gap:10px;z-index:18;flex-shrink:0}
-.nav-btn{flex:1;background:rgba(255,255,255,.09);border:1px solid rgba(125,211,252,.3);color:#e0f2fe;padding:10px;border-radius:14px;font-size:.88rem;font-weight:500;cursor:pointer}
-.nav-btn.primary{background:linear-gradient(135deg,#0284c7,#38bdf8);border:none;color:#fff;font-weight:600}
-.nav-btn:disabled{opacity:.3;pointer-events:none}
-.hint{text-align:center;font-size:.64rem;color:rgba(186,230,253,.5);margin-top:4px;flex-shrink:0}
-</style>
+    .msg:active {
+      transform: scale(0.98);
+    }
+
+    .msg-author {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      opacity: 0.85;
+    }
+
+    .msg-her {
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-bottom-left-radius: 6px;
+      align-self: flex-start;
+      max-width: 92%;
+      color: #f1f5f9;
+    }
+
+    .msg-her .msg-author {
+      color: #7dd3fc;
+    }
+
+    .msg-me {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(56, 189, 248, 0.18));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-bottom-right-radius: 6px;
+      align-self: flex-end;
+      max-width: 92%;
+      color: #f8fafc;
+    }
+
+    .msg-me .msg-author {
+      color: #bae6fd;
+    }
+
+    .chat-note {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      background: rgba(2, 6, 23, 0.45);
+      border-left: 3px solid #38bdf8;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .finale-card {
+      text-align: center;
+      max-height: 78vh;
+      overflow-y: auto;
+    }
+
+    .slide-text {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+    }
+
+    .finale-soul {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      padding: 12px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+
+    .capsule-box {
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .capsule-text {
+      font-size: 14px;
+      color: #f8fafc;
+      margin-bottom: 10px;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .capsule-btn, .env-btn, .btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .capsule-btn {
+      background: rgba(56, 189, 248, 0.18);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .capsule-btn:active, .env-btn:active, .btn:active {
+      transform: scale(0.97);
+    }
+
+    .env-btn {
+      width: 100%;
+      background: rgba(30, 41, 59, 0.9);
+      color: #e0f2fe;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      margin-bottom: 8px;
+    }
+
+    .env-letter {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #f1f5f9;
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 14px;
+      transition: all 0.35s ease;
+      padding: 0 12px;
+    }
+
+    .env-letter.open {
+      max-height: 220px;
+      opacity: 1;
+      padding: 12px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .farewell-line {
+      font-size: 13px;
+      color: #94a3b8;
+      margin: 12px 0;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #020617;
+      width: 100%;
+      font-size: 15px;
+      padding: 12px;
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+    }
+
+    .controls {
+      width: 100%;
+      max-width: 460px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      margin-top: 14px;
+      z-index: 2;
+    }
+
+    .nav-btn {
+      background: rgba(15, 23, 42, 0.85);
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn:active {
+      transform: scale(0.97);
+    }
+  </style>
 </head>
 <body>
-<div id="bg"></div>
-<canvas id="particles"></canvas>
-<div id="dragGhost"></div>
+  <canvas id="particles"></canvas>
 
-<div class="overlay-screen" id="intro">
-  <div class="hero-dog-wrap">
-    <svg viewBox="0 0 120 55" width="130" height="60" xmlns="http://w3.org" style="display:block;overflow:visible">
-      <path d="M18 28 Q6 20 10 12" stroke="#d97706" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-      <rect x="22" y="34" width="6" height="14" rx="3" fill="#92400e"/>
-      <rect x="29" y="35" width="6" height="14" rx="3" fill="#b45309"/>
-      <rect x="68" y="34" width="6" height="14" rx="3" fill="#92400e"/>
-      <rect x="75" y="35" width="6" height="14" rx="3" fill="#b45309"/>
-      <rect x="16" y="21" width="68" height="18" rx="9" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>
-      <path d="M74 22 Q81 28 83 34" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" fill="none"/>
-      <circle cx="88" cy="20" r="11" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>
-      <ellipse cx="99" cy="22" rx="9" ry="6" fill="#f59e0b"/>
-      <circle cx="107" cy="20.5" r="2.5" fill="#0f172a"/>
-      <ellipse cx="82" cy="23" rx="4.5" ry="9" transform="rotate(14 82 23)" fill="#92400e"/>
-      <circle cx="92" cy="17.5" r="2" fill="#0f172a"/>
-      <circle cx="92.7" cy="16.8" r="0.7" fill="#ffffff"/>
-    </svg>
-  </div>
-  <div class="badge-top">7 января — 8 декабря 2025</div>
-  <h1>Катя, загляни сюда на минутку 👋</h1>
-  <p>Чтобы открыть нашу переписку воспоминаний, пройди мини-проверку от таксы 🐾</p>
-  <div class="intro-stats">
-    <div class="stat-col"><strong>3</strong><span>вопроса</span></div>
-    <div class="stat-col"><strong>335</strong><span>дней</span></div>
-    <div class="stat-col"><strong>1</strong><span>история</span></div>
-  </div>
-  <button class="btn" id="toQuizBtn">Начать мини-квест 🩵</button>
-</div>
-
-<div class="overlay-screen hidden" id="quizScreen">
-  <div class="quiz-card">
-    <div class="quiz-step" id="qStep">Вопрос 1 из 3</div>
-    <div class="quiz-q" id="qText"></div>
-    <div class="quiz-opts" id="qOpts"></div>
-    <div class="quiz-msg" id="qMsg"></div>
-  </div>
-</div>
-
-<div id="app">
-  <div class="progress-bar" id="progressBar"></div>
-  <div class="filters" id="filters">
-    <button class="f-btn active" data-cat="all">Вся история 🩵</button>
-    <button class="f-btn" data-cat="fun">Смешное 😂</button>
-    <button class="f-btn" data-cat="warm">Тёплое и личное 🤍</button>
-  </div>
   <div class="top-bar">
-    <div class="counter-pill" id="slideCounter">1 / 24</div>
-    <div class="top-actions">
-      <button class="pill-btn" id="musicBtn">🔊 Мелодия</button>
-      <button class="pill-btn" id="randBtn">Случайный 🎲</button>
-    </div>
+    <div class="brand">🩵 Для Кати</div>
+    <div class="counter" id="counter">1 / 8</div>
   </div>
 
-  <div class="stage" id="stage"></div>
-
-  <!-- Шкала счастья таксы -->
-  <div class="happy-bar-wrap">
-    <span class="happy-label">Счастье таксы 🩵</span>
-    <div class="happy-track"><div class="happy-fill" id="happyFill"></div></div>
-    <span class="happy-pct" id="happyPct">20%</span>
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progressBar"></div>
   </div>
 
-  <!-- Команды, скин и перетаскиваемые вкусняшки -->
-  <div class="controls-strip">
-    <div class="cmd-group">
-      <button class="mini-btn active" data-pose="walk">🐾</button>
-      <button class="mini-btn" data-pose="sit">🐕 Сидеть</button>
-      <button class="mini-btn" data-pose="lie">🛌 Лежать</button>
-      <button class="mini-btn" id="barkBtn">🗣️ Голос</button>
-      <button class="mini-btn" id="hatBtn">🎩</button>
-    </div>
-    <div class="treat-group">
-      <div class="treat-item" data-treat="juice" data-icon="🧃">🧃</div>
-      <div class="treat-item" data-treat="teos" data-icon="🥣">🥣</div>
-      <div class="treat-item" data-treat="berry" data-icon="🍓">🍓</div>
-    </div>
-  </div>
+  <main id="stage"></main>
 
-  <div class="dog-track" id="dogTrack">
-    <div class="dog-mover" id="dogMover">
-      <div class="dog-heart">🩵</div>
-      <div class="dog-bubble" id="dogBubble">Гав! Нажми «Голос» или покорми меня вкусняшкой 🐾</div>
-      <div class="dog-flip" id="dogFlip">
-        <div class="dog-bob">
-          <div class="dog-acc" id="dogAcc"></div>
-          <svg viewBox="0 0 120 55" width="96" height="44" xmlns="http://w3.org" style="display:block;overflow:visible">
-            <path d="M18 28 Q6 20 10 12" stroke="#d97706" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-            <rect x="22" y="34" width="6" height="14" rx="3" fill="#92400e"/>
-            <rect x="29" y="35" width="6" height="14" rx="3" fill="#b45309"/>
-            <rect x="68" y="34" width="6" height="14" rx="3" fill="#92400e"/>
-            <rect x="75" y="35" width="6" height="14" rx="3" fill="#b45309"/>
-            <rect x="16" y="21" width="68" height="18" rx="9" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>
-            <path d="M74 22 Q81 28 83 34" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" fill="none"/>
-            <circle cx="88" cy="20" r="11" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>
-            <ellipse cx="99" cy="22" rx="9" ry="6" fill="#f59e0b"/>
-            <circle cx="107" cy="20.5" r="2.5" fill="#0f172a"/>
-            <ellipse cx="82" cy="23" rx="4.5" ry="9" transform="rotate(14 82 23)" fill="#92400e"/>
-            <circle cx="92" cy="17.5" r="2" fill="#0f172a"/>
-            <circle cx="92.7" cy="16.8" r="0.7" fill="#ffffff"/>
-          </svg>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="nav-bar">
+  <div class="controls">
     <button class="nav-btn" id="prevBtn">← Назад</button>
-    <button class="nav-btn primary" id="nextBtn">Дальше →</button>
+    <button class="nav-btn" id="randBtn" title="Случайное воспоминание">🎲</button>
+    <button class="nav-btn" id="nextBtn">Дальше →</button>
   </div>
-  <div class="hint">Накорми таксу на 100% вкусняшками (🧃🥣🍓), чтобы она сделала сальто 🤸‍♂️</div>
-</div>
 
-<script>
-// Квест
-var questData = [
-  {q:"Когда была твоя первая смена в Strike Arena?",opts:["15 января","7 число","1 февраля"],ans:1,ok:"В точку! Именно 7 января всё и началось 🎮🩵",err:"Неа, вспомни самую первую стажировку в январе 😉"},
-  {q:"Какой мультик был в записке на цветах?",opts:["Король Лев","Рапунцель","Зверополис"],ans:2,ok:"Да! Тот самый «Зверополис» 🦊🐰💐",err:"Почти! Вспомни лиса и зайчиху 🦊"},
-  {q:"Какой самый топовый йогурт, по которому вы делаете презентацию?",opts:["Teos","Активиа","Чудо"],ans:0,ok:"Умничка! Доступ ко всем воспоминаниям открыт 🥣✨",err:"Подсказка: греческий и начинается на T 😉"}
+  <script>
+    var slides = [
+      {
+        emoji: '🌊',
+        title: 'Поддержка на расстоянии',
+        date: 'Ростов и море',
+        her: 'Я рядом, всё обязательно получится. Главное не переживай 🩵',
+        me: 'Спасибо за твоё тепло, за поддержку в Ростове и перед самым важным шагом. Даже когда ты была далеко на море, я чувствовал, что ты рядом.',
+        note: 'Когда тысячи километров вообще ничего не значат, если человек по-настоящему дорог.'
+      },
+      {
+        emoji: '💻',
+        title: 'Создавая наш маленький мир',
+        date: 'Ночной код',
+        her: 'Что ты там опять придумываешь? 😄',
+        me: 'Переписываю строчки кода и ломаю голову над деталями, чтобы сделать для тебя идеальный сюрприз — ведь ты заслуживаешь самого лучшего.',
+        note: 'Хотелось оставить маленькую частичку наших моментов, чтобы ты улыбнулась.'
+      },
+      {
+        emoji: '🌯',
+        title: 'Турникеты, «КБшка» и шаурма',
+        date: 'После электрички',
+        her: 'Девчонки, а тут есть КБшка? — Да, на той стороне шаурмечная! 😂',
+        me: 'Даже обычный выход с электрички с тобой превращается в комедию, после которой невозможно перестать смеяться.',
+        note: 'Обожаю наши спонтанные истории и твой смех до слёз.'
+      },
+      {
+        emoji: '🐱',
+        title: 'Наш пушистый инспектор',
+        date: 'Домашний уют',
+        her: 'А он всегда так в раковине спит? — Да 🐾',
+        me: 'Раковина в ванной официально перестала быть сантехникой и превратилась в самую уютную лежанку в доме.',
+        note: 'Моменты тихого счастья, когда никуда не нужно спешить.'
+      },
+      {
+        emoji: '🔧',
+        title: 'Испытание прикипевшей гайкой',
+        date: 'Гаражные будни',
+        her: 'Только не вздумай греть её огнём! 😅',
+        me: 'Операция по спасению топливного фильтра без фаер-шоу. Даже когда всё идёт не по плану, мысли о тебе возвращают улыбку.',
+        note: 'С тобой любой бытовой квест вспоминается с теплом.'
+      },
+      {
+Используйте код с осторожностью.
+emoji: '❄️',
+title: 'Зимняя дорога',
+date: 'В пути',
+her: 'Аккуратнее там на дороге 🩵',
+me: 'Снег за окном, мягкий красный свет приборной панели и предвкушение встречи.',
+note: 'В такие минуты любая дорога кажется самой правильной.'
+},
+{
+emoji: '✨',
+title: 'Неоновый вайб и пылесос',
+date: 'Атмосфера',
+her: 'И куда тут воду заливать до отметки MAX? 🤔',
+me: 'Зелёный неон, ночные разговоры и наши забавные попытки разобраться с техникой.',
+note: 'С тобой любой, даже самый обычный день становится особенным.'
+},
+{
+isFinale: true
+}
 ];
-var qIdx = 0;
-
-function loadQuest() {
-  var item = questData[qIdx];
-  document.getElementById('qStep').textContent = 'Вопрос ' + (qIdx + 1) + ' из 3';
-  document.getElementById('qText').textContent = item.q;
-  document.getElementById('qMsg').textContent = '';
-  var box = document.getElementById('qOpts'); box.innerHTML = '';
-  item.opts.forEach(function(opt, i) {
-    var b = document.createElement('button');
-    b.className = 'q-opt'; b.textContent = opt;
-    b.onclick = function() {
-      var r = b.getBoundingClientRect();
-      if (i === item.ans) {
-        b.classList.add('right');
-        document.getElementById('qMsg').textContent = item.ok;
-        spawnBurst(r.left + r.width/2, r.top, 25);
-        box.querySelectorAll('.q-opt').forEach(function(x){ x.style.pointerEvents = 'none'; });
-        setTimeout(function() {
-          if (qIdx < 2) { qIdx++; loadQuest(); }
-          else {
-            document.getElementById('quizScreen').classList.add('hidden');
-            var app = document.getElementById('app');
-            app.style.display = 'flex';
-            rebuildProgress();
-            setTimeout(function(){ app.style.opacity = '1'; renderSlide(0); showDogBubble("Гав! Покорми меня до 100%, и я сделаю сальто назад 🤸‍♂️"); }, 60);
-          }
-        }, 1100);
-      } else {
-        b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong');
-        document.getElementById('qMsg').textContent = item.err;
-      }
-    };
-    box.appendChild(b);
-  });
-}
-document.getElementById('toQuizBtn').onclick = function() {
-  startMusic();
-  document.getElementById('intro').classList.add('hidden');
-  document.getElementById('quizScreen').classList.remove('hidden');
-  loadQuest();
-};
-
-// Музыкальная шкатулка + звук «Гав!»
-var audioCtx = null, masterGain = null, musicTimer = null, isMusicPlaying = false, noteStep = 0;
-var romanticNotes = [523.25,659.25,783.99,987.77,880.00,659.25,587.33,783.99,698.46,880.00,1046.50,880.00,587.33,739.99,880.00,987.77];
-
-function initAudio() {
-  if (!audioCtx) {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    audioCtx = new AC(); masterGain = audioCtx.createGain();
-    masterGain.gain.setValueAtTime(0.8, audioCtx.currentTime); masterGain.connect(audioCtx.destination);
-  }
-  if (audioCtx.state === 'suspended') audioCtx.resume();
-}
-
-function playRomanticNote() {
-  if (!audioCtx || !isMusicPlaying) return;
-  var now = audioCtx.currentTime, freq = romanticNotes[noteStep % romanticNotes.length];
-  noteStep++;
-  var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-  osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now);
-  g.gain.setValueAtTime(0.0001, now);
-  g.gain.exponentialRampToValueAtTime(0.055, now + 0.08);
-  g.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
-  osc.connect(g); g.connect(masterGain);
-  osc.start(now); osc.stop(now + 1.9);
-}
-
-function playBarkSound() {
-  try {
-    initAudio();
-    var now = audioCtx.currentTime;
-    var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(320, now);
-    osc.frequency.exponentialRampToValueAtTime(640, now + 0.07);
-    osc.frequency.exponentialRampToValueAtTime(210, now + 0.22);
-    g.gain.setValueAtTime(0.001, now);
-    g.gain.exponentialRampToValueAtTime(0.22, now + 0.04);
-    g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-    osc.connect(g); g.connect(audioCtx.destination);
-    osc.start(now); osc.stop(now + 0.25);
-  } catch (e) {}
-}
-
-function startMusic() {
-  try {
-    initAudio();
-    if (isMusicPlaying) return;
-    isMusicPlaying = true;
-    document.getElementById('musicBtn').textContent = '🔊 Мелодия';
-    playRomanticNote();
-    musicTimer = setInterval(playRomanticNote, 680);
-  } catch (e) {}
-}
-document.getElementById('musicBtn').onclick = function() {
-  if (isMusicPlaying) { isMusicPlaying = false; clearInterval(musicTimer); this.textContent = '🔇 Без звука'; }
-  else startMusic();
-};
-
-// Логика таксы: команды, аксессуары, голос и шкала счастья с сальто
-var dogX = 10, dogDir = 1, dogPose = 'walk', isFinaleDog = false, bubbleTimer = null;
-var mover = document.getElementById('dogMover'), dogFlip = document.getElementById('dogFlip'), dogBubble = document.getElementById('dogBubble'), track = document.getElementById('dogTrack');
-
-function moveDog() {
-  if (dogPose === 'walk' && !isFinaleDog && track.offsetWidth > 0) {
-    var maxX = track.offsetWidth - mover.offsetWidth;
-    if (maxX > 10) {
-      dogX += 0.65 * dogDir;
-      if (dogX >= maxX) { dogX = maxX; dogDir = -1; dogFlip.style.transform = 'scaleX(-1)'; }
-      else if (dogX <= 0) { dogX = 0; dogDir = 1; dogFlip.style.transform = 'scaleX(1)'; }
-      mover.style.transform = 'translateX(' + dogX + 'px)';
-    }
-  }
-  requestAnimationFrame(moveDog);
-}
-moveDog();
-
-function showDogBubble(text) {
-  dogBubble.textContent = text;
-  var rect = mover.getBoundingClientRect();
-  dogBubble.style.left = rect.left < 85 ? '95px' : (innerWidth - rect.right < 85 ? '-10px' : '50%');
-  dogBubble.classList.add('show');
-  if (bubbleTimer) clearTimeout(bubbleTimer);
-  bubbleTimer = setTimeout(function() { dogBubble.classList.remove('show'); }, 3200);
-}
-
-// Команды Гулять / Сидеть / Лежать
-document.querySelectorAll('[data-pose]').forEach(function(btn) {
-  btn.onclick = function() {
-    if (isFinaleDog) return;
-    document.querySelectorAll('[data-pose]').forEach(function(b){ b.classList.remove('active'); });
-    this.classList.add('active');
-    dogPose = this.getAttribute('data-pose');
-    mover.classList.remove('paused', 'pose-sit', 'pose-lie');
-    if (dogPose === 'sit') { mover.classList.add('paused', 'pose-sit'); showDogBubble("Гав! Сижу ровно, как коврик в Страйке 🐕"); }
-    else if (dogPose === 'lie') { mover.classList.add('paused', 'pose-lie'); showDogBubble("Лёг отдохнуть и поскучать вместе с тобой 🛌🩵"); }
-    else { showDogBubble("Погнали гулять дальше! 🐾"); }
-  };
-});
-
-// Команда Голос!
-var barkCompliments = [
-  "Гав! Ты самая красивая и милая девочка на свете 🩵",
-  "Гав-гав! Твоя улыбка заряжает лучше любого энергетика ✨",
-  "Гав! Напоминаю: ты невероятная и у тебя всё получится 🐾",
-  "Гав! Передаю тебе самые крепкие обнимашки 🤍"
-];
-var barkIdx = 0;
-
-document.getElementById('barkBtn').onclick = function() {
-  playBarkSound();
-  mover.classList.remove('bark-jump'); void mover.offsetWidth; mover.classList.add('bark-jump');
-  showDogBubble(barkCompliments[barkIdx]);
-  barkIdx = (barkIdx + 1) % barkCompliments.length;
-  var r = mover.getBoundingClientRect();
-  spawnBurst(r.left + r.width/2, r.top, 16);
-};
-
-// Смена аксессуаров (шапочки / очки)
-var hats = ["", "🎅", "🎀", "🕶️", "👑"];
-var hatNames = ["Без шапочки", "Новогодний колпачок 🎅", "Милый бантик 🎀", "Крутые очки 😎", "Корона для принцессы 👑"];
-var hatIdx = 0;
-
-document.getElementById('hatBtn').onclick = function() {
-  hatIdx = (hatIdx + 1) % hats.length;
-  var acc = document.getElementById('dogAcc');
-  acc.textContent = hats[hatIdx];
-  acc.className = 'dog-acc' + (hats[hatIdx] === '🕶️' ? ' glasses' : '');
-  showDogBubble("Новый образ: " + hatNames[hatIdx] + " ✨");
-  var r = mover.getBoundingClientRect();
-  spawnBurst(r.left + r.width/2, r.top, 12);
-};
-
-// Шкала счастья и кормление
-var happiness = 20;
-function addHappiness(pts) {
-  happiness = Math.min(100, happiness + pts);
-  document.getElementById('happyFill').style.width = happiness + '%';
-  document.getElementById('happyPct').textContent = happiness + '%';
-
-  if (happiness >= 100) {
-    setTimeout(function() {
-      mover.classList.remove('backflip'); void mover.offsetWidth; mover.classList.add('backflip');
-      playBarkSound();
-      showDogBubble("100% счастья! Обещанное сальто назад выполнено! 🤸‍♂️🩵");
-      var r = mover.getBoundingClientRect();
-      spawnBurst(r.left + r.width/2, r.top - 10, 40);
-      happiness = 20;
-      setTimeout(function() {
-        document.getElementById('happyFill').style.width = '20%';
-        document.getElementById('happyPct').textContent = '20%';
-      }, 1500);
-    }, 350);
-  }
-}
-
-var treatReplies = {
-  juice: "Ням! Апельсиновый сок — сразу вспоминаю твою улыбку 🧃🧡 (+30%)",
-  teos: "Ммм, топовый йогурт Teos! Такса ставит 5+ за презентацию 🥣🩵 (+40%)",
-  berry: "Малинка в шоколаде! Сладкое лекарство для настроения 🍓🍫 (+30%)"
-};
-
-function feedDog(type) {
-  showDogBubble(treatReplies[type]);
-  var r = mover.getBoundingClientRect();
-  spawnBurst(r.left + r.width/2, r.top + 10, 20);
-  addHappiness(type === 'teos' ? 40 : 30);
-}
-
-var ghost = document.getElementById('dragGhost'), activeTreat = null;
-document.querySelectorAll('.treat-item').forEach(function(item) {
-  item.onclick = function() { feedDog(this.getAttribute('data-treat')); };
-  item.addEventListener('pointerdown', function(e) {
-    activeTreat = this.getAttribute('data-treat');
-    ghost.textContent = this.getAttribute('data-icon');
-    ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px';
-    ghost.style.display = 'block';
-  });
-});
-
-window.addEventListener('pointermove', function(e) {
-  if (!activeTreat) return;
-  ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px';
-});
-
-window.addEventListener('pointerup', function(e) {
-  if (!activeTreat) return;
-  ghost.style.display = 'none';
-  var r = mover.getBoundingClientRect();
-  if (e.clientX >= r.left - 25 && e.clientX <= r.right + 25 && e.clientY >= r.top - 25 && e.clientY <= r.bottom + 25) {
-    feedDog(activeTreat);
-  }
-  activeTreat = null;
-});
-
-mover.onclick = function() {
-  playBarkSound();
-  showDogBubble(isFinaleDog ? "Я тоже тебя очень люблю! 🩵" : "Гав-гав! Покорми меня до 100% или нажми «Голос» 🐾");
-  var r = mover.getBoundingClientRect();
-  spawnBurst(r.left + r.width/2, r.top + 10, 16);
-};
-
-// Слайды воспоминаний
-var allSlides = [
-  {cat:"warm",emoji:"🎮",date:"7 января 2025",title:"Strike Arena • Начало",her:"...",me:"Смотри, вот так нужно ровно протирать компы ✨",note:"Твоя самая первая стажировка, когда ты скромно промолчала, а я проводил тебе первый мастер-класс."},
-  {cat:"fun",mood:"fun",emoji:"🧹",date:"Рабочие будни",title:"Ревизор по коврикам",her:"Коврик снова лежит неровно! И тут пыль 👀",me:"Виноват, товарищ начальник, сейчас исправлю 😂",note:"Ученица быстро превзошла учителя и превратила обычную уборку в наш любимый мем."},
-  {cat:"warm",emoji:"☕",date:"Смены вдвоём",title:"Болтовня без остановки",her:"Рассказывай ещё, смена только началась 💬",me:"С тобой время вообще незаметно летит ☕",note:"Те самые уютные рабочие часы, когда нам всегда было о чём поговорить."},
-  {cat:"warm",emoji:"🚶‍♂️",date:"Первые шаги",title:"Наша первая прогулка",her:"Оказывается, вне работы ты ещё интереснее 🌙",me:"Будто сто лет уже знакомы ✨",note:"Когда смены остались за дверью и мы впервые пошли гулять вдвоём."},
-  {cat:"warm",emoji:"🎬",date:"Тот самый вечер",title:"Кино с тобой и Дашей",her:"Пойдём, будет весело 🍿",me:"Ура, согласилась! (а внутри жутко волновался)",note:"Тогда я безумно боялся тебя позвать, но чувствовал себя самым счастливым."},
-  {cat:"warm",mood:"calm",emoji:"🌌",date:"Ночные откровения",title:"Доверие без границ",her:"Я всегда рядом и помогу, во всём 🤍",me:"Спасибо, что выслушала моё прошлое 🌌",note:"Наши ночные прогулки по спящему городу и настоящая поддержка друг друга."},
-  {cat:"fun",mood:"fun",emoji:"🚗",date:"История на колёсах",title:"Поездка с Вадимом",her:"Ну и приключения с твоей машиной 😅",me:"Зато вместе поехали забирать 🚗",note:"Как мы впервые поехали с Вадимом за моей машиной, которую он поцарапал."},
-  {cat:"warm",emoji:"🧃",date:"Маленькие радости",title:"Апельсиновые соки",her:"Урааа, мой любимый сок! 🧃🧡",me:"Ради такой улыбки хоть каждый день буду носить",note:"Твоя искренняя радость заряжала меня теплом на целый день вперёд."},
-  {cat:"fun",mood:"fun",emoji:"👻",date:"Наши приколы",title:"Как мы напугали парня",her:"Ахаха, видел его лицо?! 😂",me:"Я щас сам от смеха упаду 👻",note:"Когда мы бесились, дурачились и случайно до полусмерти напугали прохожего."},
-  {cat:"fun",mood:"fun",emoji:"🥤",date:"Перехват",title:"Спалил с гранатовым Lit",her:"Это не то, что ты подумал 👀🥤",me:"Попалась с поличным! 😂",note:"Твоё лицо в ту секунду, когда я поймал тебя с гранатовым Lit Energy, бесценно."},
-  {cat:"warm",mood:"calm",emoji:"🌙",date:"7–8 августа",title:"Голосовые до утра",her:"Записала тебе ещё одно голосовое на 3 минуты 🎙️",me:"Слушаю и улыбаюсь в темноте 🌙",note:"Ночные переписки на одной волне, когда не хотелось ложиться спать."},
-  {cat:"fun",mood:"fun",emoji:"📸",date:"9–11 августа",title:"Звезда и «фотик щёлкает»",her:"Осторожно, фотик щёлкает 📸✨",me:"Главное за рулём — не врезаться 😂",note:"Уроки вождения, приколы про звезду в нике и самая быстрая рука на Диком Западе."},
-  {cat:"fun",mood:"fun",emoji:"🐾",date:"14 августа",title:"Порода «майнчкин»",her:"Я вообще-то добрая и милая 🐾",me:"Ага, настоящий майнчкин — милая, но с характером 🐱",note:"То самое идеальное сравнение, которое подходит тебе на все сто."},
-  {cat:"fun",mood:"fun",emoji:"🪟",date:"17 августа",title:"Окно второго этажа",her:"Спасаемся от Роксаны! 🪟😂",me:"План побега как в боевике выполнен!",note:"Наш «вечер мечты» с адреналином и смехом до слёз."},
-  {cat:"fun",mood:"fun",emoji:"🤸‍♂️",date:"20–23 августа",title:"«Гав!» и сальто назад",her:"Клянись! И с тебя сальто назад 🤸‍♂️",me:"Гав! Клянусь (но сальто лучше не надо) 😅",note:"Локальные мемы, которые понимаем только мы двое."},
-  {cat:"warm",emoji:"🍓",date:"25–30 августа",title:"Малинка в шоколаде",her:"Малинка и чокопайки лечат всё 🍓🍫",me:"Главное, чтобы рядом был свой человек 🤍",note:"Лучшее лекарство от любого настроения и разговоры по душам."},
-  {cat:"fun",mood:"fun",emoji:"🚕",date:"Забота",title:"Заблудившийся «курьер»",her:"Ты же сказал, что курьера отправил?! 🤒",me:"Курьер заблудился и спалился, выздоравливай 🚕🩵",note:"Когда ты заболела, я приехал сам, но заблудился по дороге и раскрыл себя."},
-  {cat:"warm",emoji:"💐",date:"Сентябрь",title:"Букет «под цвет»",her:"Какая красота, прямо под цвет 💐✨",me:"Приказ: освобождаешься от всех дел!",note:"Авторская флористика ручной сборки и забота о твоём настроении."},
-  {cat:"warm",emoji:"🌷",date:"Примирение",title:"Цветы из TikTok",her:"Я же говорила, тебе нельзя сидеть в TikTok! 🌷",me:"Зато оттуда взял идею, чтобы ты снова улыбнулась 🤍",note:"Когда я тебя обидел, почувствовал вину и привёз цветы из твоих запретных видео."},
-  {cat:"warm",mood:"calm",emoji:"🌊",date:"Поддержка на расстоянии",title:"Ростов и ты на море",her:"Я рядом, даже за сотни километров, всё будет хорошо 🌊🤍",me:"Спасибо за ту невероятную поддержку в Ростове, когда ты была на море",note:"Я безумно благодарен тебе за то, как сильно ты меня тогда поддерживала, даже отдыхая на море."},
-  {cat:"warm",mood:"calm",emoji:"🃏",date:"Уютный вечер",title:"Ночёвка и карты",her:"Давай в карты, а фильм пусть фоном идёт 🃏📺",me:"Мне так хорошо просто сидеть рядом с тобой",note:"Хоть финал вечера вышел обидным, но то, как мы играли в карты, принесло настоящий кайф."},
-  {cat:"warm",mood:"calm",emoji:"🤍",date:"Трогательный момент",title:"Слёзы из-за контракта",her:"Не подписывай, пожалуйста... 😢🤍",me:"Я никогда не забуду эти слёзы, ты мне безумно дорога",note:"Именно тогда стало по-настоящему понятно, насколько сильно мы друг другу дороги."},
-  {cat:"warm",mood:"calm",emoji:"🌧️",date:"10 окт — 8 дек",title:"Самый тяжёлый период",her:"...",me:"Жаль, что 8 декабря всё закончилось именно так 🌧️",note:"Было много испытаний, но всё светлое, что было между нами, навсегда в моём сердце."},
-  {cat:"warm",mood:"finale",emoji:"🩵",date:"Главное",title:"Я люблю тебя",isFinale:true}
-];
-
 var warmReasons = [
-  "За твою невероятную поддержку из Ростова, когда ты была на море 🌊🤍",
-  "За то, как искренне ты радовалась простому апельсиновому соку 🧃",
-  "За наши ночные прогулки и разговоры, когда весь мир засыпал 🌌",
-  "За твой смех до слёз и то, как легко нам всегда было вдвоём ✨",
-  "За то, что ты стала самым лучшим опытом в моей жизни 🩵"
+'За твою искреннюю поддержку, даже когда нас разделяли сотни километров 🩵',
+'За твой заразительный смех, после которого любые проблемы кажутся мелочью ✨',
+'За то, что с тобой даже обычный вечер становится особенным воспоминанием 🌙',
+'За твою доброту, тепло и умение быть рядом в нужную минуту 🤍',
+'За все наши уютные истории, шутки и моменты, которые навсегда со мной 💫'
 ];
-var reasonIdx = 0, slides = allSlides.slice(), idx = 0;
-
-function rebuildProgress() {
-  var pb = document.getElementById('progressBar'); pb.innerHTML = '';
-  slides.forEach(function() { var d = document.createElement('div'); d.className = 'seg'; pb.appendChild(d); });
+var quizData = [
+{
+q: 'Какую деталь в машине пришлось спасать без огня, чтобы не устроить фаер-шоу?',
+a: ['Прикипевшую гайку топливного фильтра', 'Крышку омывателя', 'Болт на зимнем колесе'],
+c: 0
+},
+{
+q: 'Где серый кот устроил себе самое уютное спальное место?',
+a: ['На клавиатуре в клубе', 'Прямо внутри раковины в ванной', 'В коробке из-под пылесоса'],
+c: 1
+},
+{
+q: 'Куда отправили прохожего у турникетов, когда он искал «КБшку»?',
+a: ['В аптеку', 'Обратно на электричку', 'За шаурмой'],
+c: 2
+},
+{
+q: 'Откуда ты поддерживала меня тёплыми словами, когда я был в Ростове?',
+a: ['Находясь на море', 'Из соседнего вагона', 'Из кафе'],
+c: 0
+},
+{
+q: 'С каким прибором пришлось разбираться над раковиной, чтобы понять, куда лить воду?',
+a: ['С кофемашиной', 'С резервуаром от пылесоса', 'С увлажнителем'],
+c: 1
 }
-
-document.querySelectorAll('.f-btn').forEach(function(btn) {
-  btn.onclick = function() {
-    var cat = this.getAttribute('data-cat');
-    slides = cat === 'all' ? allSlides.slice() : allSlides.filter(function(s){ return s.cat === cat; });
-    document.querySelectorAll('.f-btn').forEach(function(b){ b.classList.toggle('active', b === btn); });
-    rebuildProgress(); renderSlide(0);
-  };
-});
-
+];
+var SLIDE_KEY = 'you_katy_active_slide';
+var QUIZ_KEY = 'you_katy_quiz_progress';
+var savedSlide = parseInt(localStorage.getItem(SLIDE_KEY) || '0', 10);
+var idx = (!isNaN(savedSlide) && savedSlide >= 0 && savedSlide < slides.length) ? savedSlide : 0;
+var reasonIdx = 0;
+var qState = JSON.parse(localStorage.getItem(QUIZ_KEY) || 'null') || {
+step: 0,
+score: 0,
+done: false
+};
 function renderSlide(newIdx) {
-  idx = Math.max(0, Math.min(slides.length - 1, newIdx));
-  var s = slides[idx];
-  document.getElementById('bg').className = s.mood === 'fun' ? 'mood-fun' : (s.mood === 'calm' ? 'mood-calm' : (s.mood === 'finale' ? 'mood-finale' : ''));
-  document.querySelectorAll('.seg').forEach(function(seg, i){ seg.classList.toggle('done', i < idx); seg.classList.toggle('active', i === idx); });
-  document.getElementById('slideCounter').textContent = (idx + 1) + ' / ' + slides.length;
-  document.getElementById('prevBtn').disabled = idx === 0;
-  document.getElementById('nextBtn').textContent = idx === slides.length - 1 ? 'В начало ↺' : 'Дальше →';
-
-  if (s.isFinale) {
-    isFinaleDog = true;
-    mover.classList.add('paused', 'finale-love');
-    mover.classList.remove('pose-sit', 'pose-lie');
-    mover.style.transform = 'translateX(' + Math.max(0, (track.offsetWidth - mover.offsetWidth)/2) + 'px)';
-    dogFlip.style.transform = 'scaleX(1)';
-  } else {
-    isFinaleDog = false;
-    mover.classList.remove('finale-love');
-    if (dogPose === 'walk') mover.classList.remove('paused');
-  }
-
-  var stage = document.getElementById('stage');
-  if (s.isFinale) {
-    stage.innerHTML =
-      '<div class="card finale-card">' +
-        '<div class="chat-title" style="justify-content:center;margin-bottom:8px">🩵 Я люблю тебя</div>' +
-        '<div class="slide-text">Я до сих пор безумно тобой дорожу и скучаю по тебе каждый день. Мне всё ещё кажется, что это долгий сон, после которого меня разбудят, я возьму телефон — и у нас снова всё будет по-старому.</div>' +
-        '<div class="finale-soul">Я сделал всё это не для того, чтобы добиться тебя, а для того, чтобы ты помнила меня и не забывала, как нам было хорошо поначалу. Спасибо тебе за всё — ты была самым лучшим опытом в моей жизни. Отпустить я тебя не смогу, но хотя бы оставлю маленькую часть себя этим приложением 🩵</div>' +
-        '<div class="capsule-box"><div class="capsule-text" id="capTxt">' + warmReasons[0] + '</div><button class="capsule-btn" id="capBtn">Ещё причина, почему я тебя ценю ✨</button></div>' +
-        '<button class="env-btn" id="envBtn">💌 Открыть конверт с пожеланием</button>' +
-        '<div class="env-letter" id="envLet">Катюш, с наступающим Новым годом тебя 🎄🩵 Пусть в новом году у тебя на душе всегда будет тепло, рядом будут только искренние люди, а все мечты сбываются. Спасибо за всё 🤍</div>' +
-        '<div class="farewell-line">Надеюсь, что у тебя в жизни всё наладится и всё получится. Прости за всё. Пока 🤍</div>' +
-        '<button class="btn" id="hugBtn">Обнять мысленно 🩵</button>' +
-      '</div>';
-    document.getElementById('capBtn').onclick = function(e) {
-      reasonIdx = (reasonIdx + 1) % warmReasons.length;
-      document.getElementById('capTxt').textContent = warmReasons[reasonIdx];
-      spawnBurst(e.clientX, e.clientY, 15);
-    };
-    document.getElementById('envBtn').onclick = function(e) {
-      var l = document.getElementById('envLet'); l.classList.toggle('open');
-      this.textContent = l.classList.contains('open') ? '💌 Свернуть письмо' : '💌 Открыть конверт с пожеланием';
-      if (l.classList.contains('open')) spawnBurst(e.clientX, e.clientY, 25);
-    };
-    document.getElementById('hugBtn').onclick = function(e) { spawnBurst(e.clientX, e.clientY, 45); };
-  } else {
-    stage.innerHTML =
-      '<div class="card">' +
-        '<div class="chat-header"><div class="chat-title">' + s.emoji + ' ' + s.title + '</div><div class="chat-date">' + s.date + '</div></div>' +
-        '<div class="chat-box">' +
-          '<div class="msg msg-her"><span class="msg-author">Катя 🩵</span>' + s.her + '</div>' +
-          '<div class="msg msg-me"><span class="msg-author">Я</span>' + s.me + '</div>' +
-        '</div>' +
-        '<div class="chat-note">' + s.note + '</div>' +
-      '</div>';
-    stage.querySelectorAll('.msg, .chat-note').forEach(function(el) {
-      el.onclick = function(e) { spawnBurst(e.clientX, e.clientY, 14); };
-    });
-  }
+if (newIdx < 0) newIdx = slides.length - 1;
+if (newIdx >= slides.length) newIdx = 0;
+idx = newIdx;
+localStorage.setItem(SLIDE_KEY, String(idx));
+document.getElementById('counter').textContent = (idx + 1) + ' / ' + slides.length;
+document.getElementById('progressBar').style.width = (((idx + 1) / slides.length) * 100) + '%';
+var s = slides[idx];
+var stage = document.getElementById('stage');
+if (s.isFinale) {
+stage.innerHTML =
+'' +
+'🩵 Я люблю тебя' +
+'Я до сих пор безумно тобой дорожу и скучаю по тебе каждый день. Мне всё ещё кажется, что это долгий сон, после которого меня разбудят, я возьму телефон — и у нас снова всё будет по-старому.' +
+'Я сделал всё это не для того, чтобы добиться тебя, а для того, чтобы ты помнила меня и не забывала, как нам было хорошо поначалу. Спасибо тебе за всё — ты была самым лучшим опытом в моей жизни. Отпустить я тебя не смогу, но хотя бы оставлю маленькую часть себя этим приложением 🩵' +
+'' + warmReasons[reasonIdx] + 'Ещё причина, почему я тебя ценю ✨' +
+'💌 Открыть конверт с пожеланием' +
+'Катюш, с наступающим Новым годом тебя 🎄🩵 Пусть в новом году у тебя на душе всегда будет тепло, рядом будут только искренние люди, а все мечты сбываются. Спасибо за всё 🤍' +
+'' +
+'Надеюсь, что у тебя в жизни всё наладится и всё получится. Прости за всё. Пока 🤍' +
+'Обнять мысленно 🩵' +
+'';
+renderMiniQuiz();
+document.getElementById('capBtn').onclick = function(e) {
+reasonIdx = (reasonIdx + 1) % warmReasons.length;
+document.getElementById('capTxt').textContent = warmReasons[reasonIdx];
+spawnBurst(e.clientX, e.clientY, 15);
+};
+document.getElementById('envBtn').onclick = function(e) {
+var l = document.getElementById('envLet');
+l.classList.toggle('open');
+this.textContent = l.classList.contains('open') ? '💌 Свернуть письмо' : '💌 Открыть конверт с пожеланием';
+if (l.classList.contains('open')) spawnBurst(e.clientX, e.clientY, 25);
+};
+document.getElementById('hugBtn').onclick = function(e) {
+spawnBurst(e.clientX, e.clientY, 45);
+};
+} else {
+stage.innerHTML =
+'' +
+'' + s.emoji + ' ' + s.title + '' + s.date + '' +
+'' +
+'Катя 🩵' + s.her + '' +
+'Я' + s.me + '' +
+'' +
+'' + s.note + '' +
+'';
+stage.querySelectorAll('.msg, .chat-note').forEach(function(el) {
+el.onclick = function(e) {
+spawnBurst(e.clientX, e.clientY, 14);
+};
+});
 }
-
+}
+function renderMiniQuiz() {
+var box = document.getElementById('quizBox');
+if (!box) return;
+if (qState.done) {
+box.innerHTML =
+'🩵 Мини-тест пройден: ' + qState.score + ' из ' + quizData.length + '' +
+'Спасибо, что помнишь каждую нашу мелочь ✨' +
+'Пройти тест заново';
+document.getElementById('qReset').onclick = function() {
+qState = { step: 0, score: 0, done: false };
+localStorage.setItem(QUIZ_KEY, JSON.stringify(qState));
+renderMiniQuiz();
+};
+return;
+}
+var item = quizData[qState.step];
+var btns = item.a.map(function(txt, i) {
+return '' + txt + '';
+}).join('');
+box.innerHTML =
+'Мини-викторина • Вопрос ' + (qState.step + 1) + ' из ' + quizData.length + '' +
+'' + item.q + '' +
+btns;
+box.querySelectorAll('button').forEach(function(b) {
+b.onclick = function(e) {
+var chosen = parseInt(this.getAttribute('data-i'), 10);
+if (chosen === item.c) {
+qState.score++;
+spawnBurst(e.clientX, e.clientY, 22);
+}
+qState.step++;
+if (qState.step >= quizData.length) {
+qState.done = true;
+}
+localStorage.setItem(QUIZ_KEY, JSON.stringify(qState));
+renderMiniQuiz();
+};
+});
+}
 document.getElementById('prevBtn').onclick = function() { renderSlide(idx - 1); };
 document.getElementById('nextBtn').onclick = function() { renderSlide(idx === slides.length - 1 ? 0 : idx + 1); };
 document.getElementById('randBtn').onclick = function() {
-  var max = slides[slides.length - 1].isFinale ? slides.length - 1 : slides.length;
-  renderSlide(Math.floor(Math.random() * Math.max(1, max)));
+var max = slides[slides.length - 1].isFinale ? slides.length - 1 : slides.length;
+renderSlide(Math.floor(Math.random() * Math.max(1, max)));
 };
-
 var touchX = 0;
-document.addEventListener('touchstart', function(e) { touchX = e.changedTouches[0].screenX; }, {passive:true});
+document.addEventListener('touchstart', function(e) {
+touchX = e.changedTouches[0].screenX;
+}, { passive: true });
 document.addEventListener('touchend', function(e) {
-  if (activeTreat) return;
-  var dx = e.changedTouches[0].screenX - touchX;
-  if (Math.abs(dx) > 50) renderSlide(dx < 0 ? idx + 1 : idx - 1);
-}, {passive:true});
-
-var c = document.getElementById('particles'), ctx = c.getContext('2d'), pw = c.width = innerWidth, ph = c.height = innerHeight;
-window.onresize = function() { pw = c.width = innerWidth; ph = c.height = innerHeight; };
+var dx = e.changedTouches[0].screenX - touchX;
+if (Math.abs(dx) > 50) {
+renderSlide(dx < 0 ? idx + 1 : idx - 1);
+}
+}, { passive: true });
+var c = document.getElementById('particles'),
+ctx = c.getContext('2d'),
+pw = c.width = innerWidth,
+ph = c.height = innerHeight;
+window.onresize = function() {
+pw = c.width = innerWidth;
+ph = c.height = innerHeight;
+};
 var stars = [], bursts = [];
-for (var i = 0; i < 55; i++) stars.push({x:Math.random()*pw, y:Math.random()*ph, r:0.7+Math.random()*1.6, p:Math.random()*6, s:0.02+Math.random()*0.02});
-
+for (var i = 0; i < 55; i++) {
+stars.push({
+x: Math.random() * pw,
+y: Math.random() * ph,
+r: 0.7 + Math.random() * 1.6,
+p: Math.random() * 6,
+s: 0.02 + Math.random() * 0.02
+});
+}
 function spawnBurst(x, y, n) {
-  for (var i = 0; i < n; i++) {
-    var a = Math.random()*Math.PI*2, sp = 2+Math.random()*5;
-    bursts.push({x:x, y:y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp-2, r:4+Math.random()*3, a:1});
-  }
+for (var i = 0; i < n; i++) {
+var a = Math.random() * Math.PI * 2,
+sp = 2 + Math.random() * 5;
+bursts.push({
+x: x,
+y: y,
+vx: Math.cos(a) * sp,
+vy: Math.sin(a) * sp - 2,
+r: 4 + Math.random() * 3,
+a: 1
+});
 }
-
+}
 function anim() {
-  ctx.clearRect(0, 0, pw, ph);
-  stars.forEach(function(st) {
-    st.p += st.s; ctx.globalAlpha = 0.3 + (Math.sin(st.p)+1)*0.35; ctx.fillStyle = '#bae6fd';
-    ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI*2); ctx.fill();
-  });
-  for (var i = bursts.length - 1; i >= 0; i--) {
-    var b = bursts[i]; b.x += b.vx; b.y += b.vy; b.vy += 0.12; b.a -= 0.02;
-    if (b.a <= 0) { bursts.splice(i, 1); continue; }
-    ctx.globalAlpha = b.a; ctx.fillStyle = '#38bdf8';
-    ctx.beginPath(); ctx.moveTo(b.x, b.y + b.r*0.3);
-    ctx.bezierCurveTo(b.x, b.y, b.x-b.r, b.y, b.x-b.r, b.y+b.r*0.6);
-    ctx.bezierCurveTo(b.x-b.r, b.y+b.r*1.1, b.x, b.y+b.r*1.4, b.x, b.y+b.r*1.7);
-    ctx.bezierCurveTo(b.x, b.y+b.r*1.4, b.x+b.r, b.y+b.r*1.1, b.x+b.r, b.y+b.r*0.6);
-    ctx.bezierCurveTo(b.x+b.r, b.y, b.x, b.y, b.x, b.y+b.r*0.3); ctx.fill();
-  }
-  requestAnimationFrame(anim);
+ctx.clearRect(0, 0, pw, ph);
+stars.forEach(function(st) {
+st.p += st.s;
+ctx.globalAlpha = 0.3 + (Math.sin(st.p) + 1) * 0.35;
+ctx.fillStyle = '#bae6fd';
+ctx.beginPath();
+ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+ctx.fill();
+});
+for (var i = bursts.length - 1; i >= 0; i--) {
+var b = bursts[i];
+b.x += b.vx;
+b.y += b.vy;
+b.vy += 0.12;
+b.a -= 0.02;
+if (b.a <= 0) {
+bursts.splice(i, 1);
+continue;
 }
+ctx.globalAlpha = b.a;
+ctx.fillStyle = '#38bdf8';
+ctx.beginPath();
+ctx.moveTo(b.x, b.y + b.r * 0.3);
+ctx.bezierCurveTo(b.x, b.y, b.x - b.r, b.y, b.x - b.r, b.y + b.r * 0.6);
+ctx.bezierCurveTo(b.x - b.r, b.y + b.r * 1.1, b.x, b.y + b.r * 1.4, b.x, b.y + b.r * 1.7);
+ctx.bezierCurveTo(b.x, b.y + b.r * 1.4, b.x + b.r, b.y + b.r * 1.1, b.x + b.r, b.y + b.r * 0.6);
+ctx.bezierCurveTo(b.x + b.r, b.y, b.x, b.y, b.x, b.y + b.r * 0.3);
+ctx.fill();
+}
+requestAnimationFrame(anim);
+}
+renderSlide(idx);
 anim();
-</script>
-</body>
-</html>
-
