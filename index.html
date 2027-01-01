@@ -989,6 +989,36 @@ renderSlide = function(newIdx) {
     notifyMe('👀 Катя дошла до последнего слайда «Вернуть общение»!');
   }
 };
+// === КНОПКА «ЕСЛИ СТАЛО ГРУСТНО» ===
+var sadSupportList = [
+  '🐾 Такса уже бежит тебя обнимать! Любая грусть временно, а ты — самая лучшая 🩵',
+  '✨ Помни: даже за самыми тёмными тучами всегда есть солнце. Я рядом, просто улыбнись 🤍',
+  '🍓 Срочный рецепт от таксы: глубокий вдох, вкусняшка и мысль о том, как сильно тобой дорожат 🩵',
+  '🛡️ Режим защиты включён! Такса официально прогнала всю грусть с района. У тебя всё получится 💪🐾',
+  '💌 Напоминание на сегодня: ты невероятная, красивая и заслуживаешь только самого тёплого 🩵✨'
+];
+var sadIdx = 0;
+
+document.getElementById('sadBtn').onclick = function() {
+  playBarkSound();
+  var acc = document.getElementById('dogAcc');
+  acc.textContent = '🎀';
+  acc.className = 'dog-acc';
+  mover.classList.remove('bark-jump');
+  void mover.offsetWidth;
+  mover.classList.add('bark-jump');
+
+  showDogBubble(sadSupportList[sadIdx]);
+  sadIdx = (sadIdx + 1) % sadSupportList.length;
+
+  var r = mover.getBoundingClientRect();
+  spawnBurst(r.left + r.width / 2, r.top - 10, 45);
+  setTimeout(function() { spawnBurst(innerWidth / 2, innerHeight / 3, 35); }, 300);
+
+  if (typeof notifyMe === 'function') {
+    notifyMe('🌧 Катя нажала кнопку «Если стало грустно» — возможно, ей сейчас нужна твоя поддержка 🩵');
+  }
+};
 
 </script>
 </body>
