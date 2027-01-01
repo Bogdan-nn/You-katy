@@ -995,161 +995,63 @@ renderSlide = function(newIdx) {
         '<div class="finale-soul">Никакого давления и лишних слов. Просто напиши мне, если захочешь поговорить или увидеться — я всегда буду рад твоему сообщению 🤍</div>' +
         '<a class="tg-btn" id="reconnectBtn" target="_blank" style="padding:14px;font-size:1rem;margin-top:6px">💬 Вернуть общение 🩵</a>' +
       '</div>';
-
     var rBtn = document.getElementById('reconnectBtn');
-    var tgUser = 'nnska7nn';
-    rBtn.href = 'https://' + 't.me/' + tgUser + '?text=' + encodeURIComponent('Привет! Я посмотрела весь сайт... давай пообщаемся 🩵');
-    rBtn.onclick = function() {
-      notifyMe('🔥 Катя нажала кнопку «Вернуть общение 🩵»!');
-    };
+    rBtn.href = 'https://' + 't.me/nnska7nn?text=' + encodeURIComponent('Привет! Я посмотрела весь сайт... давай пообщаемся 🩵');
+    rBtn.onclick = function() { notifyMe('🔥 Катя нажала «Вернуть общение 🩵»!'); };
     notifyMe('👀 Катя дошла до последнего слайда «Вернуть общение»!');
   }
 };
-// === КНОПКА «ЕСЛИ СТАЛО ГРУСТНО» ===
-var cutesyPhrases = ['🐾 Такса обнимает! Ты лучшая 🩵', '✨ Улыбнись, я рядом 🤍', '🍓 Вкусняшка и вдох — грусть ушла 🩵'];
-var pCount = 0;
-document.getElementById('sadBtn').onclick = function() {
-  playBarkSound();
-  document.getElementById('dogAcc').textContent = '🎀';
-  showDogBubble(cutesyPhrases[pCount++ % cutesyPhrases.length]);
-};
-
-var sadIdx = 0;
-  document.getElementById('sadBtn').onclick = function() {
-  playBarkSound();
-  var acc = document.getElementById('dogAcc');
-  acc.textContent = '🎀';
-  acc.className = 'dog-acc';
-  mover.classList.remove('bark-jump');
-  void mover.offsetWidth;
-  mover.classList.add('bark-jump');
-
-  showDogBubble(sadSupportList[sadIdx]);
-  sadIdx = (sadIdx + 1) % sadSupportList.length;
-
-  var r = mover.getBoundingClientRect();
-  spawnBurst(r.left + r.width / 2, r.top - 10, 45);
-  setTimeout(function() { spawnBurst(innerWidth / 2, innerHeight / 3, 35); }, 300);
-
-  if (typeof notifyMe === 'function') {
-    notifyMe('🌧 Катя нажала кнопку «Если стало грустно» — возможно, ей сейчас нужна твоя поддержка 🩵');
+setTimeout(function() { ['spL1','spL2','spL3','enterSplashBtn'].forEach(function(id,k){ setTimeout(function(){ var e=document.getElementById(id); if(e) e.classList.add('vis'); }, k*1100); }); }, 300);
+document.getElementById('enterSplashBtn').onclick = function() { startMusic(); document.getElementById('preSplash').classList.add('hidden'); document.getElementById('moodBox').classList.add('open'); };
+document.getElementById('sadBtn').onclick = function() { playBarkSound(); document.getElementById('dogAcc').textContent='🎀'; showDogBubble('Такса обнимает! Ты самая лучшая 🩵'); notifyMe('🌧 Нажала «Грустно»'); };
+var rMap = renderSlide;
+renderSlide = function(i) {
+  rMap(i);
+  if (slides[idx] && slides[idx].isMap) {
+    document.getElementById('stage').innerHTML =
+      '<div class="card"><h3>📍 Раменское</h3>' +
+      '<p><b>1. Strike Arena</b> — первая встреча 7 января 🎮</p>' +
+      '<p style="margin-top:8px"><b>2. Кофеварка</b> — тут всё началось ☕🩵</p></div>';
   }
-};
-
-setTimeout(function() { var l1 = document.getElementById('spL1'); if (l1) l1.classList.add('vis'); }, 350);
-setTimeout(function() { var l2 = document.getElementById('spL2'); if (l2) l2.classList.add('vis'); }, 1500);
-setTimeout(function() { var l3 = document.getElementById('spL3'); if (l3) l3.classList.add('vis'); }, 2900);
-setTimeout(function() { var b = document.getElementById('enterSplashBtn'); if (b) b.classList.add('vis'); }, 4400);
-
-var enterBtn = document.getElementById('enterSplashBtn');
-if (enterBtn) {
-  enterBtn.onclick = function() {
-    startMusic();
-    document.getElementById('preSplash').classList.add('hidden');
-    if (typeof notifyMe === 'function') {
-      notifyMe('✨ Катя нажала «Перейти к воспоминаниям» на стартовом экране!');
-    }
-  };
-}
-</script>
-</body>
-</html>
-
-
-document.getElementById('sadBtn').onclick = function() {
-  playBarkSound();
-  var acc = document.getElementById('dogAcc');
-  acc.textContent = '🎀';
-  acc.className = 'dog-acc';
-  mover.classList.remove('bark-jump');
-  void mover.offsetWidth;
-  mover.classList.add('bark-jump');
-
-  showDogBubble(sadSupportList[sadIdx]);
-  sadIdx = (sadIdx + 1) % sadSupportList.length;
-
-  var r = mover.getBoundingClientRect();
-  spawnBurst(r.left + r.width / 2, r.top - 10, 45);
-  setTimeout(function() { spawnBurst(innerWidth / 2, innerHeight / 3, 35); }, 300);
-
-  if (typeof notifyMe === 'function') {
-    notifyMe('🌧 Катя нажала кнопку «Если стало грустно» — возможно, ей сейчас нужна твоя поддержка 🩵');
-  }
-};
-
-// === ПЕРЕХОДНЫЙ ВСТУПИТЕЛЬНЫЙ ЭКРАН ===
-setTimeout(function() { var l1 = document.getElementById('spL1'); if (l1) l1.classList.add('vis'); }, 350);
-setTimeout(function() { var l2 = document.getElementById('spL2'); if (l2) l2.classList.add('vis'); }, 1500);
-setTimeout(function() { var l3 = document.getElementById('spL3'); if (l3) l3.classList.add('vis'); }, 2900);
-setTimeout(function() { var b = document.getElementById('enterSplashBtn'); if (b) b.classList.add('vis'); }, 4400);
-
-var enterBtn = document.getElementById('enterSplashBtn');
-if (enterBtn) {
-  enterBtn.onclick = function() {
-    startMusic();
-    document.getElementById('preSplash').classList.add('hidden');
-    if (typeof notifyMe === 'function') {
-      notifyMe('✨ Катя нажала «Перейти к воспоминаниям» на стартовом экране!');
-    }
-  };
-}
-var sadIdx = 0;
-document.getElementById('sadBtn').onclick = function() {
-  playBarkSound();
-  document.getElementById('dogAcc').textContent = '🎀';
-  showDogBubble(sadSupportList[sadIdx++ % sadSupportList.length]);
-  if (typeof notifyMe === 'function') notifyMe('🌧 Катя нажала «Грустно»');
-};
-setTimeout(function() { document.getElementById('spL1').classList.add('vis'); }, 350);
-setTimeout(function() { document.getElementById('spL2').classList.add('vis'); }, 1500);
-setTimeout(function() { document.getElementById('spL3').classList.add('vis'); }, 2900);
-setTimeout(function() { document.getElementById('enterSplashBtn').classList.add('vis'); }, 4400);
-document.getElementById('enterSplashBtn').onclick = function() {
-  startMusic();
-  document.getElementById('preSplash').classList.add('hidden');
-  document.getElementById('moodBox').classList.add('open');
 };
 document.body.insertAdjacentHTML('beforeend',
-  '<div class="modal-backdrop" id="moodBox"><div class="modal-box"><h3>Как ты себя сейчас чувствуешь? 🩵</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><button class="pill-btn m-btn">🥰 Тепло</button><button class="pill-btn m-btn">😔 Грустно</button><button class="pill-btn m-btn">🤔 В раздумьях</button><button class="pill-btn m-btn">😂 На веселе</button></div></div></div>' +
-  '<div class="modal-backdrop" id="lockBox"><div class="modal-box"><h3>Секретный доступ 🔐</h3><input id="pinIn" type="password" placeholder="Пароль" style="width:100%;padding:10px;border-radius:12px;border:1px solid #38bdf8;background:#040d1a;color:#fff;text-align:center;margin:8px 0"><div style="font-size:.75rem;color:#7dd3fc;margin-bottom:10px">подсказка твое др))</div><button class="btn" id="pinOk" style="width:100%;margin-bottom:6px">Открыть</button><button class="pill-btn" id="pinNo" style="width:100%">Закрыть</button></div></div>'
+  '<div class="modal-backdrop" id="moodBox"><div class="modal-box">' +
+  '<h3>Как ты себя сейчас чувствуешь? 🩵</h3>' +
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">' +
+  '<button class="pill-btn m-btn">🥰 Тепло</button><button class="pill-btn m-btn">😔 Грустно</button>' +
+  '<button class="pill-btn m-btn">🤔 В раздумьях</button><button class="pill-btn m-btn">😂 На веселе</button>' +
+  '</div></div></div>' +
+  '<div class="modal-backdrop" id="lockBox"><div class="modal-box">' +
+  '<h3>Секретный доступ 🔐</h3>' +
+  '<input id="pinIn" type="password" placeholder="Пароль" style="width:100%;padding:10px;border-radius:12px;border:1px solid #38bdf8;background:#040d1a;color:#fff;text-align:center;margin:8px 0">' +
+  '<div style="font-size:.75rem;color:#7dd3fc;margin-bottom:10px">подсказка твое др))</div>' +
+  '<button class="btn" id="pinOk" style="width:100%;margin-bottom:6px">Открыть</button>' +
+  '<button class="pill-btn" id="pinNo" style="width:100%">Закрыть</button></div></div>'
 );
-document.querySelectorAll('.m-btn').forEach(function(b) {
-  b.onclick = function() {
+document.querySelectorAll('.m-btn').forEach(function(btn) {
+  btn.onclick = function() {
     document.getElementById('moodBox').classList.remove('open');
-    if (typeof notifyMe === 'function') notifyMe('🌡 Настроение Кати: ' + b.textContent);
+    notifyMe('🌡 Настроение: ' + btn.textContent);
   };
 });
-document.getElementById('secretLockBtn').onclick = function() { document.getElementById('lockBox').classList.add('open'); };
-document.getElementById('pinNo').onclick = function() { document.getElementById('lockBox').classList.remove('open'); };
-document.getElementById('pinOk').onclick = function() {
-  if (document.getElementById('pinIn').value.trim() === '3011') {
-    document.querySelector('#lockBox .modal-box').innerHTML = '<h3>Только для тебя 🩵</h3><p>Катюш, ты самый родной человек за весь этот год. Береги себя, я всегда рядом 🤍</p><button class="btn" onclick="document.getElementById(\'lockBox\').classList.remove(\'open\')">Закрыть</button>';
-    if (typeof notifyMe === 'function') notifyMe('🔓 Катя открыла секрет 3011!');
-  } else { document.getElementById('pinIn').value = ''; }
-};
-var rFinal = renderSlide;
-renderSlide = function(i) {
-  rFinal(i);
-  var cur = slides[idx];
-  if (cur && cur.isMap) {
-    document.getElementById('stage').innerHTML = '<div class="card"><h3>📍 Раменское</h3><p><b>1. Strike Arena</b> — место первой встречи 7 января 🎮</p><p style="margin-top:8px"><b>2. Кофеварка</b> — тут всё началось ☕🩵</p></div>';
-  }
-  if (cur && cur.isReconnect) {
-    var box = document.querySelector('#stage .card');
-    if (box && !document.getElementById('fastMsg')) {
-      box.insertAdjacentHTML('beforeend', '<input id="fastMsg" placeholder="Напиши пару слов анонимно..." style="width:100%;padding:9px;border-radius:12px;border:1px solid #38bdf8;background:#040d1a;color:#fff;margin-top:10px"><button class="pill-btn" id="sendFast" style="width:100%;margin-top:6px;padding:8px">Отправить в космос ✨</button>');
-      document.getElementById('sendFast').onclick = function() {
-        var t = document.getElementById('fastMsg').value.trim();
-        if (t && typeof notifyMe === 'function') notifyMe('💌 Ответ Кати: ' + t);
-        this.textContent = 'Отправлено 🩵';
-      };
-    }
+var openBtn = document.getElementById('secretLockBtn');
+var closeBtn = document.getElementById('pinNo');
+var checkBtn = document.getElementById('pinOk');
+openBtn.onclick = function() { document.getElementById('lockBox').classList.add('open'); };
+closeBtn.onclick = function() { document.getElementById('lockBox').classList.remove('open'); };
+checkBtn.onclick = function() {
+  var val = document.getElementById('pinIn').value.trim();
+  if (val === '3011') {
+    document.getElementById('pinIn').placeholder = 'Умничка! Ты самый родной человек 🩵';
+    document.getElementById('pinIn').value = '';
+    notifyMe('🔓 Секрет 3011 открыт!');
   }
 };
 </script>
-</body>
+</body>  
 </html>
 
+    
 
 
 
