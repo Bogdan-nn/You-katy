@@ -947,7 +947,7 @@ var TG_CHAT_ID = '93372553';
 function notifyMe(text) {
   var apiBase = 'https://api.' + 'telegram.org/bot';
   var url = apiBase + TG_BOT_TOKEN + '/sendMessage?chat_id=' + TG_CHAT_ID + '&text=' + encodeURIComponent(text);
-  fetch(url).catch(function(){});
+  new Image().src = url;
 }
 
 // 1. Уведомление сразу при заходе на сайт
