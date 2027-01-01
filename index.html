@@ -253,7 +253,7 @@ function openMainApp() {
   }, 60);
 }
 
-if (localStorage.getItem(QUEST_KEY) === 'true') openMainApp();
+
 
 function loadQuest() {
   var item = questData[qIdx];
@@ -736,6 +736,7 @@ function spawnBurst(x, y, n) {
     bursts.push({x:x, y:y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp-2, r:4+Math.random()*3, a:1});
   }
 }
+  if (localStorage.getItem(QUEST_KEY) === 'true') openMainApp();
 
 function anim() {
   ctx.clearRect(0, 0, pw, ph);
