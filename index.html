@@ -114,6 +114,14 @@ html,body{height:100%;height:100dvh;overflow:hidden;background:#040d1a;color:#e6
 .nav-btn.primary{background:linear-gradient(135deg,#0284c7,#38bdf8);border:none;color:#fff;font-weight:600}
 .nav-btn:disabled{opacity:.3;pointer-events:none}
 .hint{text-align:center;font-size:.64rem;color:rgba(186,230,253,.5);margin-top:4px;flex-shrink:0}
+  .coupon-list{display:flex;flex-direction:column;gap:8px;margin:10px 0;text-align:left}
+.coupon-item{background:rgba(14,165,233,.16);border:1px dashed rgba(125,211,252,.55);border-radius:14px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.coupon-item.used{opacity:.55;border-style:solid;background:rgba(255,255,255,.04)}
+.coupon-info strong{display:block;font-size:.84rem;color:#fff;margin-bottom:2px}
+.coupon-info span{font-size:.73rem;color:#bae6fd}
+.coupon-use-btn{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;border:none;border-radius:10px;padding:7px 11px;font-size:.74rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.coupon-item.used .coupon-use-btn{background:rgba(255,255,255,.15);pointer-events:none}
+
 </style>
 </head>
 <body>
@@ -212,7 +220,7 @@ var questData = [
   {q:"Какую деталь в машине пришлось спасать без огня, чтобы не устроить фаер-шоу?",opts:["Прикипевшую гайку топливного фильтра","Крышку бачка омывателя","Болт на зимнем колесе"],ans:0,ok:"В точку! Без открытого огня, чтобы всё прошло гладко 🔧🩵",err:"Неа, вспомни ремонт топливного фильтра 😉"},
   {q:"Где серый кот решил устроить себе самое уютное спальное место?",opts:["На клавиатуре в клубе","Прямо внутри раковины в ванной","В коробке из-под пылесоса"],ans:1,ok:"Да! «А он всегда так?» — «Да» 🐱🐾",err:"Почти! Вспомни сантехнику в ванной 🛁"},
   {q:"Куда отправили прохожего у турникетов, когда он искал «КБшку»?",opts:["В аптеку","Обратно на электричку","За шаурмой на ту сторону"],ans:2,ok:"Точно! Легендарный выход с электрички 🌯😂",err:"Подсказка: что-то очень вкусное и горячее 🌯"},
-  {q:"Откуда ты поддерживала меня тёплыми словами, когда я был в Ростове?",opts:["Находясь на море","Из соседнего вагона","Из кафе"],ans:0,ok:"Да, даже через тысячи километров я чувствовал твоё тепло 🌊🩵",err:"Вспомни шум волн и отпуск 🌊"},
+    {q:"Что нельзя было мне потерять в поезде, когда я уезжал в Ростов?",opts:["Плюшевого Миньона","Термос с кофе","Зарядку от телефона"],ans:0,ok:"Да, плюшевый Миньон ехал со мной как главный талисман 🧸🩵",err:"Вспомни жёлтого пассажира в обнимку 🧸"},
   {q:"С каким прибором пришлось разбираться над раковиной, чтобы понять, куда лить воду?",opts:["С кофемашиной","С резервуаром от вертикального пылесоса","С увлажнителем воздуха"],ans:1,ok:"Умничка! Доступ ко всем 35 воспоминаниям открыт ✨",err:"Подсказка: там была отметка MAX 🧹"}
 ];
 var qIdx = 0;
@@ -485,7 +493,7 @@ var allSlides = [
   {cat:'fun',emoji:'🏎️',title:'Битва с китайским Лего',date:'4 октября',her:'Они реально раскидали детали одной машинки по разным пакетам?! 😅',me:'Попытка собрать подаренную модельку без инструкции для нервов.',note:'Зато сколько эмоций было в процессе.'},
   {cat:'fun',emoji:'😴',title:'Храпящий кот после котлеты',date:'4 октября',her:'Посмотри на него: съел котлету и храпит на ковре как человек 😂',me:'Самое умиротворяющее видео с котиком за всю осень.',note:'Эталон абсолютного спокойствия.'},
   {cat:'warm',emoji:'🧸',title:'Талисман Миньон в поезде',date:'10 октября',her:'Не потеряй Миньона в дороге и включи локатор, я буду следить 🩵',me:'Кофе перед поездом, кольцо и плюшевый Миньон, который уехал со мной как частичка дома.',note:'Самый дорогой талисман в 23-часовой дороге.'},
-  {cat:'warm',emoji:'🌊',title:'Поддержка в Ростове и с моря',date:'Командировка',her:'Я рядом, всё обязательно получится. Главное не переживай 🩵',me:'Спасибо за твоё тепло, когда я был в Ростове и перед самым важным шагом. Даже с моря ты согревала меня.',note:'Тысячи километров ничего не значат, когда человек дорог.'},
+    {cat:'warm',emoji:'🚂',title:'Поддержка в Ростове на расстоянии',date:'Командировка',her:'Я рядом, всё обязательно получится. Главное не переживай 🩵',me:'Спасибо за твоё тепло, за поддержку в Ростове и перед самым важным шагом. Тысячи километров вообще ничего не значат, когда человек дорог.',note:'Когда чувствуешь родное плечо даже за тысячу километров.'},
   {cat:'warm',emoji:'🥞',title:'Сырники вкуснее, чем в Ермолино',date:'14 октября',her:'Ну конечно домашние вкуснее, даже не сравнивай 😌',me:'И тот самый шлейф духов с Садовода, который остался на рубашке даже в Ростове.',note:'Запахи и вкусы, которые мгновенно возвращают к тебе.'},
   {cat:'fun',emoji:'🌯',title:'Турникеты, «КБшка» и шаурма',date:'После электрички',her:'Девчонки, а тут есть КБшка? — Да, на той стороне шаурмечная! 😂',me:'Выход с электрички, заяц на турникетах и гениальный ответ прохожему.',note:'Твой смех в тот момент — лучшая музыка.'},
   {cat:'fun',emoji:'🐱',title:'Пушистый инспектор в раковине',date:'Домашний уют',her:'А он всегда так в раковине спит? — Да 🐾',me:'Раковина в ванной официально стала самой уютной лежанку в квартире.',note:'Моменты тихого домашнего счастья.'},
@@ -537,7 +545,7 @@ var warmReasons = [
   '27. За нашу локальную шутку про сына Лёшу — огонёк в ТикТоке 🔥',
   '28. За то, как ты умеешь слушать и по-настоящему слышать собеседника 👂🩵',
   '29. За твою женственность и нежность, которые чувствуются в каждом жесте 🌸',
-  '30. За то, что даже тысячи километров не мешали тебе согревать меня с моря 🏖️',
+    '30. За то, что даже тысячи километров до Ростова не мешали тебе согревать меня своим теплом 🚂🩵',
   '31. За твою смелость и характер, за которыми скрывается очень ранимая душа 🛡️',
   '32. За то, как ты реагируешь на мои ночные идеи с кодом и сайтами 💻',
   '33. За твой вкус в музыке и те треки, которые теперь ассоциируются только с тобой 🎵',
@@ -755,11 +763,21 @@ anim();
     <button class="btn" id="closeSecretBtn" style="width:100%">Забрать обнимашки 🩵</button>
   </div>
 </div>
+  <div class="modal-backdrop" id="couponModal">
+  <div class="modal-box" style="max-height:82vh;overflow-y:auto">
+    <div style="font-size:2rem;margin-bottom:4px">🎟️🩵</div>
+    <h3>Твои купоны желаний</h3>
+    <p style="margin-bottom:8px">Нажми на любой купон — он активируется и сразу отправит мне сообщение в Telegram 👇</p>
+    <div class="coupon-list" id="couponList"></div>
+    <button class="pill-btn" id="closeCouponBtn" style="width:100%;padding:8px;margin-top:6px">Закрыть</button>
+  </div>
+</div>
+
 
 <script>
 // 1. Живой таймер с 7 января 2025
 function updateLiveTimer() {
-  var start = new Date('2025-01-07T00:00:00').getTime();
+  var start = new Date('2026-01-07T00:00:00').getTime();
   var diff = Math.max(0, Date.now() - start);
   var d = Math.floor(diff / 86400000);
   var h = Math.floor((diff % 86400000) / 3600000);
@@ -848,6 +866,63 @@ document.getElementById('closeTrackBtn').onclick = function() {
   assocAudio.pause(); playTrackBtn.textContent = '▶️ Включить трек';
   document.getElementById('trackModal').classList.remove('open');
 };
+  var COUPON_KEY = 'you_katy_coupons_v1';
+var usedCoupons = JSON.parse(localStorage.getItem(COUPON_KEY) || '[]');
+var myCoupons = [
+  {id:'berry',title:'🍓 Внезапная малина в шоколаде',desc:'Доставка вкусняшек в любое время дня и ночи'},
+  {id:'shawarma',title:'🌯 Шаурма без очереди',desc:'Самая вкусная шаурма за мой счёт по первому зову'},
+  {id:'juice',title:'🧃 Запас апельсинового сока',desc:'Для мгновенного поднятия настроения'},
+  {id:'hug',title:'🩵 Бесконечные обнимашки',desc:'И прогулка куда угодно, когда захочешь'},
+  {id:'wish',title:'✨ Любое твоё желание',desc:'Выполняю без лишних вопросов'}
+];
+
+function renderCoupons() {
+  var list = document.getElementById('couponList');
+  if (!list) return;
+  list.innerHTML = '';
+  myCoupons.forEach(function(cp) {
+    var isUsed = usedCoupons.indexOf(cp.id) !== -1;
+    var row = document.createElement('div');
+    row.className = 'coupon-item' + (isUsed ? ' used' : '');
+    row.innerHTML =
+      '<div class="coupon-info"><strong>' + cp.title + '</strong><span>' + cp.desc + '</span></div>' +
+      '<button class="coupon-use-btn">' + (isUsed ? 'Активирован ✓' : 'Забрать') + '</button>';
+    row.querySelector('button').onclick = function(e) {
+      if (usedCoupons.indexOf(cp.id) === -1) {
+        usedCoupons.push(cp.id);
+        localStorage.setItem(COUPON_KEY, JSON.stringify(usedCoupons));
+        spawnBurst(e.clientX, e.clientY, 30);
+        renderCoupons();
+      }
+      var msg = 'Привет! Я активировала купон: ' + cp.title + ' 🎟️🩵';
+      window.open('https://' + 't.me/nnska7nn?text=' + encodeURIComponent(msg), '_blank');
+    };
+    list.appendChild(row);
+  });
+}
+
+var prevRenderForCoupon = renderSlide;
+renderSlide = function(newIdx) {
+  prevRenderForCoupon(newIdx);
+  if (slides[idx].isFinale) {
+    var envBtn = document.getElementById('envBtn');
+    if (envBtn && !document.getElementById('openCouponsBtn')) {
+      var cb = document.createElement('button');
+      cb.id = 'openCouponsBtn'; cb.className = 'env-btn';
+      cb.textContent = '🎟️ Открыть мои купоны желаний (5 шт.)';
+      cb.onclick = function() {
+        renderCoupons();
+        document.getElementById('couponModal').classList.add('open');
+      };
+      envBtn.parentNode.insertBefore(cb, envBtn);
+    }
+  }
+};
+
+document.getElementById('closeCouponBtn').onclick = function() {
+  document.getElementById('couponModal').classList.remove('open');
+};
+
 </script>
 </body>
 </html>
