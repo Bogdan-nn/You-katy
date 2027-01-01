@@ -5,13 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Для Кати 🩵 — Наши воспоминания</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       background: radial-gradient(circle at top, #0f172a 0%, #020617 100%);
@@ -25,339 +19,66 @@
       padding: 16px;
       position: relative;
     }
-
-    #particles {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .top-bar {
-      width: 100%;
-      max-width: 460px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      z-index: 2;
-      padding: 4px 2px;
-    }
-
-    .brand {
-      font-weight: 700;
-      font-size: 16px;
-      color: #bae6fd;
-      letter-spacing: 0.3px;
-    }
-
-    .counter {
-      font-size: 13px;
-      color: #94a3b8;
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .progress-wrap {
-      width: 100%;
-      max-width: 460px;
-      height: 4px;
-      background: rgba(148, 163, 184, 0.2);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 10px 0 14px;
-      z-index: 2;
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #38bdf8, #bae6fd);
-      transition: width 0.3s ease;
-    }
-
-    #stage {
-      width: 100%;
-      max-width: 460px;
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 2;
-    }
-
+    #particles { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .top-bar { width: 100%; max-width: 460px; display: flex; align-items: center; justify-content: space-between; z-index: 2; padding: 4px 2px; }
+    .brand { font-weight: 700; font-size: 16px; color: #bae6fd; letter-spacing: 0.3px; }
+    .counter { font-size: 13px; color: #94a3b8; background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(56, 189, 248, 0.25); padding: 4px 12px; border-radius: 999px; }
+    .progress-wrap { width: 100%; max-width: 460px; height: 4px; background: rgba(148, 163, 184, 0.2); border-radius: 999px; overflow: hidden; margin: 10px 0 14px; z-index: 2; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #bae6fd); transition: width 0.3s ease; }
+    #stage { width: 100%; max-width: 460px; flex: 1; display: flex; align-items: center; justify-content: center; z-index: 2; }
     .card {
-      width: 100%;
-      background: rgba(15, 23, 42, 0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 24px;
-      padding: 22px 18px;
-      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.75), 0 0 25px rgba(56, 189, 248, 0.08);
-      animation: fadeUp 0.35s ease;
+      width: 100%; background: rgba(15, 23, 42, 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 24px; padding: 22px 18px;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.75), 0 0 25px rgba(56, 189, 248, 0.08); animation: fadeUp 0.35s ease;
     }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .chat-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
-    }
-
-    .chat-title {
-      font-size: 17px;
-      font-weight: 700;
-      color: #e0f2fe;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .chat-date {
-      font-size: 12px;
-      color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.12);
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .chat-box {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .msg {
-      padding: 12px 14px;
-      border-radius: 18px;
-      font-size: 14.5px;
-      line-height: 1.48;
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-
-    .msg:active {
-      transform: scale(0.98);
-    }
-
-    .msg-author {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 700;
-      margin-bottom: 4px;
-      opacity: 0.85;
-    }
-
-    .msg-her {
-      background: rgba(30, 41, 59, 0.92);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-bottom-left-radius: 6px;
-      align-self: flex-start;
-      max-width: 92%;
-      color: #f1f5f9;
-    }
-
-    .msg-her .msg-author {
-      color: #7dd3fc;
-    }
-
-    .msg-me {
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(56, 189, 248, 0.18));
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-bottom-right-radius: 6px;
-      align-self: flex-end;
-      max-width: 92%;
-      color: #f8fafc;
-    }
-
-    .msg-me .msg-author {
-      color: #bae6fd;
-    }
-
-    .chat-note {
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: #cbd5e1;
-      background: rgba(2, 6, 23, 0.45);
-      border-left: 3px solid #38bdf8;
-      padding: 10px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .finale-card {
-      text-align: center;
-      max-height: 78vh;
-      overflow-y: auto;
-    }
-
-    .slide-text {
-      font-size: 14.5px;
-      line-height: 1.55;
-      color: #e2e8f0;
-      margin-bottom: 12px;
-    }
-
-    .finale-soul {
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: #bae6fd;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      padding: 12px;
-      border-radius: 16px;
-      margin-bottom: 14px;
-    }
-
-    .capsule-box {
-      background: rgba(2, 6, 23, 0.55);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 16px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    .capsule-text {
-      font-size: 14px;
-      color: #f8fafc;
-      margin-bottom: 10px;
-      min-height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .capsule-btn, .env-btn, .btn {
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      border: none;
-      border-radius: 12px;
-      padding: 10px 14px;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
-    }
-
-    .capsule-btn {
-      background: rgba(56, 189, 248, 0.18);
-      color: #bae6fd;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-
-    .capsule-btn:active, .env-btn:active, .btn:active {
-      transform: scale(0.97);
-    }
-
-    .env-btn {
-      width: 100%;
-      background: rgba(30, 41, 59, 0.9);
-      color: #e0f2fe;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      margin-bottom: 8px;
-    }
-
-    .env-letter {
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: #f1f5f9;
-      background: rgba(15, 23, 42, 0.95);
-      border-radius: 14px;
-      transition: all 0.35s ease;
-      padding: 0 12px;
-    }
-
-    .env-letter.open {
-      max-height: 220px;
-      opacity: 1;
-      padding: 12px;
-      margin-bottom: 12px;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-    }
-
-    .farewell-line {
-      font-size: 13px;
-      color: #94a3b8;
-      margin: 12px 0;
-    }
-
-    .btn {
-      background: linear-gradient(135deg, #0284c7, #38bdf8);
-      color: #020617;
-      width: 100%;
-      font-size: 15px;
-      padding: 12px;
-      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
-    }
-
-    .controls {
-      width: 100%;
-      max-width: 460px;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 10px;
-      margin-top: 14px;
-      z-index: 2;
-    }
-
-    .nav-btn {
-      background: rgba(15, 23, 42, 0.85);
-      color: #e0f2fe;
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .nav-btn:active {
-      transform: scale(0.97);
-    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .chat-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.15); }
+    .chat-title { font-size: 17px; font-weight: 700; color: #e0f2fe; display: flex; align-items: center; gap: 6px; }
+    .chat-date { font-size: 12px; color: #7dd3fc; background: rgba(56, 189, 248, 0.12); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .chat-box { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+    .msg { padding: 12px 14px; border-radius: 18px; font-size: 14.5px; line-height: 1.48; cursor: pointer; transition: transform 0.15s ease; }
+    .msg:active { transform: scale(0.98); }
+    .msg-author { display: block; font-size: 11.5px; font-weight: 700; margin-bottom: 4px; opacity: 0.85; }
+    .msg-her { background: rgba(30, 41, 59, 0.92); border: 1px solid rgba(148, 163, 184, 0.2); border-bottom-left-radius: 6px; align-self: flex-start; max-width: 92%; color: #f1f5f9; }
+    .msg-her .msg-author { color: #7dd3fc; }
+    .msg-me { background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(56, 189, 248, 0.18)); border: 1px solid rgba(56, 189, 248, 0.35); border-bottom-right-radius: 6px; align-self: flex-end; max-width: 92%; color: #f8fafc; }
+    .msg-me .msg-author { color: #bae6fd; }
+    .chat-note { font-size: 13.5px; line-height: 1.5; color: #cbd5e1; background: rgba(2, 6, 23, 0.45); border-left: 3px solid #38bdf8; padding: 10px 12px; border-radius: 10px; cursor: pointer; }
+    .finale-card { text-align: center; max-height: 78vh; overflow-y: auto; }
+    .slide-text { font-size: 14.5px; line-height: 1.55; color: #e2e8f0; margin-bottom: 12px; }
+    .finale-soul { font-size: 13.5px; line-height: 1.55; color: #bae6fd; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.22); padding: 12px; border-radius: 16px; margin-bottom: 14px; }
+    .capsule-box { background: rgba(2, 6, 23, 0.55); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 16px; padding: 12px; margin-bottom: 12px; }
+    .capsule-text { font-size: 14px; color: #f8fafc; margin-bottom: 10px; min-height: 40px; display: flex; align-items: center; justify-content: center; }
+    .capsule-btn, .env-btn, .btn { font-family: inherit; font-size: 13.5px; font-weight: 600; border: none; border-radius: 12px; padding: 10px 14px; cursor: pointer; transition: transform 0.15s ease, background 0.2s ease; }
+    .capsule-btn { background: rgba(56, 189, 248, 0.18); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .capsule-btn:active, .env-btn:active, .btn:active { transform: scale(0.97); }
+    .env-btn { width: 100%; background: rgba(30, 41, 59, 0.9); color: #e0f2fe; border: 1px solid rgba(148, 163, 184, 0.25); margin-bottom: 8px; }
+    .env-letter { max-height: 0; overflow: hidden; opacity: 0; font-size: 13.5px; line-height: 1.5; color: #f1f5f9; background: rgba(15, 23, 42, 0.95); border-radius: 14px; transition: all 0.35s ease; padding: 0 12px; }
+    .env-letter.open { max-height: 220px; opacity: 1; padding: 12px; margin-bottom: 12px; border: 1px solid rgba(56, 189, 248, 0.25); }
+    .quiz-box { margin: 14px 0; padding: 14px 12px; border-radius: 16px; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.22); text-align: left; }
+    .quiz-meta { font-size: 12px; color: #7dd3fc; margin-bottom: 6px; }
+    .quiz-q { font-size: 14px; font-weight: 600; color: #f8fafc; margin-bottom: 10px; line-height: 1.4; }
+    .quiz-opt { display: block; width: 100%; margin-top: 7px; text-align: left; line-height: 1.35; }
+    .farewell-line { font-size: 13px; color: #94a3b8; margin: 12px 0; }
+    .btn { background: linear-gradient(135deg, #0284c7, #38bdf8); color: #020617; width: 100%; font-size: 15px; padding: 12px; box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3); }
+    .controls { width: 100%; max-width: 460px; display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; margin-top: 14px; z-index: 2; }
+    .nav-btn { background: rgba(15, 23, 42, 0.85); color: #e0f2fe; border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 14px; padding: 12px 14px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .nav-btn:active { transform: scale(0.97); }
   </style>
 </head>
 <body>
   <canvas id="particles"></canvas>
-
   <div class="top-bar">
     <div class="brand">🩵 Для Кати</div>
     <div class="counter" id="counter">1 / 8</div>
   </div>
-
-  <div class="progress-wrap">
-    <div class="progress-bar" id="progressBar"></div>
-  </div>
-
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
   <main id="stage"></main>
-
   <div class="controls">
     <button class="nav-btn" id="prevBtn">← Назад</button>
     <button class="nav-btn" id="randBtn" title="Случайное воспоминание">🎲</button>
     <button class="nav-btn" id="nextBtn">Дальше →</button>
   </div>
-
   <script>
     var slides = [
       {
@@ -401,242 +122,186 @@
         note: 'С тобой любой бытовой квест вспоминается с теплом.'
       },
       {
-Используйте код с осторожностью.
-emoji: '❄️',
-title: 'Зимняя дорога',
-date: 'В пути',
-her: 'Аккуратнее там на дороге 🩵',
-me: 'Снег за окном, мягкий красный свет приборной панели и предвкушение встречи.',
-note: 'В такие минуты любая дорога кажется самой правильной.'
-},
-{
-emoji: '✨',
-title: 'Неоновый вайб и пылесос',
-date: 'Атмосфера',
-her: 'И куда тут воду заливать до отметки MAX? 🤔',
-me: 'Зелёный неон, ночные разговоры и наши забавные попытки разобраться с техникой.',
-note: 'С тобой любой, даже самый обычный день становится особенным.'
-},
-{
-isFinale: true
-}
-];
-var warmReasons = [
-'За твою искреннюю поддержку, даже когда нас разделяли сотни километров 🩵',
-'За твой заразительный смех, после которого любые проблемы кажутся мелочью ✨',
-'За то, что с тобой даже обычный вечер становится особенным воспоминанием 🌙',
-'За твою доброту, тепло и умение быть рядом в нужную минуту 🤍',
-'За все наши уютные истории, шутки и моменты, которые навсегда со мной 💫'
-];
-var quizData = [
-{
-q: 'Какую деталь в машине пришлось спасать без огня, чтобы не устроить фаер-шоу?',
-a: ['Прикипевшую гайку топливного фильтра', 'Крышку омывателя', 'Болт на зимнем колесе'],
-c: 0
-},
-{
-q: 'Где серый кот устроил себе самое уютное спальное место?',
-a: ['На клавиатуре в клубе', 'Прямо внутри раковины в ванной', 'В коробке из-под пылесоса'],
-c: 1
-},
-{
-q: 'Куда отправили прохожего у турникетов, когда он искал «КБшку»?',
-a: ['В аптеку', 'Обратно на электричку', 'За шаурмой'],
-c: 2
-},
-{
-q: 'Откуда ты поддерживала меня тёплыми словами, когда я был в Ростове?',
-a: ['Находясь на море', 'Из соседнего вагона', 'Из кафе'],
-c: 0
-},
-{
-q: 'С каким прибором пришлось разбираться над раковиной, чтобы понять, куда лить воду?',
-a: ['С кофемашиной', 'С резервуаром от пылесоса', 'С увлажнителем'],
-c: 1
-}
-];
-var SLIDE_KEY = 'you_katy_active_slide';
-var QUIZ_KEY = 'you_katy_quiz_progress';
-var savedSlide = parseInt(localStorage.getItem(SLIDE_KEY) || '0', 10);
-var idx = (!isNaN(savedSlide) && savedSlide >= 0 && savedSlide < slides.length) ? savedSlide : 0;
-var reasonIdx = 0;
-var qState = JSON.parse(localStorage.getItem(QUIZ_KEY) || 'null') || {
-step: 0,
-score: 0,
-done: false
-};
-function renderSlide(newIdx) {
-if (newIdx < 0) newIdx = slides.length - 1;
-if (newIdx >= slides.length) newIdx = 0;
-idx = newIdx;
-localStorage.setItem(SLIDE_KEY, String(idx));
-document.getElementById('counter').textContent = (idx + 1) + ' / ' + slides.length;
-document.getElementById('progressBar').style.width = (((idx + 1) / slides.length) * 100) + '%';
-var s = slides[idx];
-var stage = document.getElementById('stage');
-if (s.isFinale) {
-stage.innerHTML =
-'' +
-'🩵 Я люблю тебя' +
-'Я до сих пор безумно тобой дорожу и скучаю по тебе каждый день. Мне всё ещё кажется, что это долгий сон, после которого меня разбудят, я возьму телефон — и у нас снова всё будет по-старому.' +
-'Я сделал всё это не для того, чтобы добиться тебя, а для того, чтобы ты помнила меня и не забывала, как нам было хорошо поначалу. Спасибо тебе за всё — ты была самым лучшим опытом в моей жизни. Отпустить я тебя не смогу, но хотя бы оставлю маленькую часть себя этим приложением 🩵' +
-'' + warmReasons[reasonIdx] + 'Ещё причина, почему я тебя ценю ✨' +
-'💌 Открыть конверт с пожеланием' +
-'Катюш, с наступающим Новым годом тебя 🎄🩵 Пусть в новом году у тебя на душе всегда будет тепло, рядом будут только искренние люди, а все мечты сбываются. Спасибо за всё 🤍' +
-'' +
-'Надеюсь, что у тебя в жизни всё наладится и всё получится. Прости за всё. Пока 🤍' +
-'Обнять мысленно 🩵' +
-'';
-renderMiniQuiz();
-document.getElementById('capBtn').onclick = function(e) {
-reasonIdx = (reasonIdx + 1) % warmReasons.length;
-document.getElementById('capTxt').textContent = warmReasons[reasonIdx];
-spawnBurst(e.clientX, e.clientY, 15);
-};
-document.getElementById('envBtn').onclick = function(e) {
-var l = document.getElementById('envLet');
-l.classList.toggle('open');
-this.textContent = l.classList.contains('open') ? '💌 Свернуть письмо' : '💌 Открыть конверт с пожеланием';
-if (l.classList.contains('open')) spawnBurst(e.clientX, e.clientY, 25);
-};
-document.getElementById('hugBtn').onclick = function(e) {
-spawnBurst(e.clientX, e.clientY, 45);
-};
-} else {
-stage.innerHTML =
-'' +
-'' + s.emoji + ' ' + s.title + '' + s.date + '' +
-'' +
-'Катя 🩵' + s.her + '' +
-'Я' + s.me + '' +
-'' +
-'' + s.note + '' +
-'';
-stage.querySelectorAll('.msg, .chat-note').forEach(function(el) {
-el.onclick = function(e) {
-spawnBurst(e.clientX, e.clientY, 14);
-};
-});
-}
-}
-function renderMiniQuiz() {
-var box = document.getElementById('quizBox');
-if (!box) return;
-if (qState.done) {
-box.innerHTML =
-'🩵 Мини-тест пройден: ' + qState.score + ' из ' + quizData.length + '' +
-'Спасибо, что помнишь каждую нашу мелочь ✨' +
-'Пройти тест заново';
-document.getElementById('qReset').onclick = function() {
-qState = { step: 0, score: 0, done: false };
-localStorage.setItem(QUIZ_KEY, JSON.stringify(qState));
-renderMiniQuiz();
-};
-return;
-}
-var item = quizData[qState.step];
-var btns = item.a.map(function(txt, i) {
-return '' + txt + '';
-}).join('');
-box.innerHTML =
-'Мини-викторина • Вопрос ' + (qState.step + 1) + ' из ' + quizData.length + '' +
-'' + item.q + '' +
-btns;
-box.querySelectorAll('button').forEach(function(b) {
-b.onclick = function(e) {
-var chosen = parseInt(this.getAttribute('data-i'), 10);
-if (chosen === item.c) {
-qState.score++;
-spawnBurst(e.clientX, e.clientY, 22);
-}
-qState.step++;
-if (qState.step >= quizData.length) {
-qState.done = true;
-}
-localStorage.setItem(QUIZ_KEY, JSON.stringify(qState));
-renderMiniQuiz();
-};
-});
-}
-document.getElementById('prevBtn').onclick = function() { renderSlide(idx - 1); };
-document.getElementById('nextBtn').onclick = function() { renderSlide(idx === slides.length - 1 ? 0 : idx + 1); };
-document.getElementById('randBtn').onclick = function() {
-var max = slides[slides.length - 1].isFinale ? slides.length - 1 : slides.length;
-renderSlide(Math.floor(Math.random() * Math.max(1, max)));
-};
-var touchX = 0;
-document.addEventListener('touchstart', function(e) {
-touchX = e.changedTouches[0].screenX;
-}, { passive: true });
-document.addEventListener('touchend', function(e) {
-var dx = e.changedTouches[0].screenX - touchX;
-if (Math.abs(dx) > 50) {
-renderSlide(dx < 0 ? idx + 1 : idx - 1);
-}
-}, { passive: true });
-var c = document.getElementById('particles'),
-ctx = c.getContext('2d'),
-pw = c.width = innerWidth,
-ph = c.height = innerHeight;
-window.onresize = function() {
-pw = c.width = innerWidth;
-ph = c.height = innerHeight;
-};
-var stars = [], bursts = [];
-for (var i = 0; i < 55; i++) {
-stars.push({
-x: Math.random() * pw,
-y: Math.random() * ph,
-r: 0.7 + Math.random() * 1.6,
-p: Math.random() * 6,
-s: 0.02 + Math.random() * 0.02
-});
-}
-function spawnBurst(x, y, n) {
-for (var i = 0; i < n; i++) {
-var a = Math.random() * Math.PI * 2,
-sp = 2 + Math.random() * 5;
-bursts.push({
-x: x,
-y: y,
-vx: Math.cos(a) * sp,
-vy: Math.sin(a) * sp - 2,
-r: 4 + Math.random() * 3,
-a: 1
-});
-}
-}
-function anim() {
-ctx.clearRect(0, 0, pw, ph);
-stars.forEach(function(st) {
-st.p += st.s;
-ctx.globalAlpha = 0.3 + (Math.sin(st.p) + 1) * 0.35;
-ctx.fillStyle = '#bae6fd';
-ctx.beginPath();
-ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-ctx.fill();
-});
-for (var i = bursts.length - 1; i >= 0; i--) {
-var b = bursts[i];
-b.x += b.vx;
-b.y += b.vy;
-b.vy += 0.12;
-b.a -= 0.02;
-if (b.a <= 0) {
-bursts.splice(i, 1);
-continue;
-}
-ctx.globalAlpha = b.a;
-ctx.fillStyle = '#38bdf8';
-ctx.beginPath();
-ctx.moveTo(b.x, b.y + b.r * 0.3);
-ctx.bezierCurveTo(b.x, b.y, b.x - b.r, b.y, b.x - b.r, b.y + b.r * 0.6);
-ctx.bezierCurveTo(b.x - b.r, b.y + b.r * 1.1, b.x, b.y + b.r * 1.4, b.x, b.y + b.r * 1.7);
-ctx.bezierCurveTo(b.x, b.y + b.r * 1.4, b.x + b.r, b.y + b.r * 1.1, b.x + b.r, b.y + b.r * 0.6);
-ctx.bezierCurveTo(b.x + b.r, b.y, b.x, b.y, b.x, b.y + b.r * 0.3);
-ctx.fill();
-}
-requestAnimationFrame(anim);
-}
-renderSlide(idx);
-anim();
+        emoji: '❄️',
+        title: 'Зимняя дорога',
+        date: 'В пути',
+        her: 'Аккуратнее там на дороге 🩵',
+        me: 'Снег за окном, мягкий красный свет приборной панели и предвкушение встречи.',
+        note: 'В такие минуты любая дорога кажется самой правильной.'
+      },
+      {
+        emoji: '✨',
+        title: 'Неоновый вайб и пылесос',
+        date: 'Атмосфера',
+        her: 'И куда тут воду заливать до отметки MAX? 🤔',
+        me: 'Зелёный неон, ночные разговоры и наши забавные попытки разобраться с техникой.',
+        note: 'С тобой любой, даже самый обычный день становится особенным.'
+      },
+      { isFinale: true }
+    ];
+
+    var warmReasons = [
+      'За твою искреннюю поддержку, даже когда нас разделяли сотни километров 🩵',
+      'За твой заразительный смех, после которого любые проблемы кажутся мелочью ✨',
+      'За то, что с тобой даже обычный вечер становится особенным воспоминанием 🌙',
+      'За твою доброту, тепло и умение быть рядом в нужную минуту 🤍',
+      'За все наши уютные истории, шутки и моменты, которые навсегда со мной 💫'
+    ];
+
+    var quizData = [
+      { q: 'Какую деталь в машине пришлось спасать без огня, чтобы не устроить фаер-шоу?', a: ['Прикипевшую гайку топливного фильтра', 'Крышку омывателя', 'Болт на зимнем колесе'], c: 0 },
+      { q: 'Где серый кот устроил себе самое уютное спальное место?', a: ['На клавиатуре в клубе', 'Прямо внутри раковины в ванной', 'В коробке из-под пылесоса'], c: 1 },
+      { q: 'Куда отправили прохожего у турникетов, когда он искал «КБшку»?', a: ['В аптеку', 'Обратно на электричку', 'За шаурмой'], c: 2 },
+      { q: 'Откуда ты поддерживала меня тёплыми словами, когда я был в Ростове?', a: ['Находясь на море', 'Из соседнего вагона', 'Из кафе'], c: 0 },
+      { q: 'С каким прибором пришлось разбираться над раковиной, чтобы понять, куда лить воду?', a: ['С кофемашиной', 'С резервуаром от пылесоса', 'С увлажнителем'], c: 1 }
+    ];
+    var SLIDE_KEY = 'you_katy_active_slide_v3';
+    var QUIZ_KEY = 'you_katy_quiz_progress_v3';
+    var savedSlide = parseInt(localStorage.getItem(SLIDE_KEY) || '0', 10);
+    var idx = (!isNaN(savedSlide) && savedSlide >= 0 && savedSlide < slides.length) ? savedSlide : 0;
+    var reasonIdx = 0;
+    var qState = JSON.parse(localStorage.getItem(QUIZ_KEY) || 'null') || { step: 0, score: 0, done: false };
+
+    function renderSlide(newIdx) {
+      if (newIdx < 0) newIdx = slides.length - 1;
+      if (newIdx >= slides.length) newIdx = 0;
+      idx = newIdx;
+      localStorage.setItem(SLIDE_KEY, String(idx));
+
+      document.getElementById('counter').textContent = (idx + 1) + ' / ' + slides.length;
+      document.getElementById('progressBar').style.width = (((idx + 1) / slides.length) * 100) + '%';
+
+      var s = slides[idx];
+      var stage = document.getElementById('stage');
+
+      if (s.isFinale) {
+        stage.innerHTML =
+          '<div class="card finale-card">' +
+            '<div class="chat-title" style="justify-content:center;margin-bottom:8px">🩵 Я люблю тебя</div>' +
+            '<div class="slide-text">Я до сих пор безумно тобой дорожу и скучаю по тебе каждый день. Мне всё ещё кажется, что это долгий сон, после которого меня разбудят, я возьму телефон — и у нас снова всё будет по-старому.</div>' +
+            '<div class="finale-soul">Я сделал всё это не для того, чтобы добиться тебя, а для того, чтобы ты помнила меня и не забывала, как нам было хорошо поначалу. Спасибо тебе за всё — ты была самым лучшим опытом в моей жизни. Отпустить я тебя не смогу, но хотя бы оставлю маленькую часть себя этим приложением 🩵</div>' +
+            '<div class="capsule-box"><div class="capsule-text" id="capTxt">' + warmReasons[reasonIdx] + '</div><button class="capsule-btn" id="capBtn">Ещё причина, почему я тебя ценю ✨</button></div>' +
+            '<button class="env-btn" id="envBtn">💌 Открыть конверт с пожеланием</button>' +
+            '<div class="env-letter" id="envLet">Катюш, с наступающим Новым годом тебя 🎄🩵 Пусть в новом году у тебя на душе всегда будет тепло, рядом будут только искренние люди, а все мечты сбываются. Спасибо за всё 🤍</div>' +
+            '<div class="quiz-box" id="quizBox"></div>' +
+            '<div class="farewell-line">Надеюсь, что у тебя в жизни всё наладится и всё получится. Прости за всё. Пока 🤍</div>' +
+            '<button class="btn" id="hugBtn">Обнять мысленно 🩵</button>' +
+          '</div>';
+
+        renderMiniQuiz();
+
+        document.getElementById('capBtn').onclick = function(e) {
+          reasonIdx = (reasonIdx + 1) % warmReasons.length;
+          document.getElementById('capTxt').textContent = warmReasons[reasonIdx];
+          spawnBurst(e.clientX, e.clientY, 15);
+        };
+        document.getElementById('envBtn').onclick = function(e) {
+          var l = document.getElementById('envLet');
+          l.classList.toggle('open');
+          this.textContent = l.classList.contains('open') ? '💌 Свернуть письмо' : '💌 Открыть конверт с пожеланием';
+          if (l.classList.contains('open')) spawnBurst(e.clientX, e.clientY, 25);
+        };
+        document.getElementById('hugBtn').onclick = function(e) { spawnBurst(e.clientX, e.clientY, 45); };
+      } else {
+        stage.innerHTML =
+          '<div class="card">' +
+            '<div class="chat-header"><div class="chat-title">' + s.emoji + ' ' + s.title + '</div><div class="chat-date">' + s.date + '</div></div>' +
+            '<div class="chat-box">' +
+              '<div class="msg msg-her"><span class="msg-author">Катя 🩵</span>' + s.her + '</div>' +
+              '<div class="msg msg-me"><span class="msg-author">Я</span>' + s.me + '</div>' +
+            '</div>' +
+            '<div class="chat-note">' + s.note + '</div>' +
+          '</div>';
+        stage.querySelectorAll('.msg, .chat-note').forEach(function(el) {
+          el.onclick = function(e) { spawnBurst(e.clientX, e.clientY, 14); };
+        });
+      }
+    }
+
+    function renderMiniQuiz() {
+      var box = document.getElementById('quizBox');
+      if (!box) return;
+      if (qState.done) {
+        box.innerHTML =
+          '<div style="text-align:center">' +
+            '<div style="font-weight:700;margin-bottom:6px">🩵 Мини-тест пройден: ' + qState.score + ' из ' + quizData.length + '</div>' +
+            '<div style="font-size:13px;color:#cbd5e1;margin-bottom:10px">Спасибо, что помнишь каждую нашу мелочь ✨</div>' +
+            '<button class="capsule-btn" id="qReset">Пройти тест заново</button>' +
+          '</div>';
+        document.getElementById('qReset').onclick = function() {
+          qState = { step: 0, score: 0, done: false };
+          localStorage.setItem(QUIZ_KEY, JSON.stringify(qState));
+          renderMiniQuiz();
+        };
+        return;
+      }
+      var item = quizData[qState.step];
+      var btns = item.a.map(function(txt, i) {
+        return '<button class="capsule-btn quiz-opt" data-i="' + i + '">' + txt + '</button>';
+      }).join('');
+      box.innerHTML =
+        '<div class="quiz-meta">Мини-викторина • Вопрос ' + (qState.step + 1) + ' из ' + quizData.length + '</div>' +
+        '<div class="quiz-q">' + item.q + '</div>' + btns;
+
+      box.querySelectorAll('button').forEach(function(b) {
+        b.onclick = function(e) {
+          var chosen = parseInt(this.getAttribute('data-i'), 10);
+          if (chosen === item.c) { qState.score++; spawnBurst(e.clientX, e.clientY, 22); }
+          qState.step++;
+          if (qState.step >= quizData.length) qState.done = true;
+          localStorage.setItem(QUIZ_KEY, JSON.stringify(qState));
+          renderMiniQuiz();
+        };
+      });
+    }
+
+    document.getElementById('prevBtn').onclick = function() { renderSlide(idx - 1); };
+    document.getElementById('nextBtn').onclick = function() { renderSlide(idx === slides.length - 1 ? 0 : idx + 1); };
+    document.getElementById('randBtn').onclick = function() {
+      var max = slides[slides.length - 1].isFinale ? slides.length - 1 : slides.length;
+      renderSlide(Math.floor(Math.random() * Math.max(1, max)));
+    };
+
+    var touchX = 0;
+    document.addEventListener('touchstart', function(e) { touchX = e.changedTouches.screenX; }, { passive: true });
+    document.addEventListener('touchend', function(e) {
+      var dx = e.changedTouches.screenX - touchX;
+      if (Math.abs(dx) > 50) renderSlide(dx < 0 ? idx + 1 : idx - 1);
+    }, { passive: true });
+
+    var c = document.getElementById('particles'), ctx = c.getContext('2d'), pw = c.width = innerWidth, ph = c.height = innerHeight;
+    window.onresize = function() { pw = c.width = innerWidth; ph = c.height = innerHeight; };
+    var stars = [], bursts = [];
+    for (var i = 0; i < 55; i++) stars.push({ x: Math.random() * pw, y: Math.random() * ph, r: 0.7 + Math.random() * 1.6, p: Math.random() * 6, s: 0.02 + Math.random() * 0.02 });
+
+    function spawnBurst(x, y, n) {
+      for (var i = 0; i < n; i++) {
+        var a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 5;
+        bursts.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2, r: 4 + Math.random() * 3, a: 1 });
+      }
+    }
+
+    function anim() {
+      ctx.clearRect(0, 0, pw, ph);
+      stars.forEach(function(st) {
+        st.p += st.s; ctx.globalAlpha = 0.3 + (Math.sin(st.p) + 1) * 0.35; ctx.fillStyle = '#bae6fd';
+        ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill();
+      });
+      for (var i = bursts.length - 1; i >= 0; i--) {
+        var b = bursts[i]; b.x += b.vx; b.y += b.vy; b.vy += 0.12; b.a -= 0.02;
+        if (b.a <= 0) { bursts.splice(i, 1); continue; }
+        ctx.globalAlpha = b.a; ctx.fillStyle = '#38bdf8';
+        ctx.beginPath(); ctx.moveTo(b.x, b.y + b.r * 0.3);
+        ctx.bezierCurveTo(b.x, b.y, b.x - b.r, b.y, b.x - b.r, b.y + b.r * 0.6);
+        ctx.bezierCurveTo(b.x - b.r, b.y + b.r * 1.1, b.x, b.y + b.r * 1.4, b.x, b.y + b.r * 1.7);
+        ctx.bezierCurveTo(b.x, b.y + b.r * 1.4, b.x + b.r, b.y + b.r * 1.1, b.x + b.r, b.y + b.r * 0.6);
+        ctx.bezierCurveTo(b.x + b.r, b.y, b.x, b.y, b.x, b.y + b.r * 0.3); ctx.fill();
+      }
+      requestAnimationFrame(anim);
+    }
+
+    renderSlide(idx);
+    anim();
+  </script>
+</body>
+</html>
