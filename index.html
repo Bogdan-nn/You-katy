@@ -733,7 +733,10 @@ function anim() {
   requestAnimationFrame(anim);
 }
 anim();
-  <div class="modal-backdrop" id="trackModal">
+anim();
+</script>
+
+<div class="modal-backdrop" id="trackModal">
   <div class="modal-box">
     <div style="font-size:2rem;margin-bottom:6px">🎧🩵</div>
     <h3>Трек, с которым ты ассоциируешься</h3>
@@ -752,6 +755,8 @@ anim();
     <button class="btn" id="closeSecretBtn" style="width:100%">Забрать обнимашки 🩵</button>
   </div>
 </div>
+
+<script>
 // 1. Живой таймер с 7 января 2025
 function updateLiveTimer() {
   var start = new Date('2025-01-07T00:00:00').getTime();
@@ -776,7 +781,7 @@ renderSlide = function(newIdx) {
     if (hug && !document.getElementById('tgReplyBtn')) {
       var tg = document.createElement('a');
       tg.id = 'tgReplyBtn'; tg.className = 'tg-btn'; tg.target = '_blank';
-      tg.href = 'https://t.me' + encodeURIComponent('Я дошла до конца, накормила таксу на 100% и прочитала все воспоминания 🩵');
+      tg.href = 'https://t.me' + encodeURIComponent(location.href) + '&text=' + encodeURIComponent('Я дошла до конца, накормила таксу на 100% и прочитала все воспоминания 🩵');
       tg.textContent = '💌 Написать ответ в Telegram';
       hug.parentNode.insertBefore(tg, hug);
     }
