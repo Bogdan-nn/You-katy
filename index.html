@@ -136,13 +136,26 @@ html,body{height:100%;height:100dvh;overflow:hidden;background:#040d1a;color:#e6
 .coupon-info span{font-size:.73rem;color:#bae6fd}
 .coupon-use-btn{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#fff;border:none;border-radius:10px;padding:7px 11px;font-size:.74rem;font-weight:600;cursor:pointer;white-space:nowrap}
 .coupon-item.used .coupon-use-btn{background:rgba(255,255,255,.15);pointer-events:none}
-
+.splash-pre{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;background:radial-gradient(circle at 50% 30%,#0c3254,#030b17 75%);transition:opacity .8s ease,visibility .8s ease}
+.splash-pre.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.splash-line{font-size:1.12rem;line-height:1.6;color:#f0f9ff;max-width:340px;margin-bottom:16px;opacity:0;transform:translateY(12px);transition:opacity .9s ease,transform .9s ease}
+.splash-line.sub{font-size:.92rem;color:#bae6fd}
+.splash-line.vis{opacity:1;transform:translateY(0)}
+#enterSplashBtn{opacity:0;transform:translateY(10px);transition:opacity .8s ease,transform .8s ease;margin-top:10px}
+#enterSplashBtn.vis{opacity:1;transform:translateY(0)}
 </style>
 </head>
 <body>
 <div id="bg"></div>
 <canvas id="particles"></canvas>
 <div id="dragGhost"></div>
+  <div class="splash-pre" id="preSplash">
+  <div style="font-size:2.2rem;margin-bottom:14px">🌌🩵</div>
+  <div class="splash-line" id="spL1">Привет, Катюш...</div>
+  <div class="splash-line sub" id="spL2">Отложи на пару минут все дела и просто выдохни.</div>
+  <div class="splash-line sub" id="spL3">Я собрал здесь то, что не всегда успеваешь сказать вслух — наши смешные моменты, тёплые дни и всё, что осталось в памяти с 7 января.</div>
+  <button class="btn" id="enterSplashBtn">Перейти к воспоминаниям ✨</button>
+</div>
 <div class="overlay-screen" id="intro">
   <div class="badge-top">Наши моменты ✨🩵</div>
   <h1>Катя, загляни сюда 👋</h1>
@@ -998,6 +1011,46 @@ var sadSupportList = [
   '💌 Напоминание на сегодня: ты невероятная, красивая и заслуживаешь только самого тёплого 🩵✨'
 ];
 var sadIdx = 0;
+  document.getElementById('sadBtn').onclick = function() {
+  playBarkSound();
+  var acc = document.getElementById('dogAcc');
+  acc.textContent = '🎀';
+  acc.className = 'dog-acc';
+  mover.classList.remove('bark-jump');
+  void mover.offsetWidth;
+  mover.classList.add('bark-jump');
+
+  showDogBubble(sadSupportList[sadIdx]);
+  sadIdx = (sadIdx + 1) % sadSupportList.length;
+
+  var r = mover.getBoundingClientRect();
+  spawnBurst(r.left + r.width / 2, r.top - 10, 45);
+  setTimeout(function() { spawnBurst(innerWidth / 2, innerHeight / 3, 35); }, 300);
+
+  if (typeof notifyMe === 'function') {
+    notifyMe('🌧 Катя нажала кнопку «Если стало грустно» — возможно, ей сейчас нужна твоя поддержка 🩵');
+  }
+};
+
+setTimeout(function() { var l1 = document.getElementById('spL1'); if (l1) l1.classList.add('vis'); }, 350);
+setTimeout(function() { var l2 = document.getElementById('spL2'); if (l2) l2.classList.add('vis'); }, 1500);
+setTimeout(function() { var l3 = document.getElementById('spL3'); if (l3) l3.classList.add('vis'); }, 2900);
+setTimeout(function() { var b = document.getElementById('enterSplashBtn'); if (b) b.classList.add('vis'); }, 4400);
+
+var enterBtn = document.getElementById('enterSplashBtn');
+if (enterBtn) {
+  enterBtn.onclick = function() {
+    startMusic();
+    document.getElementById('preSplash').classList.add('hidden');
+    if (typeof notifyMe === 'function') {
+      notifyMe('✨ Катя нажала «Перейти к воспоминаниям» на стартовом экране!');
+    }
+  };
+}
+</script>
+</body>
+</html>
+
 
 document.getElementById('sadBtn').onclick = function() {
   playBarkSound();
