@@ -1020,7 +1020,24 @@ document.getElementById('sadBtn').onclick = function() {
   }
 };
 
+// === ПЕРЕХОДНЫЙ ВСТУПИТЕЛЬНЫЙ ЭКРАН ===
+setTimeout(function() { var l1 = document.getElementById('spL1'); if (l1) l1.classList.add('vis'); }, 350);
+setTimeout(function() { var l2 = document.getElementById('spL2'); if (l2) l2.classList.add('vis'); }, 1500);
+setTimeout(function() { var l3 = document.getElementById('spL3'); if (l3) l3.classList.add('vis'); }, 2900);
+setTimeout(function() { var b = document.getElementById('enterSplashBtn'); if (b) b.classList.add('vis'); }, 4400);
+
+var enterBtn = document.getElementById('enterSplashBtn');
+if (enterBtn) {
+  enterBtn.onclick = function() {
+    startMusic();
+    document.getElementById('preSplash').classList.add('hidden');
+    if (typeof notifyMe === 'function') {
+      notifyMe('✨ Катя нажала «Перейти к воспоминаниям» на стартовом экране!');
+    }
+  };
+}
 </script>
 </body>
 </html>
+
 
