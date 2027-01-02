@@ -1,4 +1,792 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>For Katya 🩵</title>
+<style>
+  :root {
+    --bg: #071626;
+    --bg-grad: radial-gradient(circle at 18% 0%, rgba(125, 211, 252, 0.28), transparent 48%),
+               radial-gradient(circle at 88% 15%, rgba(56, 189, 248, 0.18), transparent 42%),
+               linear-gradient(180deg, #071626 0%, #0b2239 100%);
+    --surface: rgba(14, 37, 61, 0.78);
+    --surface-2: rgba(24, 58, 92, 0.86);
+    --text: #f0f9ff;
+    --muted: #93c5fd;
+    --accent: #38bdf8;
+    --accent-soft: #7dd3fc;
+    --accent-2: #0284c7;
+    --border: rgba(125, 211, 252, 0.24);
+    --shadow: 0 14px 36px rgba(2, 12, 24, 0.42);
+  }
+  body.light {
+    --bg: #eaf6ff;
+    --bg-grad: radial-gradient(circle at 20% 0%, rgba(125, 211, 252, 0.55), transparent 52%),
+               radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.25), transparent 45%),
+               linear-gradient(180deg, #f4faff 0%, #dff1ff 100%);
+    --surface: rgba(255, 255, 255, 0.82);
+    --surface-2: rgba(224, 242, 254, 0.92);
+    --text: #08233d;
+    --muted: #0369a1;
+    --accent: #0284c7;
+    --accent-soft: #38bdf8;
+    --accent-2: #0369a1;
+    --border: rgba(2, 132, 199, 0.18);
+    --shadow: 0 12px 30px rgba(2, 132, 199, 0.12);
+  }
+  *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: var(--bg-grad); background-attachment: fixed;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+  }
+  .app { max-width: 520px; margin: 0 auto; min-height: 100dvh; padding: 14px 14px 118px; }
+  .topbar {
+    position: sticky; top: 8px; z-index: 40;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 14px; margin-bottom: 14px; border-radius: 22px;
+    background: var(--surface); backdrop-filter: blur(20px);
+    border: 1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .brand-mini { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-dot {
+    width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--accent-soft), var(--accent-2)); color: #fff; font-weight: 700;
+  }
+  .brand-title { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-sub { font-size: 11px; color: var(--muted); }
+  .card {
+    background: var(--surface); backdrop-filter: blur(18px);
+    border: 1px solid var(--border); border-radius: 24px; padding: 16px; margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .bank-hero {
+    background: linear-gradient(145deg, rgba(56, 189, 248, 0.28), rgba(2, 132, 199, 0.14)), var(--surface);
+    position: relative; overflow: hidden;
+  }
+  .bank-hero::after {
+    content: ""; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(125, 211, 252, 0.35), transparent 70%);
+    pointer-events: none;
+  }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .stat-tile {
+    padding: 12px 10px; border-radius: 18px; background: var(--surface-2); border: 1px solid var(--border);
+    text-align: left; cursor: pointer;
+  }
+  .stat-val { font-size: 18px; font-weight: 800; color: var(--text); }
+  .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  h1, h2, h3, p { margin: 0; }
+  .muted { color: var(--muted); font-size: 13px; line-height: 1.45; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    border: 0; border-radius: 16px; padding: 11px 15px; font-weight: 600; font-size: 13px;
+    cursor: pointer; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+    touch-action: manipulation; transition: transform .15s ease, opacity .2s ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .btn.sos { background: rgba(56, 189, 248, 0.16); color: var(--text); border: 1px solid var(--accent); }
+  .btn.sm { padding: 7px 11px; font-size: 12px; border-radius: 13px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+    border-radius: 999px; font-size: 12px; font-weight: 600;
+    background: rgba(56, 189, 248, 0.16); color: var(--accent-soft); border: 1px solid var(--border);
+  }
+  body.light .badge { color: var(--accent-2); }
 
+  /* Intro / Splash с эффектом письма и раскрытия */
+  .splash {
+    position: fixed; inset: 0; z-index: 999; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 16px; padding: 24px; text-align: center;
+    background: radial-gradient(circle at 50% 30%, rgba(125, 211, 252, 0.34), transparent 60%), var(--bg);
+    transition: opacity .5s ease;
+  }
+  .splash.hide { opacity: 0; pointer-events: none; }
+  #splashParticles { position: absolute; inset: 0; pointer-events: none; }
+  .splash-content { position: relative; z-index: 2; max-width: 380px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .typed-box { min-height: 98px; font-size: 15px; line-height: 1.6; color: var(--text); }
+  .cursor { display: inline-block; width: 2px; height: 15px; background: var(--accent); vertical-align: middle; margin-left: 2px; animation: blink .9s infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Tabs & iOS Dock */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn .22s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .dock-wrap {
+    position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%);
+    width: min(496px, calc(100% - 20px)); z-index: 60;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .mini-player {
+    display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 18px;
+    background: var(--surface); backdrop-filter: blur(22px); border: 1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .track-meta { flex: 1; min-width: 0; }
+  .track-name { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .track-bar { height: 4px; border-radius: 999px; background: rgba(125, 211, 252, 0.22); overflow: hidden; margin-top: 4px; cursor: pointer; }
+  .track-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-soft), var(--accent)); transition: width .2s linear; }
+  .tabbar {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 6px; border-radius: 24px;
+    background: var(--surface); backdrop-filter: blur(22px); border: 1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .tab {
+    border: 0; background: transparent; color: var(--muted); border-radius: 18px;
+    padding: 8px 4px; font-size: 11px; font-weight: 600; cursor: pointer;
+  }
+  .tab.active { background: rgba(56, 189, 248, 0.22); color: var(--text); }
+
+  /* Advent */
+  .advent-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 12px; }
+  .day {
+    aspect-ratio: 1; border-radius: 14px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-weight: 700; cursor: pointer;
+  }
+  .day.locked { opacity: .45; }
+  .day.opened { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+
+  /* Albums & Lightbox */
+  .album-top { text-align: center; font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+  .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .photo-box {
+    position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden;
+    background: var(--surface-2); border: 1px solid var(--border); cursor: pointer;
+  }
+  .photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo-fallback {
+    position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px; padding: 10px; text-align: center; font-size: 11px; color: var(--muted);
+  }
+  .photo-box.broken .photo-fallback { display: flex; }
+  .photo-like {
+    position: absolute; right: 8px; bottom: 8px; border: 0; border-radius: 999px;
+    padding: 4px 8px; font-size: 11px; background: rgba(7, 22, 38, 0.72); color: #fff; cursor: pointer;
+  }
+  .lightbox {
+    position: fixed; inset: 0; z-index: 1200; display: none; flex-direction: column;
+    justify-content: space-between; padding: 18px; background: rgba(4, 14, 26, 0.94); backdrop-filter: blur(12px);
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-img-wrap { flex: 1; display: grid; place-items: center; overflow: hidden; }
+  .lightbox-img-wrap img { max-width: 100%; max-height: 74dvh; border-radius: 20px; object-fit: contain; }
+
+  /* Reasons & Rose & Pet */
+  .search-input {
+    width: 100%; margin-top: 10px; padding: 10px 12px; border-radius: 14px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 13px;
+  }
+  .reasons { max-height: 310px; overflow: auto; display: grid; gap: 8px; margin-top: 10px; }
+  .reason { padding: 10px 12px; border-radius: 14px; background: var(--surface-2); font-size: 13px; }
+  canvas#roseCanvas {
+    width: 100%; height: 340px; border-radius: 20px;
+    background: radial-gradient(circle at center, rgba(56, 189, 248, 0.16), rgba(4, 14, 26, 0.88));
+    touch-action: none; display: block;
+  }
+  .pet-stage { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .pet-svg { width: 240px; height: 150px; cursor: pointer; }
+  .toast {
+    position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+    background: var(--surface-2); border: 1px solid var(--accent); color: var(--text);
+    padding: 10px 16px; border-radius: 999px; font-size: 13px; z-index: 1400; display: none;
+    backdrop-filter: blur(14px);
+  }
+</style>
+</head>
+<body>
+<audio id="bgTrack" src="track.mp3" loop preload="metadata"></audio>
+<div class="toast" id="toast"></div>
+
+<div class="splash" id="splash">
+  <canvas id="splashParticles"></canvas>
+  <div class="splash-content">
+    <span class="badge">Sapphire Edition 🩵</span>
+    <h1 style="font-size:30px;">For Katya</h1>
+    <div class="typed-box"><span id="typedText"></span><span class="cursor"></span></div>
+    <button class="btn" id="enterAppBtn" type="button" style="padding:14px 28px;font-size:15px;">Открыть ✨</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <div class="brand-mini">
+    <div class="brand-dot">K</div>
+    <div>
+      <div class="brand-title">For Katya • Sapphire</div>
+      <div class="brand-sub" id="favCounter">Избранных фото: 0</div>
+    </div>
+  </div>
+  <div class="row" style="gap:6px;">
+    <button class="btn ghost sm" type="button" id="topAudioBtn" onclick="toggleAudio()">▶ Трек</button>
+    <button class="btn ghost sm" type="button" onclick="toggleTheme()">Тема</button>
+  </div>
+</div>
+
+<main class="app">
+  <section class="tab-panel active" id="tab-home">
+    <div class="card bank-hero">
+      <div class="row" style="justify-content:space-between;">
+        <span class="badge">Главная 🩵</span>
+        <span class="muted">iOS • Sapphire</span>
+      </div>
+      <h2 style="margin-top:12px;font-size:25px;">Привет, Катя</h2>
+      <p class="muted" style="margin-top:6px;">Твоё личное нежно-голубое пространство: роза из слов, адвент, такса, альбомы и трек на фоне.</p>
+      <div class="stats-grid">
+        <div class="stat-tile" onclick="switchTab('rose')">
+          <div class="stat-val">3D</div>
+          <div class="stat-lbl">Роза Кате</div>
+        </div>
+        <div class="stat-tile" onclick="switchTab('advent')">
+          <div class="stat-val">31</div>
+          <div class="stat-lbl">Дней тепла</div>
+        </div>
+        <div class="stat-tile" onclick="switchTab('more')">
+          <div class="stat-val">100</div>
+          <div class="stat-lbl">Причин</div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:14px;">
+        <button class="btn sos" type="button" onclick="openTelegram('Мне грустно 🌧️ напиши мне')">Мне грустно 🌧️</button>
+        <button class="btn ghost" type="button" onclick="openTelegram('Привет! Я заглянула в For Katya 🩵')">Написать в TG</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between;">
+        <h3>Быстрый доступ</h3>
+        <span class="muted">PIN: 3011</span>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <button class="btn ghost sm" type="button" onclick="switchTab('rose')">Открыть розу</button>
+        <button class="btn ghost sm" type="button" onclick="switchTab('pet')">Погладить таксу</button>
+        <button class="btn ghost sm" type="button" onclick="switchTab('more')">Альбомы</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="tab-rose">
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+        <span class="badge">3D Роза 🩵</span>
+        <span class="muted">Покрути пальцем ↻</span>
+      </div>
+      <canvas id="roseCanvas"></canvas>
+      <p class="muted" style="margin-top:10px;text-align:center;">Ты — мой самый любимый человек. Всегда рядом, в любую погоду ✨</p>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="tab-advent">
+    <div class="card">
+      <div class="row" style="justify-content:space-between;">
+        <span class="badge" id="lexusBadge">Lexus Edition 🩵</span>
+        <button class="btn ghost sm" id="unlockAllBtn" type="button" style="display:none;" onclick="togglePreviewAll()">Открыть все</button>
+      </div>
+      <h2 style="margin-top:10px;">Адвент-календарь</h2>
+      <p class="muted">31 день комплиментов — от парковки у клуба до ночных трасс.</p>
+      <div class="advent-grid" id="adventGrid"></div>
+      <div class="card" id="adventBox" style="margin-top:12px;display:none;">
+        <strong id="adventTitle"></strong>
+        <p id="adventText" style="margin-top:6px;font-size:14px;"></p>
+        <button class="btn sm" type="button" style="margin-top:10px;" id="replyAdventBtn">Ответить на комплимент 💬</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="tab-pet">
+    <div class="card pet-stage">
+      <span class="badge">Такса 🐾</span>
+      <svg class="pet-svg" viewBox="0 0 260 150" onclick="petAction('pet')">
+        <ellipse cx="130" cy="132" rx="95" ry="10" fill="rgba(56,189,248,0.2)"/>
+        <path d="M58 84 Q130 68 202 84 Q208 112 188 118 L76 118 Q52 114 58 84 Z" fill="#9a5b32"/>
+        <path d="M78 116 L78 134 M104 116 L104 134 M162 116 L162 134 M184 116 L184 134" stroke="#7c4524" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="206" cy="76" r="24" fill="#a86438"/>
+        <ellipse cx="195" cy="88" rx="10" ry="20" fill="#6f3d1e"/>
+        <circle cx="215" cy="71" r="3.5" fill="#0c243c"/>
+        <circle cx="228" cy="76" r="4" fill="#09131d"/>
+        <path id="tail" d="M58 84 Q34 62 40 44" stroke="#7c4524" stroke-width="8" fill="none" stroke-linecap="round"/>
+      </svg>
+      <p class="muted" id="petStatus">Нажми на таксу, чтобы погладить</p>
+      <div class="row">
+        <button class="btn ghost sm" type="button" onclick="petAction('belly')">Пузико</button>
+        <button class="btn ghost sm" type="button" onclick="petAction('nose')">Носик</button>
+        <button class="btn ghost sm" type="button" onclick="petAction('paw')">Дай лапу</button>
+        <button class="btn sos sm" type="button" onclick="openTelegram('Такса передаёт привет и просит обнять 🐾')">Привет от таксы</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="tab-more">
+    <div class="card">
+      <div class="album-top">Ты всегда была красива ✨</div>
+      <div class="photo-grid" id="openAlbum"></div>
+      <div class="row" style="margin-top:12px;">
+        <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="PIN (3011)"
+               style="flex:1;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);" />
+        <button class="btn" type="button" onclick="unlockSecret()">Открыть</button>
+      </div>
+      <div id="secretAlbumWrap" style="display:none;margin-top:12px;">
+        <div class="album-top">Люблю твою улыбку 🩵</div>
+        <div class="photo-grid" id="secretAlbum"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between;">
+        <h3>100 причин и воспоминаний</h3>
+        <button class="btn sos sm" type="button" onclick="openTelegram('Мне грустно 🌧️')">Мне грустно 🌧️</button>
+      </div>
+      <input class="search-input" id="reasonSearch" placeholder="Поиск по причинам..." oninput="renderReasons()" />
+      <div class="reasons" id="reasonsList"></div>
+    </div>
+  </section>
+</main>
+
+<div class="dock-wrap">
+  <div class="mini-player">
+    <button class="btn sm" type="button" id="dockAudioBtn" onclick="toggleAudio()">▶</button>
+    <div class="track-meta">
+      <div class="track-name" id="trackTitle">track.mp3 • фоновый трек</div>
+      <div class="track-bar" onclick="seekAudio(event)">
+        <div class="track-fill" id="trackFill"></div>
+      </div>
+    </div>
+    <span class="muted" id="trackTime" style="font-size:11px;">0:00</span>
+  </div>
+  <nav class="tabbar">
+    <button class="tab active" data-tab="home" type="button" onclick="switchTab('home')">Главная</button>
+    <button class="tab" data-tab="rose" type="button" onclick="switchTab('rose')">Роза</button>
+    <button class="tab" data-tab="advent" type="button" onclick="switchTab('advent')">Адвент</button>
+    <button class="tab" data-tab="pet" type="button" onclick="switchTab('pet')">Такса</button>
+    <button class="tab" data-tab="more" type="button" onclick="switchTab('more')">Ещё</button>
+  </nav>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <div class="row" style="justify-content:space-between;">
+    <span class="badge" id="lbCaption">Фото</span>
+    <button class="btn ghost sm" type="button" onclick="closeLightbox()">Закрыть ✕</button>
+  </div>
+  <div class="lightbox-img-wrap">
+    <img id="lbImg" src="" alt="" />
+  </div>
+  <div class="row" style="justify-content:center;">
+    <button class="btn ghost sm" type="button" onclick="stepLightbox(-1)">← Назад</button>
+    <button class="btn sm" type="button" id="lbLikeBtn" onclick="toggleLikeCurrent()">🩵 Нравится</button>
+    <button class="btn ghost sm" type="button" onclick="stepLightbox(1)">Вперёд →</button>
+  </div>
+</div>
+
+<script>
+  const TG_USER = 'nnska7nn';
+  const ALBUM_CONFIG = { openCount: 6, secretCount: 3, pin: '3011' };
+  const STORAGE_LIKES = 'katya_likes_v1';
+
+  let previewAll = false;
+  let badgeTaps = 0;
+  let roseAngle = 0;
+  let roseTilt = 0.72;
+  let roseBloom = 0;
+  let roseAnimId = null;
+  let splashAnimId = null;
+  let allPhotos = [];
+  let lbIndex = 0;
+  let likes = new Set(JSON.parse(localStorage.getItem(STORAGE_LIKES) || '[]'));
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => { t.style.display = 'none'; }, 2200);
+  }
+
+  function openTelegram(presetText) {
+    const url = 'https://t.me/' + TG_USER + '?text=' + encodeURIComponent(presetText || 'Привет 🩵');
+    const win = window.open(url, '_blank', 'noopener,noreferrer');
+    if (!win) location.href = url;
+  }
+
+  function toggleTheme() {
+    document.body.classList.toggle('light');
+  }
+
+  /* Аудиоплеер (не сбрасывается при смене вкладок) */
+  const audio = document.getElementById('bgTrack');
+  function syncAudioUI() {
+    const playing = !audio.paused;
+    document.getElementById('dockAudioBtn').textContent = playing ? '⏸' : '▶';
+    document.getElementById('topAudioBtn').textContent = playing ? '⏸ Трек' : '▶ Трек';
+    const cur = Math.floor(audio.currentTime || 0);
+    const m = Math.floor(cur / 60);
+    const s = String(cur % 60).padStart(2, '0');
+    document.getElementById('trackTime').textContent = `${m}:${s}`;
+    const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+    document.getElementById('trackFill').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+  }
+  function toggleAudio() {
+    if (audio.paused) {
+      audio.play().then(() => { syncAudioUI(); showToast('Трек играет 🩵'); })
+        .catch(() => showToast('Не удалось запустить track.mp3'));
+    } else {
+      audio.pause();
+      syncAudioUI();
+    }
+  }
+  function seekAudio(e) {
+    if (!audio.duration) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    audio.currentTime = ratio * audio.duration;
+    syncAudioUI();
+  }
+  audio.addEventListener('timeupdate', syncAudioUI);
+  audio.addEventListener('play', syncAudioUI);
+  audio.addEventListener('pause', syncAudioUI);
+  audio.addEventListener('error', () => {
+    document.getElementById('trackTitle').textContent = 'track.mp3 не найден';
+  });
+
+  /* Заставка с печатью текста */
+  const introLines = ['Катя...', 'Главное тепло этого года — это ты.', 'Ты мой самый любимый человек 🩵'];
+  let lIdx = 0, cIdx = 0;
+  function typeIntro() {
+    const el = document.getElementById('typedText');
+    if (lIdx < introLines.length) {
+      if (cIdx < introLines[lIdx].length) {
+        el.appendChild(document.createTextNode(introLines[lIdx].charAt(cIdx++)));
+        setTimeout(typeIntro, 42);
+      } else {
+        el.appendChild(document.createElement('br'));
+        lIdx++; cIdx = 0;
+        setTimeout(typeIntro, 320);
+      }
+    }
+  }
+
+  const spCanvas = document.getElementById('splashParticles');
+  const spCtx = spCanvas.getContext('2d');
+  let spFlakes = [];
+  function initSplashParticles() {
+    spCanvas.width = innerWidth; spCanvas.height = innerHeight;
+    spFlakes = Array.from({ length: 32 }, () => ({
+      x: Math.random() * spCanvas.width,
+      y: Math.random() * spCanvas.height,
+      r: 1.5 + Math.random() * 2.5,
+      sy: 0.5 + Math.random() * 0.9,
+      a: 0.2 + Math.random() * 0.55
+    }));
+  }
+  function animSplash() {
+    if (document.getElementById('splash').classList.contains('hide')) return;
+    spCtx.clearRect(0, 0, spCanvas.width, spCanvas.height);
+    for (const f of spFlakes) {
+      f.y += f.sy;
+      if (f.y > spCanvas.height + 10) { f.y = -10; f.x = Math.random() * spCanvas.width; }
+      spCtx.globalAlpha = f.a;
+      spCtx.fillStyle = '#7dd3fc';
+      spCtx.beginPath();
+      spCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      spCtx.fill();
+    }
+    splashAnimId = requestAnimationFrame(animSplash);
+  }
+
+  document.getElementById('enterAppBtn').addEventListener('click', () => {
+    const s = document.getElementById('splash');
+    s.classList.add('hide');
+    cancelAnimationFrame(splashAnimId);
+    setTimeout(() => { s.style.display = 'none'; }, 520);
+    audio.play().then(syncAudioUI).catch(() => {});
+  });
+
+  function switchTab(name) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    document.querySelector(`.tab[data-tab="${name}"]`).classList.add('active');
+    if (name === 'rose') startRose(); else stopRose();
+  }
+
+  /* Адвент */
+  const compliments = Array.from({ length: 31 }, (_, i) =>
+    `День ${i + 1}: ты умеешь украсить любой день одним взглядом и улыбкой 🩵`
+  );
+  function renderAdvent() {
+    const today = new Date().getDate();
+    const grid = document.getElementById('adventGrid');
+    grid.innerHTML = '';
+    for (let d = 1; d <= 31; d++) {
+      const unlocked = previewAll || d <= today;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'day ' + (unlocked ? 'opened' : 'locked');
+      btn.textContent = d;
+      btn.onclick = () => {
+        if (!unlocked) return showToast(`Откроется ${d} числа ✨`);
+        const box = document.getElementById('adventBox');
+        box.style.display = 'block';
+        document.getElementById('adventTitle').textContent = `День ${d}`;
+        document.getElementById('adventText').textContent = compliments[d - 1];
+        document.getElementById('replyAdventBtn').onclick = () => openTelegram(`Открыла ${d} день адвента 🩵`);
+      };
+      grid.appendChild(btn);
+    }
+  }
+  function togglePreviewAll() {
+    previewAll = !previewAll;
+    renderAdvent();
+    showToast(previewAll ? 'Режим проверки включён' : 'Обычный режим по дате');
+  }
+
+  /* Такса */
+  function petAction(type) {
+    const map = {
+      pet: 'Мур-мур, таксе понравилось поглаживание 🩵',
+      belly: 'Пузико почесали — хвост летает! 🐾',
+      nose: 'Апчхи! Мокрый носик проверен 😄',
+      paw: 'Такса дала лапу и ждёт вкусняшку 🦴'
+    };
+    document.getElementById('petStatus').textContent = map[type] || 'Такса рядом';
+  }
+
+  /* Альбомы с fallback на .jpg.jpg */
+  function updateFavCounter() {
+    document.getElementById('favCounter').textContent = `Избранных фото: ${likes.size}`;
+  }
+  function createPhotoCard(item, idx) {
+    const box = document.createElement('div');
+    box.className = 'photo-box';
+    const img = document.createElement('img');
+    img.src = item.primary;
+    img.alt = item.label;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.onclick = () => openLightbox(idx);
+    img.onerror = () => {
+      if (!img.dataset.retried) {
+        img.dataset.retried = '1';
+        img.src = item.fallback;
+      } else {
+        img.style.display = 'none';
+        box.classList.add('broken');
+      }
+    };
+    const fb = document.createElement('div');
+    fb.className = 'photo-fallback';
+    fb.textContent = `Нет файла ${item.label}`;
+    const likeBtn = document.createElement('button');
+    likeBtn.type = 'button';
+    likeBtn.className = 'photo-like';
+    const syncLike = () => { likeBtn.textContent = likes.has(item.id) ? '🩵' : '🤍'; };
+    syncLike();
+    likeBtn.onclick = (e) => {
+      e.stopPropagation();
+      if (likes.has(item.id)) likes.delete(item.id); else likes.add(item.id);
+      localStorage.setItem(STORAGE_LIKES, JSON.stringify([...likes]));
+      syncLike();
+      updateFavCounter();
+    };
+    box.append(img, fb, likeBtn);
+    return box;
+  }
+  function renderAlbums() {
+    const openEl = document.getElementById('openAlbum');
+    const secEl = document.getElementById('secretAlbum');
+    openEl.innerHTML = ''; secEl.innerHTML = '';
+    allPhotos = [];
+    for (let i = 1; i <= ALBUM_CONFIG.openCount; i++) {
+      allPhotos.push({ id: `open_${i}`, label: `${i}.jpg`, primary: `photos/${i}.jpg`, fallback: `photos/${i}.jpg.jpg` });
+    }
+    for (let i = 1; i <= ALBUM_CONFIG.secretCount; i++) {
+      allPhotos.push({ id: `sec_${i}`, label: `secret_${i}.jpg`, primary: `photos/secret_${i}.jpg`, fallback: `photos/secret_${i}.jpg.jpg` });
+    }
+    allPhotos.forEach((item, idx) => {
+      const card = createPhotoCard(item, idx);
+      if (item.id.startsWith('open_')) openEl.appendChild(card); else secEl.appendChild(card);
+    });
+    updateFavCounter();
+  }
+  function unlockSecret() {
+    if (document.getElementById('pinInput').value.trim() === ALBUM_CONFIG.pin) {
+      document.getElementById('secretAlbumWrap').style.display = 'block';
+      showToast('Секретный альбом открыт 🩵');
+    } else {
+      showToast('Неверный PIN');
+    }
+  }
+
+  /* Lightbox */
+  function openLightbox(idx) {
+    lbIndex = idx;
+    const item = allPhotos[lbIndex];
+    const img = document.getElementById('lbImg');
+    img.src = item.primary;
+    img.onerror = () => { img.src = item.fallback; };
+    document.getElementById('lbCaption').textContent = item.label;
+    document.getElementById('lbLikeBtn').textContent = likes.has(item.id) ? '🩵 В избранном' : '🤍 Нравится';
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+  function stepLightbox(dir) {
+    openLightbox((lbIndex + dir + allPhotos.length) % allPhotos.length);
+  }
+  function toggleLikeCurrent() {
+    const item = allPhotos[lbIndex];
+    if (likes.has(item.id)) likes.delete(item.id); else likes.add(item.id);
+    localStorage.setItem(STORAGE_LIKES, JSON.stringify([...likes]));
+    renderAlbums();
+    openLightbox(lbIndex);
+  }
+
+  /* 100 причин с поиском */
+  const reasonTexts = [
+    'За твой взгляд, который сразу успокаивает.',
+    'За умение смеяться так, что хочется улыбаться рядом.',
+    'За характер, стиль и настоящую искренность.',
+    'За моменты, когда даже тишина рядом комфортная.'
+  ];
+  function renderReasons() {
+    const q = (document.getElementById('reasonSearch').value || '').trim().toLowerCase();
+    const el = document.getElementById('reasonsList');
+    const items = Array.from({ length: 100 }, (_, i) => {
+      const text = reasonTexts[i % reasonTexts.length];
+      return { num: i + 1, text };
+    }).filter(r => !q || r.text.toLowerCase().includes(q) || String(r.num).includes(q));
+    el.innerHTML = items.map(r =>
+      `<div class="reason"><strong>#${r.num}</strong> — ${r.text}</div>`
+    ).join('') || '<div class="muted">Ничего не найдено</div>';
+  }
+
+  /* 3D ASCII-роза из "Для Кати.html" в нежно-голубой гамме */
+  const roseCanvas = document.getElementById('roseCanvas');
+  const roseCtx = roseCanvas.getContext('2d');
+  const phrase = 'Катя, ты самая прекрасная • люблю тебя • ';
+  const W = 62, H = 46;
+  let cw = 320, ch = 340, dpr = 1;
+
+  function resizeRose() {
+    const rect = roseCanvas.getBoundingClientRect();
+    cw = Math.max(260, Math.floor(rect.width || 320));
+    ch = Math.max(260, Math.floor(rect.height || 340));
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    roseCanvas.width = cw * dpr;
+    roseCanvas.height = ch * dpr;
+    roseCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function renderRose() {
+    if (roseBloom < 1) roseBloom = Math.min(1, roseBloom + 0.018);
+    roseAngle += 0.018;
+    const zBuf = new Float32Array(W * H).fill(-999);
+    const lumBuf = new Float32Array(W * H);
+    const cosA = Math.cos(roseAngle), sinA = Math.sin(roseAngle);
+    const cosT = Math.cos(roseTilt), sinT = Math.sin(roseTilt);
+
+    for (let p = 0; p < 26; p++) {
+      const pF = p / 26;
+      const bTh = p * 2.39996323;
+      const oT = (0.16 + Math.pow(pF, 1.15) * 1.18) * roseBloom;
+      const pS = 0.26 + Math.pow(pF, 0.85) * 0.88;
+      const pW = 0.66 + pF * 0.46;
+      for (let u = -1; u <= 1; u += 0.095) {
+        for (let v = 0; v <= 1; v += 0.06) {
+          const hW = Math.sin(Math.pow(v, 0.75) * Math.PI) * pW;
+          if (Math.abs(u) > hW + 0.05) continue;
+          const cup = (1 - (u * u) / (hW * hW + 0.01)) * 0.22 * (1 - pF * 0.3);
+          const lip = Math.pow(v, 3.2) * 0.29 * pF;
+          const lR = (0.07 + v * pS) - cup + lip;
+          const lA = bTh + u * (0.58 - pF * 0.12);
+          const x = lR * Math.cos(lA), z = lR * Math.sin(lA);
+          const y = v * Math.cos(oT) * 1.15 - pF * 0.38 - lip * 0.5 - 0.15;
+          const x1 = x * cosA - z * sinA, z1 = x * sinA + z * cosA;
+          const y2 = y * cosT - z1 * sinT, z2 = y * sinT + z1 * cosT;
+          const invZ = 1 / (2.85 - z2);
+          const px = Math.floor(W / 2 + x1 * 42 * invZ * 1.3);
+          const py = Math.floor(H / 2 - y2 * 42 * invZ);
+          if (px >= 0 && px < W && py >= 0 && py < H) {
+            const idx = py * W + px;
+            if (z2 > zBuf[idx]) {
+              zBuf[idx] = z2;
+              lumBuf[idx] = Math.min(1, (Math.pow(v, 1.85) * 0.78 + Math.pow(Math.abs(u) / (hW + 0.05), 2.4) * 0.38 + 0.12) * (0.28 + 0.72 * Math.pow(pF, 0.48)) * 1.3);
+            }
+          }
+        }
+      }
+    }
+
+    const cellW = cw / W, cellH = ch / H;
+    const fontSize = Math.max(7, Math.floor(cellH * 0.92));
+    roseCtx.clearRect(0, 0, cw, ch);
+    roseCtx.font = `bold ${fontSize}px ui-monospace, SFMono-Regular, monospace`;
+    roseCtx.textAlign = 'center';
+    roseCtx.textBaseline = 'middle';
+
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const lum = lumBuf[y * W + x];
+        if (lum <= 0.06) continue;
+        const chT = phrase[(y * 19 + x) % phrase.length];
+        if (chT === ' ') continue;
+        const r = Math.floor(40 + lum * 130);
+        const g = Math.floor(135 + lum * 115);
+        const b = Math.floor(215 + lum * 40);
+        roseCtx.fillStyle = `rgb(${r},${g},${b})`;
+        roseCtx.fillText(chT, (x + 0.5) * cellW, (y + 0.5) * cellH);
+      }
+    }
+    roseAnimId = requestAnimationFrame(renderRose);
+  }
+
+  function startRose() {
+    resizeRose();
+    if (!roseAnimId) roseAnimId = requestAnimationFrame(renderRose);
+  }
+  function stopRose() {
+    if (roseAnimId) { cancelAnimationFrame(roseAnimId); roseAnimId = null; }
+  }
+
+  (function initRoseDrag() {
+    let down = false, lastX = 0, lastY = 0;
+    roseCanvas.addEventListener('pointerdown', e => { down = true; lastX = e.clientX; lastY = e.clientY; });
+    window.addEventListener('pointerup', () => { down = false; });
+    window.addEventListener('pointermove', e => {
+      if (!down) return;
+      roseAngle += (e.clientX - lastX) * 0.014;
+      roseTilt = Math.max(0.25, Math.min(1.25, roseTilt + (e.clientY - lastY) * 0.008));
+      lastX = e.clientX; lastY = e.clientY;
+    });
+  })();
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { stopRose(); cancelAnimationFrame(splashAnimId); }
+    else if (document.getElementById('tab-rose').classList.contains('active')) startRose();
+  });
+  addEventListener('resize', () => {
+    spCanvas.width = innerWidth; spCanvas.height = innerHeight;
+    if (document.getElementById('tab-rose').classList.contains('active')) resizeRose();
+  });
+
+  document.getElementById('lexusBadge').addEventListener('click', () => {
+    badgeTaps++;
+    clearTimeout(renderAdvent._t);
+    renderAdvent._t = setTimeout(() => { badgeTaps = 0; }, 700);
+    if (badgeTaps >= 3) {
+      badgeTaps = 0;
+      const btn = document.getElementById('unlockAllBtn');
+      btn.style.display = btn.style.display === 'none' ? 'inline-block' : 'none';
+    }
+  });
+
+  initSplashParticles();
+  animSplash();
+  setTimeout(typeIntro, 280);
+  renderAdvent();
+  renderAlbums();
+  renderReasons();
+  syncAudioUI();
+</script>
+</body>
+</html>
 
 
 
