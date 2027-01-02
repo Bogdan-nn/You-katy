@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>For Katya 🩵</title>
+<title>For Katya • Sapphire 🩵</title>
 <style>
   :root {
     --bg: #071626;
@@ -35,6 +35,21 @@
     --border: rgba(2, 132, 199, 0.18);
     --shadow: 0 12px 30px rgba(2, 132, 199, 0.12);
   }
+  body.lexus {
+    --bg-grad: radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.24), transparent 55%),
+               linear-gradient(180deg, #030a14 0%, #061527 100%);
+    --surface: rgba(6, 20, 38, 0.88);
+    --surface-2: rgba(12, 34, 62, 0.92);
+    --accent: #0ea5e9;
+    --accent-soft: #38bdf8;
+    --border: rgba(56, 189, 248, 0.22);
+  }
+  body.memory-only .mission-box,
+  body.memory-only .pet-stage .row,
+  body.memory-only .pet-meter,
+  body.memory-only #coffeeCard,
+  body.memory-only #statusWidget { display: none !important; }
+
   *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0; min-height: 100%;
@@ -42,10 +57,10 @@
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
   }
-  .app { max-width: 520px; margin: 0 auto; min-height: 100dvh; padding: 14px 14px 124px; }
+  .app { max-width: 520px; margin: 0 auto; min-height: 100dvh; padding: 14px 14px 128px; }
   .topbar {
     position: sticky; top: 8px; z-index: 40;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
     padding: 10px 14px; margin-bottom: 14px; border-radius: 22px;
     background: var(--surface); backdrop-filter: blur(20px);
     border: 1px solid var(--border); box-shadow: var(--shadow);
@@ -65,11 +80,6 @@
   .bank-hero {
     background: linear-gradient(145deg, rgba(56, 189, 248, 0.28), rgba(2, 132, 199, 0.14)), var(--surface);
     position: relative; overflow: hidden;
-  }
-  .bank-hero::after {
-    content: ""; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px;
-    border-radius: 50%; background: radial-gradient(circle, rgba(125, 211, 252, 0.35), transparent 70%);
-    pointer-events: none;
   }
   .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
   .stat-tile {
@@ -97,7 +107,31 @@
   }
   body.light .badge { color: var(--accent-2); }
 
-  /* Intro / Sapphire Envelope */
+  .chip {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .chip.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; }
+
+  .wallet-pass {
+    margin-top: 10px; padding: 14px; border-radius: 20px;
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.34), rgba(2, 132, 199, 0.14));
+    border: 1px solid rgba(125, 211, 252, 0.42);
+  }
+  .wallet-pass.used { opacity: .68; filter: grayscale(.25); }
+
+  .mission-box { margin-top: 12px; display: grid; gap: 6px; }
+  .mission-item {
+    width: 100%; display: flex; align-items: center; gap: 8px; text-align: left;
+    padding: 9px 12px; border-radius: 14px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-size: 12px; cursor: pointer;
+  }
+  .mission-item.done { opacity: .72; text-decoration: line-through; }
+
+  .letter-card { padding: 12px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--border); margin-top: 8px; cursor: pointer; }
+  .letter-body { display: none; margin-top: 8px; font-size: 13px; line-height: 1.55; color: var(--text); }
+  .letter-card.open .letter-body { display: block; }
+
   .splash {
     position: fixed; inset: 0; z-index: 999; display: flex; flex-direction: column;
     align-items: center; justify-content: center; gap: 16px; padding: 24px; text-align: center;
@@ -116,15 +150,10 @@
     background: linear-gradient(135deg, var(--accent-soft), var(--accent-2));
     box-shadow: 0 0 32px rgba(56, 189, 248, 0.45);
   }
-  .intro-pills {
-    display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
-    font-size: 12px; color: var(--muted);
-  }
-  .typed-box { min-height: 86px; font-size: 15px; line-height: 1.6; color: var(--text); }
+  .typed-box { min-height: 82px; font-size: 15px; line-height: 1.6; color: var(--text); }
   .cursor { display: inline-block; width: 2px; height: 15px; background: var(--accent); vertical-align: middle; margin-left: 2px; animation: blink .9s infinite; }
   @keyframes blink { 50% { opacity: 0; } }
 
-  /* Tabs & iOS Dock */
   .tab-panel { display: none; }
   .tab-panel.active { display: block; animation: fadeIn .22s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
@@ -151,7 +180,6 @@
   }
   .tab.active { background: rgba(56, 189, 248, 0.22); color: var(--text); }
 
-  /* Advent */
   .advent-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 12px; }
   .day {
     aspect-ratio: 1; border-radius: 14px; border: 1px solid var(--border);
@@ -160,7 +188,6 @@
   .day.locked { opacity: .45; }
   .day.opened { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
 
-  /* Albums & Lightbox */
   .album-top { text-align: center; font-size: 15px; font-weight: 700; margin-bottom: 10px; }
   .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .photo-box {
@@ -182,10 +209,9 @@
     justify-content: space-between; padding: 18px; background: rgba(4, 14, 26, 0.94); backdrop-filter: blur(12px);
   }
   .lightbox.open { display: flex; }
-  .lightbox-img-wrap { flex: 1; display: grid; place-items: center; overflow: hidden; }
-  .lightbox-img-wrap img { max-width: 100%; max-height: 74dvh; border-radius: 20px; object-fit: contain; }
+  .lightbox-img-wrap { flex: 1; display: grid; place-items: center; overflow: hidden; touch-action: pan-y; }
+  .lightbox-img-wrap img { max-width: 100%; max-height: 74dvh; border-radius: 20px; object-fit: contain; user-select: none; }
 
-  /* Reasons & Rose */
   .search-input {
     width: 100%; padding: 10px 12px; border-radius: 14px;
     border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 13px;
@@ -198,7 +224,6 @@
     touch-action: none; display: block;
   }
 
-  /* Live Dachshund */
   .pet-stage { display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .pet-meter {
     width: 100%; height: 8px; border-radius: 999px; overflow: hidden;
@@ -247,6 +272,7 @@
   .pet-paw-up #petPaw { transform: rotate(-42deg) translateY(-6px); transition: transform .25s ease; }
   .pet-sneeze { animation: petSneeze .36s ease; }
   .pet-blink #petEyelid { opacity: 1; }
+  .pet-flip { animation: petBackflip .78s cubic-bezier(.22, .85, .36, 1); }
 
   @keyframes petBreath { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-3.5px)} }
   @keyframes tailWag { 0%,100%{transform:rotate(-10deg)} 50%{transform:rotate(16deg)} }
@@ -257,6 +283,23 @@
     0%   { opacity: 0; transform: translate(0, 8px) scale(0.8); }
     40%  { opacity: 1; }
     100% { opacity: 0; transform: translate(12px, -18px) scale(1.15); }
+  }
+  @keyframes petBackflip {
+    0%   { transform: translateY(0) rotate(0deg) scale(1); }
+    35%  { transform: translateY(-46px) rotate(-155deg) scale(1.05); }
+    70%  { transform: translateY(-28px) rotate(-310deg) scale(1.02); }
+    88%  { transform: translateY(4px) rotate(-360deg) scale(1.06, .92); }
+    100% { transform: translateY(0) rotate(-360deg) scale(1); }
+  }
+
+  .farewell-card {
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.9), rgba(7, 22, 38, 0.96));
+    border: 1px solid rgba(148, 163, 184, 0.28);
+  }
+  .farewell-quote {
+    margin-top: 12px; padding: 14px; border-radius: 18px;
+    background: rgba(255, 255, 255, 0.04); border-left: 3px solid var(--accent-soft);
+    font-size: 14px; line-height: 1.65; color: var(--text);
   }
 
   .toast {
@@ -269,18 +312,15 @@
 </head>
 <body>
 <audio id="bgTrack" src="track.mp3" loop preload="metadata"></audio>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="splash" id="splash">
   <canvas id="splashParticles"></canvas>
   <div class="splash-content">
-    <span class="badge">Sapphire Edition • 3011 🩵</span>
+    <span class="badge">Sapphire • 3011 • 12345 🩵</span>
     <div class="intro-seal">✦</div>
     <h1 style="font-size:32px;letter-spacing:-0.02em;">Для тебя, Катя</h1>
     <div class="typed-box"><span id="typedText"></span><span class="cursor"></span></div>
-    <div class="intro-pills">
-      <span>3D-роза</span><span>•</span><span>Такса</span><span>•</span><span>Альбомы</span><span>•</span><span>100 причин</span>
-    </div>
     <button class="btn" id="enterAppBtn" type="button" style="padding:15px 30px;font-size:15px;width:100%;max-width:280px;">
       Войти в пространство ✨
     </button>
@@ -291,12 +331,13 @@
   <div class="brand-mini">
     <div class="brand-dot">K</div>
     <div>
-      <div class="brand-title">For Katya • Sapphire</div>
+      <div class="brand-title">For Katya • 12345</div>
       <div class="brand-sub" id="favCounter">Избранных фото: 0</div>
     </div>
   </div>
-  <div class="row" style="gap:6px;">
-    <button class="btn ghost sm" type="button" id="topAudioBtn" onclick="toggleAudio()">▶ Трек</button>
+  <div class="row" style="gap:5px;">
+    <button class="btn ghost sm" type="button" id="topAudioBtn" onclick="toggleAudio()">▶</button>
+    <button class="btn ghost sm" type="button" onclick="toggleLexus()">Lexus</button>
     <button class="btn ghost sm" type="button" onclick="toggleTheme()">Тема</button>
   </div>
 </div>
@@ -305,11 +346,29 @@
   <section class="tab-panel active" id="tab-home">
     <div class="card bank-hero">
       <div class="row" style="justify-content:space-between;">
-        <span class="badge">Главная 🩵</span>
-        <span class="muted">iOS • Sapphire</span>
+        <span class="badge">Привет, Катя 🩵</span>
+        <button class="btn ghost sm" type="button" id="memoryModeBtn" onclick="toggleMemoryMode()">Только память</button>
       </div>
-      <h2 style="margin-top:12px;font-size:25px;">Привет, Катя</h2>
-      <p class="muted" style="margin-top:6px;">Твоё личное нежно-голубое пространство: роза из слов, адвент, живая такса, альбомы и 100 причин.</p>
+      <p class="muted" style="margin-top:10px;">
+        Твоё личное пространство: роза, адвент, такса с сальто, альбомы, кофейный пропуск и тихая страница.
+      </p>
+
+      <div class="mission-box" id="dailyMissions">
+        <div class="row" style="justify-content:space-between;">
+          <span class="muted" style="font-weight:700;">Что сделать сегодня</span>
+          <span class="muted" id="missionProgress">0 / 3</span>
+        </div>
+        <button class="mission-item" type="button" data-m="0" onclick="toggleMission(0, 'rose')">
+          <span>○</span><span>Покрутить 3D-розу</span>
+        </button>
+        <button class="mission-item" type="button" data-m="1" onclick="toggleMission(1, 'pet')">
+          <span>○</span><span>Заставить таксу сделать сальто</span>
+        </button>
+        <button class="mission-item" type="button" data-m="2" onclick="toggleMission(2, 'more')">
+          <span>○</span><span>Открыть альбом по PIN 3011</span>
+        </button>
+      </div>
+
       <div class="stats-grid">
         <div class="stat-tile" onclick="switchTab('rose')">
           <div class="stat-val">3D</div>
@@ -324,35 +383,62 @@
           <div class="stat-lbl">Причин</div>
         </div>
       </div>
+
       <div class="row" style="margin-top:14px;">
-        <button class="btn sos" type="button" onclick="openTelegram('Мне грустно 🌧️ напиши мне')">Мне грустно 🌧️</button>
-        <button class="btn ghost" type="button" onclick="openTelegram('Привет! Я заглянула в For Katya 🩵')">Написать в TG</button>
+        <button class="btn sos" type="button" onclick="openTelegram('Мне грустно 🌧️')">Мне грустно 🌧️</button>
+        <button class="btn ghost" type="button" onclick="switchTab('farewell')">Послесловие 🕯️</button>
       </div>
     </div>
 
-    <div class="card" id="memoryTrackCard">
+    <div class="card" id="statusWidget">
       <div class="row" style="justify-content:space-between;">
-        <span class="badge">Это мне напоминает тебя 🎧</span>
-        <span class="muted">по нажатию</span>
+        <span class="badge">Тёплый статус</span>
+        <span class="muted" id="statusLabel">В дороге</span>
       </div>
-      <p class="muted" style="margin-top:8px;">
-        Включаю этот трек, когда ловлю мысль о тебе — в дороге, вечером или просто когда хочется улыбнуться.
-      </p>
-      <div class="row" style="margin-top:12px;">
-        <button class="btn" type="button" id="cardAudioBtn" onclick="toggleAudio()">▶ Включить трек</button>
-        <button class="btn ghost sm" type="button" onclick="openTelegram('Слушаю трек и вспоминаю тебя 🩵')">Ответить в TG</button>
+      <div class="row" style="margin-top:10px;" id="statusChips">
+        <button class="chip" type="button" data-status="В дороге" onclick="setWarmStatus('В дороге')">В дороге</button>
+        <button class="chip" type="button" data-status="Нужен кофе" onclick="setWarmStatus('Нужен кофе')">Нужен кофе</button>
+        <button class="chip" type="button" data-status="Скучаю" onclick="setWarmStatus('Скучаю')">Скучаю</button>
+        <button class="chip" type="button" data-status="Тихий вечер" onclick="setWarmStatus('Тихий вечер')">Тихий вечер</button>
+      </div>
+    </div>
+
+    <div class="card" id="coffeeCard">
+      <div class="row" style="justify-content:space-between;">
+        <span class="badge">Кофейный пропуск ☕</span>
+        <span class="muted" id="coffeeCount">Списано: 0</span>
+      </div>
+      <div class="wallet-pass" id="coffeePass">
+        <div style="font-size:15px;font-weight:800;">Бесплатный стакан за мой счёт</div>
+        <div class="muted" style="margin-top:4px;">Латте, раф, матча или айс — в любой момент без условий.</div>
+        <div class="row" style="margin-top:10px;" id="drinkChips">
+          <button class="chip" type="button" data-drink="Латте" onclick="pickDrink('Латте')">Латте</button>
+          <button class="chip" type="button" data-drink="Раф" onclick="pickDrink('Раф')">Раф</button>
+          <button class="chip" type="button" data-drink="Матча" onclick="pickDrink('Матча')">Матча</button>
+          <button class="chip" type="button" data-drink="Айс" onclick="pickDrink('Айс')">Айс</button>
+        </div>
+        <div class="row" style="margin-top:12px;">
+          <button class="btn sm" type="button" onclick="redeemCoffee()">Списать в TG</button>
+          <button class="btn ghost sm" type="button" id="coffeeUsedBtn" onclick="toggleCoffeeUsed()">Отметить использованным</button>
+        </div>
+      </div>
+      <div class="letter-card" style="margin-top:10px;cursor:default;">
+        <strong style="font-size:13px;">Последний купон без срока</strong>
+        <p class="muted" style="margin-top:4px;">Один честный разговор или чашка кофе, если однажды захочешь.</p>
       </div>
     </div>
 
     <div class="card">
       <div class="row" style="justify-content:space-between;">
-        <h3>Быстрый доступ</h3>
-        <span class="muted">PIN: 3011</span>
+        <span class="badge">Это мне напоминает тебя 🎧</span>
+        <span class="muted">по нажатию</span>
       </div>
+      <p class="muted" style="margin-top:8px;">Включается только вручную — не сбрасывается при переходе по вкладкам.</p>
       <div class="row" style="margin-top:10px;">
-        <button class="btn ghost sm" type="button" onclick="switchTab('rose')">Открыть розу</button>
-        <button class="btn ghost sm" type="button" onclick="switchTab('pet')">Погладить таксу</button>
-        <button class="btn ghost sm" type="button" onclick="switchTab('more')">Альбомы</button>
+        <button class="btn sm" type="button" id="cardAudioBtn" onclick="toggleAudio()">▶ Включить трек</button>
+        <button class="chip" type="button" onclick="openTelegram('Мурашки от трека 🩵')">мурашки</button>
+        <button class="chip" type="button" onclick="openTelegram('Вспомнила нас 🎧')">вспомнила нас</button>
+        <button class="chip" type="button" onclick="openTelegram('Поставь на повтор ↻')">на повтор</button>
       </div>
     </div>
   </section>
@@ -364,7 +450,7 @@
         <span class="muted">Покрути пальцем ↻</span>
       </div>
       <canvas id="roseCanvas"></canvas>
-      <p class="muted" style="margin-top:10px;text-align:center;">Ты — мой самый любимый человек. Всегда рядом, в любую погоду ✨</p>
+      <p class="muted" style="margin-top:10px;text-align:center;">Ты — мой самый любимый человек ✨</p>
     </div>
   </section>
 
@@ -375,12 +461,12 @@
         <button class="btn ghost sm" id="unlockAllBtn" type="button" style="display:none;" onclick="togglePreviewAll()">Открыть все</button>
       </div>
       <h2 style="margin-top:10px;">Адвент-календарь</h2>
-      <p class="muted">31 день комплиментов — от парковки у клуба до ночных трасс.</p>
+      <p class="muted">31 день комплиментов (тройной тап по бейджу — проверка всех дней).</p>
       <div class="advent-grid" id="adventGrid"></div>
       <div class="card" id="adventBox" style="margin-top:12px;display:none;">
         <strong id="adventTitle"></strong>
         <p id="adventText" style="margin-top:6px;font-size:14px;"></p>
-        <button class="btn sm" type="button" style="margin-top:10px;" id="replyAdventBtn">Ответить на комплимент 💬</button>
+        <button class="btn sm" type="button" style="margin-top:10px;" id="replyAdventBtn">Ответить 💬</button>
       </div>
     </div>
   </section>
@@ -391,11 +477,7 @@
         <span class="badge">Такса 🐾</span>
         <span class="muted" id="petMood">Уровень: Сонная</span>
       </div>
-
-      <div class="pet-meter" title="Шкала любви таксы">
-        <div class="pet-meter-fill" id="petMeterFill"></div>
-      </div>
-
+      <div class="pet-meter"><div class="pet-meter-fill" id="petMeterFill"></div></div>
       <div class="pet-wrap" id="petWrap" onclick="petAction('pet')">
         <div class="pet-bubble" id="petBubble">Гав! 🩵</div>
         <div class="pet-heart" id="petHeart">🩵</div>
@@ -420,25 +502,20 @@
               <stop offset="100%" stop-color="rgba(56,189,248,0)" />
             </radialGradient>
           </defs>
-
           <ellipse cx="160" cy="168" rx="116" ry="13" fill="url(#shadowGrad)" />
           <g id="petTail" style="transform-origin:76px 104px;">
             <path d="M78 104 Q44 76 48 44 Q52 38 58 44 Q58 70 86 95 Z" fill="url(#furDark)" />
           </g>
-
           <path d="M104 128 L99 162 Q106 168 115 164 L119 130 Z" fill="url(#furDark)" />
           <path d="M206 128 L202 162 Q209 168 218 164 L221 130 Z" fill="url(#furDark)" />
-
           <path d="M74 102 C76 82, 118 76, 168 78 C210 80, 232 88, 240 104 C244 126, 226 138, 198 138 L104 138 C78 138, 71 122, 74 102 Z" fill="url(#furMain)" />
           <path d="M104 124 Q162 135 216 122 Q204 138 158 138 Q118 138 104 124 Z" fill="url(#bellyGrad)" opacity=".72" />
           <path d="M92 94 Q158 84 224 96" stroke="rgba(255,245,235,0.28)" stroke-width="6" fill="none" stroke-linecap="round" />
-
           <path d="M88 128 L83 164 Q91 170 101 165 L106 129 Z" fill="url(#furMain)" />
           <g id="petPaw" style="transform-origin:226px 130px;">
             <path d="M218 128 L216 164 Q224 170 234 165 L236 129 Z" fill="url(#furMain)" />
             <ellipse cx="226" cy="164" rx="11" ry="5" fill="#5c3016" />
           </g>
-
           <g id="petHead" style="transform-origin:236px 96px;">
             <path d="M212 96 C214 68, 244 58, 268 70 C286 79, 298 90, 296 102 C294 114, 276 118, 254 118 C230 118, 211 112, 212 96 Z" fill="url(#furMain)" />
             <ellipse cx="256" cy="79" rx="5" ry="3" fill="#e5b082" opacity=".85" />
@@ -454,14 +531,14 @@
           </g>
         </svg>
       </div>
-
       <p class="muted" id="petStatus">Нажми на таксу, чтобы погладить</p>
       <div class="row">
         <button class="btn ghost sm" type="button" onclick="petAction('belly')">Пузико</button>
         <button class="btn ghost sm" type="button" onclick="petAction('nose')">Носик</button>
         <button class="btn ghost sm" type="button" onclick="petAction('paw')">Дай лапу</button>
+        <button class="btn ghost sm" type="button" onclick="petAction('flip')">Сальто 🤸</button>
         <button class="btn ghost sm" type="button" id="petSleepBtn" onclick="togglePetSleep()">Спать 🌙</button>
-        <button class="btn sos sm" type="button" onclick="openTelegram('Такса передаёт привет и просит обнять 🐾')">Привет от таксы</button>
+        <button class="btn sos sm" type="button" onclick="openTelegram('Такса передаёт привет 🐾')">Привет</button>
       </div>
       <button class="btn ghost sm" id="petSecretBtn" type="button" style="display:none;" onclick="openTelegram('Я открыла секрет таксы 🩵')">
         Секрет открыт • Написать
@@ -474,13 +551,29 @@
       <div class="album-top">Ты всегда была красива ✨</div>
       <div class="photo-grid" id="openAlbum"></div>
       <div class="row" style="margin-top:12px;">
-        <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="PIN (3011)"
+        <input id="pinInput" type="password" inputmode="numeric" maxlength="5" placeholder="PIN (3011)"
                style="flex:1;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);" />
         <button class="btn" type="button" onclick="unlockSecret()">Открыть</button>
       </div>
       <div id="secretAlbumWrap" style="display:none;margin-top:12px;">
         <div class="album-top">Люблю твою улыбку 🩵</div>
         <div class="photo-grid" id="secretAlbum"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Письма без даты</h3>
+      <div class="letter-card" onclick="this.classList.toggle('open')">
+        <strong style="font-size:13px;">Когда будет тяжёлый день</strong>
+        <div class="letter-body">Не обязательно всё решить сегодня. Выдохни, возьми тёплый кофе и дай себе паузу.</div>
+      </div>
+      <div class="letter-card" onclick="this.classList.toggle('open')">
+        <strong style="font-size:13px;">Когда захочется кофе в дождь</strong>
+        <div class="letter-body">Вспомни, как хорошо было сидеть в тепле, пока за стеклом шумит город.</div>
+      </div>
+      <div class="letter-card" id="gloveboxNote" onclick="this.classList.toggle('open')">
+        <strong style="font-size:13px;">Заметка в бардачке • 12345</strong>
+        <div class="letter-body" id="gloveboxText">Закрой 3/3 задач на главной и погладь таксу, чтобы открыть тёплую записку.</div>
       </div>
     </div>
 
@@ -494,6 +587,24 @@
         <button class="btn ghost sm" type="button" onclick="pickRandomReason()">Случайное 🎲</button>
       </div>
       <div class="reasons" id="reasonsList"></div>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="tab-farewell">
+    <div class="card farewell-card">
+      <div class="row" style="justify-content:space-between;">
+        <span class="badge">Послесловие • 12345 🕯️</span>
+        <span class="muted">Без упрёков</span>
+      </div>
+      <h2 style="margin-top:12px;font-size:22px;">Если мы дошли до этой страницы</h2>
+      <p class="muted" style="margin-top:6px;">Тихая точка памяти — без давления и лишних слов.</p>
+      <div class="farewell-quote" id="farewellText">
+        Даже если между нами всё закончилось и каждый пошёл своей дорогой, я всё равно благодарен за всё, что было. Если однажды тебе снова понадобится человек, который поймёт с полуслова — я буду ждать.
+      </div>
+      <div class="row" style="margin-top:14px;">
+        <button class="btn ghost sm" type="button" onclick="cycleFarewellNote()">Другая строка</button>
+        <button class="btn sos sm" type="button" onclick="openTelegram('Я заглянула в послесловие...')">Написать в TG</button>
+      </div>
     </div>
   </section>
 </main>
@@ -523,7 +634,7 @@
     <span class="badge" id="lbCaption">Фото</span>
     <button class="btn ghost sm" type="button" onclick="closeLightbox()">Закрыть ✕</button>
   </div>
-  <div class="lightbox-img-wrap">
+  <div class="lightbox-img-wrap" id="lbImgWrap">
     <img id="lbImg" src="" alt="" />
   </div>
   <div class="row" style="justify-content:center;">
@@ -535,81 +646,134 @@
 
 <script>
   const TG_USER = 'nnska7nn';
-  const ALBUM_CONFIG = { openCount: 6, secretCount: 3, pin: '3011' };
+  const ALBUM_CONFIG = { openCount: 6, secretCount: 3, pins: ['3011', '12345'] };
   const STORAGE_LIKES = 'katya_likes_v1';
   const PET_KEY = 'katya_pet_love_v1';
+  const MISSION_KEY = 'katya_missions_v1';
+  const COFFEE_KEY = 'katya_coffee_v1';
+  const THEME_KEY = 'katya_theme_v1';
+  const STATUS_KEY = 'katya_status_v1';
+  const MEMORY_KEY = 'katya_memory_only_v1';
 
-  let previewAll = false;
-  let badgeTaps = 0;
-  let roseAngle = 0;
-  let roseTilt = 0.72;
-  let roseBloom = 0;
-  let roseAnimId = null;
-  let splashAnimId = null;
-  let allPhotos = [];
-  let lbIndex = 0;
-  let likes = new Set(JSON.parse(localStorage.getItem(STORAGE_LIKES) || '[]'));
-  let petLove = Number(localStorage.getItem(PET_KEY) || 0);
+  function safeReadJSON(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key) || 'null') ?? fallback; }
+    catch (_) { return fallback; }
+  }
+
+  let previewAll = false, badgeTaps = 0, roseMarked = false;
+  let roseAngle = 0, roseTilt = 0.72, roseBloom = 0, roseAnimId = null, splashAnimId = null;
+  let allPhotos = [], lbIndex = 0, lastTap = 0, swipeStartX = 0, swipeMoved = false;
+  let likes = new Set(safeReadJSON(STORAGE_LIKES, []));
+  let petLove = Math.max(0, Number(localStorage.getItem(PET_KEY) || 0) || 0);
   let petSleeping = false;
+  let missionsDone = new Set(safeReadJSON(MISSION_KEY, []));
+  let coffeeState = Object.assign({ drink: 'Латте', count: 0, used: false }, safeReadJSON(COFFEE_KEY, {}));
+  let warmStatus = localStorage.getItem(STATUS_KEY) || 'В дороге';
 
   function showToast(msg) {
     const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.style.display = 'block';
+    t.textContent = msg; t.style.display = 'block';
     clearTimeout(showToast._t);
     showToast._t = setTimeout(() => { t.style.display = 'none'; }, 2600);
   }
-
   function openTelegram(presetText) {
     const url = 'https://t.me/' + TG_USER + '?text=' + encodeURIComponent(presetText || 'Привет 🩵');
     const win = window.open(url, '_blank', 'noopener,noreferrer');
     if (!win) location.href = url;
   }
 
+  function applyTheme(mode) {
+    document.body.classList.remove('light', 'lexus');
+    if (mode === 'light') document.body.classList.add('light');
+    if (mode === 'lexus') document.body.classList.add('lexus');
+    try { localStorage.setItem(THEME_KEY, mode); } catch (_) {}
+  }
   function toggleTheme() {
-    document.body.classList.toggle('light');
+    applyTheme(document.body.classList.contains('light') ? 'dark' : 'light');
+  }
+  function toggleLexus() {
+    const next = document.body.classList.contains('lexus') ? 'dark' : 'lexus';
+    applyTheme(next);
+    showToast(next === 'lexus' ? 'Режим «Ночной Lexus»' : 'Обычный режим');
+  }
+  function applyMemoryMode(on) {
+    document.body.classList.toggle('memory-only', Boolean(on));
+    document.getElementById('memoryModeBtn').textContent = on ? 'Полный вид' : 'Только память';
+    try { localStorage.setItem(MEMORY_KEY, on ? '1' : '0'); } catch (_) {}
+  }
+  function toggleMemoryMode() {
+    applyMemoryMode(!document.body.classList.contains('memory-only'));
   }
 
-  /* Аудиоплеер (БЕЗ автозапуска, не сбрасывается при смене вкладок) */
+  function syncWarmStatusUI() {
+    document.getElementById('statusLabel').textContent = warmStatus;
+    document.querySelectorAll('#statusChips .chip').forEach(c => {
+      c.classList.toggle('active', c.dataset.status === warmStatus);
+    });
+  }
+  function setWarmStatus(val) {
+    warmStatus = val;
+    try { localStorage.setItem(STATUS_KEY, val); } catch (_) {}
+    syncWarmStatusUI();
+    showToast(`Статус: ${val}`);
+  }
+
+  function saveCoffee() {
+    try { localStorage.setItem(COFFEE_KEY, JSON.stringify(coffeeState)); } catch (_) {}
+    syncCoffeeUI();
+  }
+  function pickDrink(drink) {
+    coffeeState.drink = drink;
+    saveCoffee();
+  }
+  function redeemCoffee() {
+    coffeeState.count++;
+    saveCoffee();
+    openTelegram(`Списываю кофейный пропуск: ${coffeeState.drink} ☕`);
+  }
+  function toggleCoffeeUsed() {
+    coffeeState.used = !coffeeState.used;
+    saveCoffee();
+  }
+  function syncCoffeeUI() {
+    document.getElementById('coffeeCount').textContent = `Списано: ${coffeeState.count}`;
+    document.querySelectorAll('#drinkChips .chip').forEach(c => {
+      c.classList.toggle('active', c.dataset.drink === coffeeState.drink);
+    });
+    const pass = document.getElementById('coffeePass');
+    const btn = document.getElementById('coffeeUsedBtn');
+    pass.classList.toggle('used', Boolean(coffeeState.used));
+    btn.textContent = coffeeState.used ? 'Снять отметку' : 'Отметить использованным';
+  }
+
   const audio = document.getElementById('bgTrack');
   function syncAudioUI() {
     const playing = !audio.paused;
     document.getElementById('dockAudioBtn').textContent = playing ? '⏸' : '▶';
-    document.getElementById('topAudioBtn').textContent = playing ? '⏸ Трек' : '▶ Трек';
+    document.getElementById('topAudioBtn').textContent = playing ? '⏸' : '▶';
     const cardBtn = document.getElementById('cardAudioBtn');
     if (cardBtn) cardBtn.textContent = playing ? '⏸ Пауза трека' : '▶ Включить трек';
     const cur = Math.floor(audio.currentTime || 0);
-    const m = Math.floor(cur / 60);
-    const s = String(cur % 60).padStart(2, '0');
-    document.getElementById('trackTime').textContent = `${m}:${s}`;
+    document.getElementById('trackTime').textContent = `${Math.floor(cur / 60)}:${String(cur % 60).padStart(2, '0')}`;
     const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
     document.getElementById('trackFill').style.width = `${Math.min(100, Math.max(0, pct))}%`;
   }
   function toggleAudio() {
-    if (audio.paused) {
-      audio.play().then(() => { syncAudioUI(); showToast('Трек играет 🩵'); })
-        .catch(() => showToast('Не удалось запустить track.mp3'));
-    } else {
-      audio.pause();
-      syncAudioUI();
-    }
+    if (audio.paused) audio.play().then(syncAudioUI).catch(() => showToast('Не удалось запустить track.mp3'));
+    else { audio.pause(); syncAudioUI(); }
   }
   function seekAudio(e) {
     if (!audio.duration) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-    audio.currentTime = ratio * audio.duration;
+    audio.currentTime = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width)) * audio.duration;
     syncAudioUI();
   }
   audio.addEventListener('timeupdate', syncAudioUI);
   audio.addEventListener('play', syncAudioUI);
   audio.addEventListener('pause', syncAudioUI);
-  audio.addEventListener('error', () => {
-    document.getElementById('trackTitle').textContent = 'track.mp3 не найден';
-  });
+  audio.addEventListener('error', () => { document.getElementById('trackTitle').textContent = 'track.mp3 не найден'; });
 
-  /* Заставка с печатью текста (БЕЗ автозапуска музыки) */
-  const introLines = ['Катя...', 'Главное тепло этого года — это ты.', 'Ты мой самый любимый человек 🩵'];
+  const introLines = ['Катя...', 'Главное тепло этого года — это ты.', '12345 • Ты мой самый любимый человек 🩵'];
   let lIdx = 0, cIdx = 0;
   function typeIntro() {
     const el = document.getElementById('typedText');
@@ -617,61 +781,66 @@
       if (cIdx < introLines[lIdx].length) {
         el.appendChild(document.createTextNode(introLines[lIdx].charAt(cIdx++)));
         setTimeout(typeIntro, 42);
-      } else {
-        el.appendChild(document.createElement('br'));
-        lIdx++; cIdx = 0;
-        setTimeout(typeIntro, 320);
-      }
+      } else { el.appendChild(document.createElement('br')); lIdx++; cIdx = 0; setTimeout(typeIntro, 320); }
     }
   }
-
   const spCanvas = document.getElementById('splashParticles');
   const spCtx = spCanvas.getContext('2d');
   let spFlakes = [];
   function initSplashParticles() {
     spCanvas.width = innerWidth; spCanvas.height = innerHeight;
-    spFlakes = Array.from({ length: 32 }, () => ({
-      x: Math.random() * spCanvas.width,
-      y: Math.random() * spCanvas.height,
-      r: 1.5 + Math.random() * 2.5,
-      sy: 0.5 + Math.random() * 0.9,
-      a: 0.2 + Math.random() * 0.55
-    }));
+    spFlakes = Array.from({ length: 30 }, () => ({ x: Math.random() * spCanvas.width, y: Math.random() * spCanvas.height, r: 1.5 + Math.random() * 2.5, sy: 0.5 + Math.random() * 0.9, a: 0.2 + Math.random() * 0.55 }));
   }
   function animSplash() {
     if (document.getElementById('splash').classList.contains('hide')) return;
     spCtx.clearRect(0, 0, spCanvas.width, spCanvas.height);
     for (const f of spFlakes) {
-      f.y += f.sy;
-      if (f.y > spCanvas.height + 10) { f.y = -10; f.x = Math.random() * spCanvas.width; }
-      spCtx.globalAlpha = f.a;
-      spCtx.fillStyle = '#7dd3fc';
-      spCtx.beginPath();
-      spCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      spCtx.fill();
+      f.y += f.sy; if (f.y > spCanvas.height + 10) { f.y = -10; f.x = Math.random() * spCanvas.width; }
+      spCtx.globalAlpha = f.a; spCtx.fillStyle = '#7dd3fc';
+      spCtx.beginPath(); spCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2); spCtx.fill();
     }
     splashAnimId = requestAnimationFrame(animSplash);
   }
-
   document.getElementById('enterAppBtn').addEventListener('click', () => {
     const s = document.getElementById('splash');
-    s.classList.add('hide');
-    cancelAnimationFrame(splashAnimId);
+    s.classList.add('hide'); cancelAnimationFrame(splashAnimId);
     setTimeout(() => { s.style.display = 'none'; }, 520);
   });
 
+  function saveMissions() {
+    try { localStorage.setItem(MISSION_KEY, JSON.stringify([...missionsDone])); } catch (_) {}
+  }
   function switchTab(name) {
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    document.getElementById('tab-' + name).classList.add('active');
-    document.querySelector(`.tab[data-tab="${name}"]`).classList.add('active');
-    if (name === 'rose') startRose(); else stopRose();
+    const panel = document.getElementById('tab-' + name);
+    if (!panel) return;
+    panel.classList.add('active');
+    const btn = document.querySelector(`.tab[data-tab="${name}"]`);
+    if (btn) btn.classList.add('active');
+    if (name === 'rose') {
+      requestAnimationFrame(() => startRose());
+    } else stopRose();
   }
 
-  /* Адвент */
-  const compliments = Array.from({ length: 31 }, (_, i) =>
-    `День ${i + 1}: ты умеешь украсить любой день одним взглядом и улыбкой 🩵`
-  );
+  function syncMissions() {
+    document.querySelectorAll('.mission-item').forEach(btn => {
+      const idx = Number(btn.dataset.m);
+      const ok = missionsDone.has(idx);
+      btn.classList.toggle('done', ok);
+      btn.firstElementChild.textContent = ok ? '✓' : '○';
+    });
+    document.getElementById('missionProgress').textContent = `${missionsDone.size} / 3`;
+    const unlocked = missionsDone.size >= 3 && petLove >= 1;
+    const gText = document.getElementById('gloveboxText');
+    if (unlocked) gText.textContent = 'Спасибо за всё, что было. Код 12345 всегда откроет эту дверь.';
+  }
+  function toggleMission(idx, tabName) {
+    missionsDone.add(idx); saveMissions(); syncMissions();
+    if (tabName) switchTab(tabName);
+  }
+
+  const compliments = Array.from({ length: 31 }, (_, i) => `День ${i + 1}: ты умеешь украсить любой день одним взглядом 🩵`);
   function renderAdvent() {
     const today = new Date().getDate();
     const grid = document.getElementById('adventGrid');
@@ -679,9 +848,7 @@
     for (let d = 1; d <= 31; d++) {
       const unlocked = previewAll || d <= today;
       const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'day ' + (unlocked ? 'opened' : 'locked');
-      btn.textContent = d;
+      btn.type = 'button'; btn.className = 'day ' + (unlocked ? 'opened' : 'locked'); btn.textContent = d;
       btn.onclick = () => {
         if (!unlocked) return showToast(`Откроется ${d} числа ✨`);
         const box = document.getElementById('adventBox');
@@ -689,43 +856,33 @@
         document.getElementById('adventTitle').textContent = `День ${d}`;
         document.getElementById('adventText').textContent = compliments[d - 1];
         document.getElementById('replyAdventBtn').onclick = () => openTelegram(`Открыла ${d} день адвента 🩵`);
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       };
       grid.appendChild(btn);
     }
+    const unlockBtn = document.getElementById('unlockAllBtn');
+    if (unlockBtn) unlockBtn.textContent = previewAll ? 'Скрыть' : 'Открыть все';
   }
-  function togglePreviewAll() {
-    previewAll = !previewAll;
-    renderAdvent();
-    showToast(previewAll ? 'Режим проверки включён' : 'Обычный режим по дате');
-  }
+  function togglePreviewAll() { previewAll = !previewAll; renderAdvent(); }
 
-  /* Живая такса + режим сна */
   function syncPetUI(bubbleText) {
     const fill = document.getElementById('petMeterFill');
     const mood = document.getElementById('petMood');
     const bubble = document.getElementById('petBubble');
     const secretBtn = document.getElementById('petSecretBtn');
-
-    const pct = Math.min(100, 15 + petLove * 8.5);
-    if (fill) fill.style.width = `${pct}%`;
-
-    const level =
-      petLove >= 10 ? 'Королева салона 👑' :
-      petLove >= 6  ? 'Турбо-хвост ⚡' :
-      petLove >= 3  ? 'Довольная 🩵' : 'Сонная';
+    if (fill) fill.style.width = `${Math.min(100, 15 + petLove * 8.5)}%`;
+    const level = petLove >= 10 ? 'Королева салона 👑' : petLove >= 6 ? 'Турбо-хвост ⚡' : petLove >= 3 ? 'Довольная 🩵' : 'Сонная';
     if (mood) mood.textContent = `Уровень: ${level} (${petLove})`;
     if (secretBtn && petLove >= 10) secretBtn.style.display = 'inline-block';
-
     if (bubble && bubbleText) {
-      bubble.textContent = bubbleText;
-      bubble.classList.add('show');
+      bubble.textContent = bubbleText; bubble.classList.add('show');
       clearTimeout(syncPetUI._t);
       syncPetUI._t = setTimeout(() => bubble.classList.remove('show'), 1500);
     }
+    syncMissions();
   }
-
   function blinkPet() {
-    if (petSleeping) return;
+    if (petSleeping || !document.getElementById('tab-pet')?.classList.contains('active')) return;
     const svg = document.getElementById('dachshundSvg');
     if (!svg) return;
     svg.classList.add('pet-blink');
@@ -733,108 +890,80 @@
   }
   setInterval(() => { if (!document.hidden) blinkPet(); }, 3400);
 
-  function togglePetSleep() {
-    const svgWrap = document.getElementById('petWrap');
-    const btn = document.getElementById('petSleepBtn');
-    const status = document.getElementById('petStatus');
-    petSleeping = !petSleeping;
-
-    svgWrap.classList.toggle('pet-sleeping', petSleeping);
-    btn.textContent = petSleeping ? 'Разбудить ☀️' : 'Спать 🌙';
-    status.textContent = petSleeping
-      ? 'Такса сладко сопит и видит сны про вкусняшки…'
-      : 'Такса потянулась и снова готова играть 🩵';
-    syncPetUI(petSleeping ? 'zZz…' : 'Доброе утро!');
+  function setPetSleeping(sleep, withBubble) {
+    petSleeping = Boolean(sleep);
+    document.getElementById('petWrap').classList.toggle('pet-sleeping', petSleeping);
+    document.getElementById('petSleepBtn').textContent = petSleeping ? 'Разбудить ☀️' : 'Спать 🌙';
+    document.getElementById('petStatus').textContent = petSleeping ? 'Такса сладко сопит…' : 'Такса снова готова играть 🩵';
+    if (withBubble) syncPetUI(petSleeping ? 'zZz…' : 'Доброе утро!');
   }
+  function togglePetSleep() { setPetSleeping(!petSleeping, true); }
 
-  function petAction(type) {
-    if (petSleeping) togglePetSleep();
+  function petAction(type, fromFlip) {
+    if (petSleeping) setPetSleeping(false, false);
     const svg = document.getElementById('dachshundSvg');
     const heart = document.getElementById('petHeart');
     petLove++;
-    localStorage.setItem(PET_KEY, String(petLove));
-
+    try { localStorage.setItem(PET_KEY, String(petLove)); } catch (_) {}
+    if (!fromFlip && type === 'pet' && petLove % 7 === 0) return petAction('flip', true);
     try { navigator.vibrate?.(type === 'nose' ? [12, 25, 12] : 18); } catch (_) {}
-
     const map = {
-      pet:   ['Мур-гав! Таксе очень тепло от твоих рук 🩵', 'Обожаю тебя!'],
-      belly: ['Пузико почесали — лапы сами задрожали 🐾', 'Ещё!'],
-      nose:  ['Апчхи! Мокрый носик проверен 😄', 'Апчхи!'],
-      paw:   ['Такса тянет лапу и ждёт обнимашек 🦴', 'Держи лапу!']
+      pet:   ['Мур-гав! Таксе тепло от твоих рук 🩵', 'Обожаю тебя!'],
+      belly: ['Пузико почесали 🐾', 'Ещё!'],
+      nose:  ['Апчхи! Мокрый носик 😄', 'Апчхи!'],
+      paw:   ['Такса тянет лапу 🦴', 'Держи лапу!'],
+      flip:  ['ОГО! Чистое сальто 10/10 🤸‍♂️', 'Сальто!']
     };
     const [statusText, bubbleText] = map[type] || ['Такса рядом', 'Гав!'];
     document.getElementById('petStatus').textContent = statusText;
-
-    svg.classList.remove('pet-happy', 'pet-paw-up', 'pet-sneeze');
+    svg.classList.remove('pet-happy', 'pet-paw-up', 'pet-sneeze', 'pet-flip');
     void svg.offsetWidth;
     svg.classList.add('pet-happy');
     if (type === 'paw') svg.classList.add('pet-paw-up');
     if (type === 'nose') svg.classList.add('pet-sneeze');
-
-    heart.textContent = petLove >= 10 ? '👑' : (petLove % 4 === 0 ? '💖' : '🩵');
+    if (type === 'flip') { svg.classList.add('pet-flip'); missionsDone.add(1); saveMissions(); }
+    heart.textContent = petLove >= 10 ? '👑' : '🩵';
     heart.classList.add('show');
     syncPetUI(bubbleText);
-
-    if (petLove === 10) showToast('Секрет таксы разблокирован 🩵');
-
     clearTimeout(petAction._t);
-    petAction._t = setTimeout(() => {
-      svg.classList.remove('pet-happy', 'pet-paw-up', 'pet-sneeze');
-      heart.classList.remove('show');
-    }, 1500);
+    petAction._t = setTimeout(() => { svg.classList.remove('pet-happy', 'pet-paw-up', 'pet-sneeze', 'pet-flip'); heart.classList.remove('show'); }, 1500);
   }
 
-  /* Альбомы с fallback на .jpg.jpg */
-  function updateFavCounter() {
-    document.getElementById('favCounter').textContent = `Избранных фото: ${likes.size}`;
-  }
+  function updateFavCounter() { document.getElementById('favCounter').textContent = `Избранных фото: ${likes.size}`; }
+  function saveLikes() { try { localStorage.setItem(STORAGE_LIKES, JSON.stringify([...likes])); } catch (_) {} }
   function createPhotoCard(item, idx) {
-    const box = document.createElement('div');
-    box.className = 'photo-box';
+    const box = document.createElement('div'); box.className = 'photo-box'; box.dataset.photoId = item.id;
     const img = document.createElement('img');
-    img.src = item.primary;
-    img.alt = item.label;
-    img.loading = 'lazy';
-    img.decoding = 'async';
+    img.src = item.primary; img.alt = item.label; img.loading = 'lazy'; img.decoding = 'async';
     img.onclick = () => openLightbox(idx);
     img.onerror = () => {
-      if (!img.dataset.retried) {
-        img.dataset.retried = '1';
-        img.src = item.fallback;
-      } else {
-        img.style.display = 'none';
-        box.classList.add('broken');
-      }
+      if (!img.dataset.retried) { img.dataset.retried = '1'; img.src = item.fallback; }
+      else { img.style.display = 'none'; box.classList.add('broken'); }
     };
-    const fb = document.createElement('div');
-    fb.className = 'photo-fallback';
-    fb.textContent = `Нет файла ${item.label}`;
-    const likeBtn = document.createElement('button');
-    likeBtn.type = 'button';
-    likeBtn.className = 'photo-like';
+    const fb = document.createElement('div'); fb.className = 'photo-fallback'; fb.textContent = `Нет файла ${item.label}`;
+    const likeBtn = document.createElement('button'); likeBtn.type = 'button'; likeBtn.className = 'photo-like';
     const syncLike = () => { likeBtn.textContent = likes.has(item.id) ? '🩵' : '🤍'; };
     syncLike();
     likeBtn.onclick = (e) => {
       e.stopPropagation();
       if (likes.has(item.id)) likes.delete(item.id); else likes.add(item.id);
-      localStorage.setItem(STORAGE_LIKES, JSON.stringify([...likes]));
-      syncLike();
-      updateFavCounter();
+      saveLikes(); syncLike(); updateFavCounter();
     };
     box.append(img, fb, likeBtn);
     return box;
   }
+  function syncCardLikes() {
+    document.querySelectorAll('.photo-box').forEach(box => {
+      const btn = box.querySelector('.photo-like');
+      if (btn) btn.textContent = likes.has(box.dataset.photoId) ? '🩵' : '🤍';
+    });
+    updateFavCounter();
+  }
   function renderAlbums() {
-    const openEl = document.getElementById('openAlbum');
-    const secEl = document.getElementById('secretAlbum');
-    openEl.innerHTML = ''; secEl.innerHTML = '';
-    allPhotos = [];
-    for (let i = 1; i <= ALBUM_CONFIG.openCount; i++) {
-      allPhotos.push({ id: `open_${i}`, label: `${i}.jpg`, primary: `photos/${i}.jpg`, fallback: `photos/${i}.jpg.jpg` });
-    }
-    for (let i = 1; i <= ALBUM_CONFIG.secretCount; i++) {
-      allPhotos.push({ id: `sec_${i}`, label: `secret_${i}.jpg`, primary: `photos/secret_${i}.jpg`, fallback: `photos/secret_${i}.jpg.jpg` });
-    }
+    const openEl = document.getElementById('openAlbum'), secEl = document.getElementById('secretAlbum');
+    openEl.innerHTML = ''; secEl.innerHTML = ''; allPhotos = [];
+    for (let i = 1; i <= ALBUM_CONFIG.openCount; i++) allPhotos.push({ id: `open_${i}`, label: `${i}.jpg`, primary: `photos/${i}.jpg`, fallback: `photos/${i}.jpg.jpg` });
+    for (let i = 1; i <= ALBUM_CONFIG.secretCount; i++) allPhotos.push({ id: `sec_${i}`, label: `secret_${i}.jpg`, primary: `photos/secret_${i}.jpg`, fallback: `photos/secret_${i}.jpg.jpg` });
     allPhotos.forEach((item, idx) => {
       const card = createPhotoCard(item, idx);
       if (item.id.startsWith('open_')) openEl.appendChild(card); else secEl.appendChild(card);
@@ -842,193 +971,159 @@
     updateFavCounter();
   }
   function unlockSecret() {
-    if (document.getElementById('pinInput').value.trim() === ALBUM_CONFIG.pin) {
+    const pin = document.getElementById('pinInput').value.trim();
+    if (ALBUM_CONFIG.pins.includes(pin)) {
       document.getElementById('secretAlbumWrap').style.display = 'block';
+      missionsDone.add(2); saveMissions(); syncMissions();
       showToast('Секретный альбом открыт 🩵');
-    } else {
-      showToast('Неверный PIN');
-    }
+    } else showToast('Неверный PIN');
   }
-
-  /* Lightbox */
   function openLightbox(idx) {
-    lbIndex = idx;
+    if (!allPhotos.length) return;
+    lbIndex = ((idx % allPhotos.length) + allPhotos.length) % allPhotos.length;
     const item = allPhotos[lbIndex];
     const img = document.getElementById('lbImg');
+    img.dataset.lbRetried = '';
+    img.onerror = () => {
+      if (!img.dataset.lbRetried) { img.dataset.lbRetried = '1'; img.src = item.fallback; }
+    };
     img.src = item.primary;
-    img.onerror = () => { img.src = item.fallback; };
     document.getElementById('lbCaption').textContent = item.label;
     document.getElementById('lbLikeBtn').textContent = likes.has(item.id) ? '🩵 В избранном' : '🤍 Нравится';
     document.getElementById('lightbox').classList.add('open');
   }
-  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
-  function stepLightbox(dir) {
-    openLightbox((lbIndex + dir + allPhotos.length) % allPhotos.length);
-  }
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); syncCardLikes(); }
+  function stepLightbox(dir) { openLightbox(lbIndex + dir); }
   function toggleLikeCurrent() {
     const item = allPhotos[lbIndex];
+    if (!item) return;
     if (likes.has(item.id)) likes.delete(item.id); else likes.add(item.id);
-    localStorage.setItem(STORAGE_LIKES, JSON.stringify([...likes]));
-    renderAlbums();
-    openLightbox(lbIndex);
+    saveLikes();
+    document.getElementById('lbLikeBtn').textContent = likes.has(item.id) ? '🩵 В избранном' : '🤍 Нравится';
+    syncCardLikes();
   }
+  const lbWrap = document.getElementById('lbImgWrap');
+  lbWrap.addEventListener('pointerdown', e => { swipeStartX = e.clientX; swipeMoved = false; });
+  lbWrap.addEventListener('pointermove', e => { if (Math.abs(e.clientX - swipeStartX) > 12) swipeMoved = true; });
+  lbWrap.addEventListener('pointerup', e => {
+    const dx = e.clientX - swipeStartX;
+    if (Math.abs(dx) > 55) { stepLightbox(dx < 0 ? 1 : -1); return; }
+    if (!swipeMoved) {
+      const now = Date.now();
+      if (now - lastTap < 280) { toggleLikeCurrent(); showToast('🩵'); lastTap = 0; }
+      else lastTap = now;
+    }
+  });
 
-  /* 100 причин и воспоминаний */
   const memories = [
     'Тот самый взгляд, когда ты делаешь вид, что не злишься, но уже улыбаешься.',
     'Ночные поездки и разговоры ни о чём, после которых не хочется расходиться.',
     'Твой смех, который слышно раньше, чем ты успеваешь договорить шутку.',
-    'Моменты, когда рядом просто спокойно — без лишних слов и масок.',
-    'Как ты умеешь быть одновременно нежной и с характером.',
-    'Короткие сообщения, от которых сразу теплее.',
-    'Твоя привычка замечать детали, которые другие пропускают.',
-    'День, который хотелось бы поставить на повтор.'
+    'Моменты, когда рядом просто спокойно — без лишних слов и масок.'
   ];
   function renderReasons() {
     const q = (document.getElementById('reasonSearch').value || '').trim().toLowerCase();
     const el = document.getElementById('reasonsList');
-    const items = Array.from({ length: 100 }, (_, i) => ({
-      num: i + 1,
-      tag: i % 3 === 0 ? 'воспоминание' : 'причина',
-      text: memories[i % memories.length]
-    })).filter(r => !q || r.text.toLowerCase().includes(q) || r.tag.includes(q) || String(r.num).includes(q));
-    el.innerHTML = items.map(r =>
-      `<div class="reason"><span class="muted" style="font-size:11px;">#${r.num} • ${r.tag}</span><div style="margin-top:3px;">${r.text}</div></div>`
-    ).join('') || '<div class="muted">Ничего не найдено</div>';
+    const items = Array.from({ length: 100 }, (_, i) => ({ num: i + 1, text: memories[i % memories.length] }))
+      .filter(r => !q || r.text.toLowerCase().includes(q) || String(r.num).includes(q));
+    el.innerHTML = items.map(r => `<div class="reason"><span class="muted" style="font-size:11px;">#${r.num}</span><div style="margin-top:3px;">${r.text}</div></div>`).join('')
+      || '<div class="muted">Ничего не найдено</div>';
   }
-  function pickRandomReason() {
-    const idx = Math.floor(Math.random() * 100);
-    showToast(`#${idx + 1}: ${memories[idx % memories.length]}`);
-  }
+  function pickRandomReason() { const i = Math.floor(Math.random() * 100); showToast(`#${i + 1}: ${memories[i % memories.length]}`); }
 
-  /* 3D ASCII-роза в нежно-голубой гамме */
-  const roseCanvas = document.getElementById('roseCanvas');
-  const roseCtx = roseCanvas.getContext('2d');
-  const phrase = 'Катя, ты самая прекрасная • люблю тебя • ';
-  const W = 62, H = 46;
+  const farewellNotes = [
+    'Даже если между нами всё закончилось и каждый пошёл своей дорогой, я всё равно благодарен за всё, что было. Если однажды тебе снова понадобится человек, который поймёт с полуслова — я буду ждать.',
+    'Я не держу тебя за прошлое и не прошу ничего обещать. Просто знай: 12345 — где-то всё ещё есть место, где тебя помнят и ждут.',
+    'Пусть у тебя всё будет спокойно и тепло. А если вдруг захочется вернуться — я на том же месте.'
+  ];
+  let farewellIdx = 0;
+  function cycleFarewellNote() { farewellIdx = (farewellIdx + 1) % farewellNotes.length; document.getElementById('farewellText').textContent = farewellNotes[farewellIdx]; }
+
+  const roseCanvas = document.getElementById('roseCanvas'), roseCtx = roseCanvas.getContext('2d');
+  const phrase = 'Катя, ты самая прекрасная • 12345 • ';
+  const W = 56, H = 44;
   let cw = 320, ch = 340, dpr = 1;
-
   function resizeRose() {
-    const rect = roseCanvas.getBoundingClientRect();
-    cw = Math.max(260, Math.floor(rect.width || 320));
-    ch = Math.max(260, Math.floor(rect.height || 340));
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    roseCanvas.width = cw * dpr;
-    roseCanvas.height = ch * dpr;
-    roseCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const r = roseCanvas.getBoundingClientRect();
+    cw = Math.max(260, Math.floor(r.width || 320)); ch = Math.max(260, Math.floor(r.height || 340));
+    dpr = Math.min(devicePixelRatio || 1, 1.5);
+    roseCanvas.width = cw * dpr; roseCanvas.height = ch * dpr; roseCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-
   function renderRose() {
     if (roseBloom < 1) roseBloom = Math.min(1, roseBloom + 0.018);
     roseAngle += 0.018;
-    const zBuf = new Float32Array(W * H).fill(-999);
-    const lumBuf = new Float32Array(W * H);
-    const cosA = Math.cos(roseAngle), sinA = Math.sin(roseAngle);
-    const cosT = Math.cos(roseTilt), sinT = Math.sin(roseTilt);
-
-    for (let p = 0; p < 26; p++) {
-      const pF = p / 26;
-      const bTh = p * 2.39996323;
-      const oT = (0.16 + Math.pow(pF, 1.15) * 1.18) * roseBloom;
-      const pS = 0.26 + Math.pow(pF, 0.85) * 0.88;
-      const pW = 0.66 + pF * 0.46;
-      for (let u = -1; u <= 1; u += 0.095) {
-        for (let v = 0; v <= 1; v += 0.06) {
+    const zBuf = new Float32Array(W * H).fill(-999), lumBuf = new Float32Array(W * H);
+    const cosA = Math.cos(roseAngle), sinA = Math.sin(roseAngle), cosT = Math.cos(roseTilt), sinT = Math.sin(roseTilt);
+    for (let p = 0; p < 24; p++) {
+      const pF = p / 24, bTh = p * 2.39996323, oT = (0.16 + Math.pow(pF, 1.15) * 1.18) * roseBloom;
+      const pS = 0.26 + Math.pow(pF, 0.85) * 0.88, pW = 0.66 + pF * 0.46;
+      for (let u = -1; u <= 1; u += 0.11) {
+        for (let v = 0; v <= 1; v += 0.07) {
           const hW = Math.sin(Math.pow(v, 0.75) * Math.PI) * pW;
           if (Math.abs(u) > hW + 0.05) continue;
-          const cup = (1 - (u * u) / (hW * hW + 0.01)) * 0.22 * (1 - pF * 0.3);
-          const lip = Math.pow(v, 3.2) * 0.29 * pF;
-          const lR = (0.07 + v * pS) - cup + lip;
-          const lA = bTh + u * (0.58 - pF * 0.12);
+          const cup = (1 - (u * u) / (hW * hW + 0.01)) * 0.22 * (1 - pF * 0.3), lip = Math.pow(v, 3.2) * 0.29 * pF;
+          const lR = (0.07 + v * pS) - cup + lip, lA = bTh + u * (0.58 - pF * 0.12);
           const x = lR * Math.cos(lA), z = lR * Math.sin(lA);
           const y = v * Math.cos(oT) * 1.15 - pF * 0.38 - lip * 0.5 - 0.15;
           const x1 = x * cosA - z * sinA, z1 = x * sinA + z * cosA;
           const y2 = y * cosT - z1 * sinT, z2 = y * sinT + z1 * cosT;
           const invZ = 1 / (2.85 - z2);
-          const px = Math.floor(W / 2 + x1 * 42 * invZ * 1.3);
-          const py = Math.floor(H / 2 - y2 * 42 * invZ);
+          const px = Math.floor(W / 2 + x1 * 40 * invZ * 1.3), py = Math.floor(H / 2 - y2 * 40 * invZ);
           if (px >= 0 && px < W && py >= 0 && py < H) {
             const idx = py * W + px;
-            if (z2 > zBuf[idx]) {
-              zBuf[idx] = z2;
-              lumBuf[idx] = Math.min(1, (Math.pow(v, 1.85) * 0.78 + Math.pow(Math.abs(u) / (hW + 0.05), 2.4) * 0.38 + 0.12) * (0.28 + 0.72 * Math.pow(pF, 0.48)) * 1.3);
-            }
+            if (z2 > zBuf[idx]) { zBuf[idx] = z2; lumBuf[idx] = Math.min(1, (Math.pow(v, 1.85) * 0.78 + Math.pow(Math.abs(u) / (hW + 0.05), 2.4) * 0.38 + 0.12) * (0.28 + 0.72 * Math.pow(pF, 0.48)) * 1.3); }
           }
         }
       }
     }
-
-    const cellW = cw / W, cellH = ch / H;
-    const fontSize = Math.max(7, Math.floor(cellH * 0.92));
+    const cellW = cw / W, cellH = ch / H, fontSize = Math.max(7, Math.floor(cellH * 0.92));
     roseCtx.clearRect(0, 0, cw, ch);
     roseCtx.font = `bold ${fontSize}px ui-monospace, SFMono-Regular, monospace`;
-    roseCtx.textAlign = 'center';
-    roseCtx.textBaseline = 'middle';
-
-    for (let y = 0; y < H; y++) {
-      for (let x = 0; x < W; x++) {
-        const lum = lumBuf[y * W + x];
-        if (lum <= 0.06) continue;
-        const chT = phrase[(y * 19 + x) % phrase.length];
-        if (chT === ' ') continue;
-        const r = Math.floor(40 + lum * 130);
-        const g = Math.floor(135 + lum * 115);
-        const b = Math.floor(215 + lum * 40);
-        roseCtx.fillStyle = `rgb(${r},${g},${b})`;
-        roseCtx.fillText(chT, (x + 0.5) * cellW, (y + 0.5) * cellH);
-      }
+    roseCtx.textAlign = 'center'; roseCtx.textBaseline = 'middle';
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const lum = lumBuf[y * W + x]; if (lum <= 0.06) continue;
+      const chT = phrase[(y * 19 + x) % phrase.length]; if (chT === ' ') continue;
+      roseCtx.fillStyle = `rgb(${Math.floor(40 + lum * 130)},${Math.floor(135 + lum * 115)},${Math.floor(215 + lum * 40)})`;
+      roseCtx.fillText(chT, (x + 0.5) * cellW, (y + 0.5) * cellH);
     }
     roseAnimId = requestAnimationFrame(renderRose);
   }
-
-  function startRose() {
-    resizeRose();
-    if (!roseAnimId) roseAnimId = requestAnimationFrame(renderRose);
-  }
-  function stopRose() {
-    if (roseAnimId) { cancelAnimationFrame(roseAnimId); roseAnimId = null; }
-  }
-
+  function startRose() { resizeRose(); if (!roseAnimId) roseAnimId = requestAnimationFrame(renderRose); }
+  function stopRose() { if (roseAnimId) { cancelAnimationFrame(roseAnimId); roseAnimId = null; } }
   (function initRoseDrag() {
-    let down = false, lastX = 0, lastY = 0;
-    roseCanvas.addEventListener('pointerdown', e => { down = true; lastX = e.clientX; lastY = e.clientY; });
+    let down = false, lx = 0, ly = 0;
+    roseCanvas.addEventListener('pointerdown', e => { down = true; lx = e.clientX; ly = e.clientY; });
     window.addEventListener('pointerup', () => { down = false; });
     window.addEventListener('pointermove', e => {
       if (!down) return;
-      roseAngle += (e.clientX - lastX) * 0.014;
-      roseTilt = Math.max(0.25, Math.min(1.25, roseTilt + (e.clientY - lastY) * 0.008));
-      lastX = e.clientX; lastY = e.clientY;
+      const dx = e.clientX - lx;
+      if (!roseMarked && Math.abs(dx) > 8) { roseMarked = true; missionsDone.add(0); saveMissions(); syncMissions(); }
+      roseAngle += dx * 0.014;
+      roseTilt = Math.max(0.25, Math.min(1.25, roseTilt + (e.clientY - ly) * 0.008));
+      lx = e.clientX; ly = e.clientY;
     });
   })();
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { stopRose(); cancelAnimationFrame(splashAnimId); }
-    else if (document.getElementById('tab-rose').classList.contains('active')) startRose();
+    else {
+      if (!document.getElementById('splash').classList.contains('hide')) animSplash();
+      if (document.getElementById('tab-rose').classList.contains('active')) startRose();
+    }
   });
   addEventListener('resize', () => {
     spCanvas.width = innerWidth; spCanvas.height = innerHeight;
     if (document.getElementById('tab-rose').classList.contains('active')) resizeRose();
   });
-
   document.getElementById('lexusBadge').addEventListener('click', () => {
-    badgeTaps++;
-    clearTimeout(renderAdvent._t);
-    renderAdvent._t = setTimeout(() => { badgeTaps = 0; }, 700);
-    if (badgeTaps >= 3) {
-      badgeTaps = 0;
-      const btn = document.getElementById('unlockAllBtn');
-      btn.style.display = btn.style.display === 'none' ? 'inline-block' : 'none';
-    }
+    badgeTaps++; clearTimeout(renderAdvent._t); renderAdvent._t = setTimeout(() => { badgeTaps = 0; }, 700);
+    if (badgeTaps >= 3) { badgeTaps = 0; const b = document.getElementById('unlockAllBtn'); b.style.display = b.style.display === 'none' ? 'inline-block' : 'none'; }
   });
 
-  initSplashParticles();
-  animSplash();
-  setTimeout(typeIntro, 280);
-  renderAdvent();
-  renderAlbums();
-  renderReasons();
-  syncPetUI();
-  syncAudioUI();
+  applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+  applyMemoryMode(localStorage.getItem(MEMORY_KEY) === '1');
+  initSplashParticles(); animSplash(); setTimeout(typeIntro, 280);
+  renderAdvent(); renderAlbums(); renderReasons(); syncPetUI(); syncAudioUI(); syncCoffeeUI(); syncWarmStatusUI();
 </script>
 </body>
 </html>
