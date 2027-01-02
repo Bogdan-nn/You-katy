@@ -42,7 +42,7 @@
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
   }
-  .app { max-width: 520px; margin: 0 auto; min-height: 100dvh; padding: 14px 14px 118px; }
+  .app { max-width: 520px; margin: 0 auto; min-height: 100dvh; padding: 14px 14px 124px; }
   .topbar {
     position: sticky; top: 8px; z-index: 40;
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -97,7 +97,7 @@
   }
   body.light .badge { color: var(--accent-2); }
 
-  /* Intro / Splash с эффектом письма и раскрытия */
+  /* Intro / Sapphire Envelope */
   .splash {
     position: fixed; inset: 0; z-index: 999; display: flex; flex-direction: column;
     align-items: center; justify-content: center; gap: 16px; padding: 24px; text-align: center;
@@ -106,8 +106,21 @@
   }
   .splash.hide { opacity: 0; pointer-events: none; }
   #splashParticles { position: absolute; inset: 0; pointer-events: none; }
-  .splash-content { position: relative; z-index: 2; max-width: 380px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-  .typed-box { min-height: 98px; font-size: 15px; line-height: 1.6; color: var(--text); }
+  .splash-content {
+    position: relative; z-index: 2; max-width: 380px; width: 100%;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  .intro-seal {
+    width: 58px; height: 58px; border-radius: 20px; display: grid; place-items: center;
+    font-size: 24px; color: #fff;
+    background: linear-gradient(135deg, var(--accent-soft), var(--accent-2));
+    box-shadow: 0 0 32px rgba(56, 189, 248, 0.45);
+  }
+  .intro-pills {
+    display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
+    font-size: 12px; color: var(--muted);
+  }
+  .typed-box { min-height: 86px; font-size: 15px; line-height: 1.6; color: var(--text); }
   .cursor { display: inline-block; width: 2px; height: 15px; background: var(--accent); vertical-align: middle; margin-left: 2px; animation: blink .9s infinite; }
   @keyframes blink { 50% { opacity: 0; } }
 
@@ -172,9 +185,9 @@
   .lightbox-img-wrap { flex: 1; display: grid; place-items: center; overflow: hidden; }
   .lightbox-img-wrap img { max-width: 100%; max-height: 74dvh; border-radius: 20px; object-fit: contain; }
 
-  /* Reasons & Rose & Pet */
+  /* Reasons & Rose */
   .search-input {
-    width: 100%; margin-top: 10px; padding: 10px 12px; border-radius: 14px;
+    width: 100%; padding: 10px 12px; border-radius: 14px;
     border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 13px;
   }
   .reasons { max-height: 310px; overflow: auto; display: grid; gap: 8px; margin-top: 10px; }
@@ -184,13 +197,73 @@
     background: radial-gradient(circle at center, rgba(56, 189, 248, 0.16), rgba(4, 14, 26, 0.88));
     touch-action: none; display: block;
   }
-  .pet-stage { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-  .pet-svg { width: 240px; height: 150px; cursor: pointer; }
+
+  /* Live Dachshund */
+  .pet-stage { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .pet-meter {
+    width: 100%; height: 8px; border-radius: 999px; overflow: hidden;
+    background: rgba(125, 211, 252, 0.2); border: 1px solid var(--border);
+  }
+  .pet-meter-fill {
+    height: 100%; width: 15%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent-soft), var(--accent));
+    transition: width .35s ease;
+  }
+  .pet-wrap {
+    position: relative; width: 100%; max-width: 330px;
+    display: grid; place-items: center; cursor: pointer; padding-top: 14px;
+  }
+  .pet-svg-live {
+    width: 100%; height: auto; overflow: visible;
+    filter: drop-shadow(0 14px 22px rgba(2, 12, 24, 0.36));
+    animation: petBreath 3s ease-in-out infinite;
+  }
+  .pet-bubble {
+    position: absolute; top: -4px; left: 8px; max-width: 190px;
+    padding: 6px 10px; border-radius: 14px; font-size: 11px; font-weight: 600;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    opacity: 0; transform: translateY(6px); transition: .28s ease; pointer-events: none;
+  }
+  .pet-bubble.show { opacity: 1; transform: translateY(0); }
+  .pet-heart {
+    position: absolute; top: 0; right: 20px; font-size: 24px;
+    opacity: 0; transform: translateY(10px) scale(.7);
+    transition: .38s ease; pointer-events: none;
+  }
+  .pet-heart.show { opacity: 1; transform: translateY(-14px) scale(1.2); }
+  .pet-zzz {
+    position: absolute; top: 6px; right: 34px; font-size: 16px; font-weight: 800;
+    color: var(--accent-soft); opacity: 0; pointer-events: none;
+  }
+  .pet-sleeping .pet-zzz { animation: zzzFloat 2.2s ease-in-out infinite; }
+  .pet-sleeping #petTail { animation: none; transform: rotate(-16deg); transition: transform .4s ease; }
+  .pet-sleeping #petEyelid { opacity: 1; }
+  .pet-sleeping .pet-svg-live { filter: brightness(0.78) drop-shadow(0 10px 18px rgba(2, 12, 24, 0.5)); }
+
+  #petTail { animation: tailWag 1.35s ease-in-out infinite; }
+  .pet-happy #petTail { animation: tailWagFast .34s ease-in-out infinite; }
+  .pet-happy #petEar { animation: earBounce .42s ease-in-out 2; }
+  .pet-happy #petTongue { opacity: 1; }
+  .pet-paw-up #petPaw { transform: rotate(-42deg) translateY(-6px); transition: transform .25s ease; }
+  .pet-sneeze { animation: petSneeze .36s ease; }
+  .pet-blink #petEyelid { opacity: 1; }
+
+  @keyframes petBreath { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-3.5px)} }
+  @keyframes tailWag { 0%,100%{transform:rotate(-10deg)} 50%{transform:rotate(16deg)} }
+  @keyframes tailWagFast { 0%,100%{transform:rotate(-24deg)} 50%{transform:rotate(26deg)} }
+  @keyframes earBounce { 0%,100%{transform:rotate(0)} 50%{transform:rotate(-16deg)} }
+  @keyframes petSneeze { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px) rotate(-2deg)} 75%{transform:translateX(6px) rotate(2deg)} }
+  @keyframes zzzFloat {
+    0%   { opacity: 0; transform: translate(0, 8px) scale(0.8); }
+    40%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(12px, -18px) scale(1.15); }
+  }
+
   .toast {
     position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
     background: var(--surface-2); border: 1px solid var(--accent); color: var(--text);
     padding: 10px 16px; border-radius: 999px; font-size: 13px; z-index: 1400; display: none;
-    backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px); max-width: calc(100% - 28px); text-align: center;
   }
 </style>
 </head>
@@ -201,10 +274,16 @@
 <div class="splash" id="splash">
   <canvas id="splashParticles"></canvas>
   <div class="splash-content">
-    <span class="badge">Sapphire Edition 🩵</span>
-    <h1 style="font-size:30px;">For Katya</h1>
+    <span class="badge">Sapphire Edition • 3011 🩵</span>
+    <div class="intro-seal">✦</div>
+    <h1 style="font-size:32px;letter-spacing:-0.02em;">Для тебя, Катя</h1>
     <div class="typed-box"><span id="typedText"></span><span class="cursor"></span></div>
-    <button class="btn" id="enterAppBtn" type="button" style="padding:14px 28px;font-size:15px;">Открыть ✨</button>
+    <div class="intro-pills">
+      <span>3D-роза</span><span>•</span><span>Такса</span><span>•</span><span>Альбомы</span><span>•</span><span>100 причин</span>
+    </div>
+    <button class="btn" id="enterAppBtn" type="button" style="padding:15px 30px;font-size:15px;width:100%;max-width:280px;">
+      Войти в пространство ✨
+    </button>
   </div>
 </div>
 
@@ -230,7 +309,7 @@
         <span class="muted">iOS • Sapphire</span>
       </div>
       <h2 style="margin-top:12px;font-size:25px;">Привет, Катя</h2>
-      <p class="muted" style="margin-top:6px;">Твоё личное нежно-голубое пространство: роза из слов, адвент, такса, альбомы и трек на фоне.</p>
+      <p class="muted" style="margin-top:6px;">Твоё личное нежно-голубое пространство: роза из слов, адвент, живая такса, альбомы и 100 причин.</p>
       <div class="stats-grid">
         <div class="stat-tile" onclick="switchTab('rose')">
           <div class="stat-val">3D</div>
@@ -248,6 +327,20 @@
       <div class="row" style="margin-top:14px;">
         <button class="btn sos" type="button" onclick="openTelegram('Мне грустно 🌧️ напиши мне')">Мне грустно 🌧️</button>
         <button class="btn ghost" type="button" onclick="openTelegram('Привет! Я заглянула в For Katya 🩵')">Написать в TG</button>
+      </div>
+    </div>
+
+    <div class="card" id="memoryTrackCard">
+      <div class="row" style="justify-content:space-between;">
+        <span class="badge">Это мне напоминает тебя 🎧</span>
+        <span class="muted">по нажатию</span>
+      </div>
+      <p class="muted" style="margin-top:8px;">
+        Включаю этот трек, когда ловлю мысль о тебе — в дороге, вечером или просто когда хочется улыбнуться.
+      </p>
+      <div class="row" style="margin-top:12px;">
+        <button class="btn" type="button" id="cardAudioBtn" onclick="toggleAudio()">▶ Включить трек</button>
+        <button class="btn ghost sm" type="button" onclick="openTelegram('Слушаю трек и вспоминаю тебя 🩵')">Ответить в TG</button>
       </div>
     </div>
 
@@ -294,24 +387,85 @@
 
   <section class="tab-panel" id="tab-pet">
     <div class="card pet-stage">
-      <span class="badge">Такса 🐾</span>
-      <svg class="pet-svg" viewBox="0 0 260 150" onclick="petAction('pet')">
-        <ellipse cx="130" cy="132" rx="95" ry="10" fill="rgba(56,189,248,0.2)"/>
-        <path d="M58 84 Q130 68 202 84 Q208 112 188 118 L76 118 Q52 114 58 84 Z" fill="#9a5b32"/>
-        <path d="M78 116 L78 134 M104 116 L104 134 M162 116 L162 134 M184 116 L184 134" stroke="#7c4524" stroke-width="10" stroke-linecap="round"/>
-        <circle cx="206" cy="76" r="24" fill="#a86438"/>
-        <ellipse cx="195" cy="88" rx="10" ry="20" fill="#6f3d1e"/>
-        <circle cx="215" cy="71" r="3.5" fill="#0c243c"/>
-        <circle cx="228" cy="76" r="4" fill="#09131d"/>
-        <path id="tail" d="M58 84 Q34 62 40 44" stroke="#7c4524" stroke-width="8" fill="none" stroke-linecap="round"/>
-      </svg>
+      <div class="row" style="width:100%;justify-content:space-between;">
+        <span class="badge">Такса 🐾</span>
+        <span class="muted" id="petMood">Уровень: Сонная</span>
+      </div>
+
+      <div class="pet-meter" title="Шкала любви таксы">
+        <div class="pet-meter-fill" id="petMeterFill"></div>
+      </div>
+
+      <div class="pet-wrap" id="petWrap" onclick="petAction('pet')">
+        <div class="pet-bubble" id="petBubble">Гав! 🩵</div>
+        <div class="pet-heart" id="petHeart">🩵</div>
+        <div class="pet-zzz" id="petZzz">zZz</div>
+        <svg class="pet-svg-live" id="dachshundSvg" viewBox="0 0 320 190" aria-label="Живая такса">
+          <defs>
+            <linearGradient id="furMain" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#c67d4b" />
+              <stop offset="55%" stop-color="#9e5a2e" />
+              <stop offset="100%" stop-color="#6e3a1b" />
+            </linearGradient>
+            <linearGradient id="furDark" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#7c4320" />
+              <stop offset="100%" stop-color="#4a2410" />
+            </linearGradient>
+            <linearGradient id="bellyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#e5b082" />
+              <stop offset="100%" stop-color="#b87748" />
+            </linearGradient>
+            <radialGradient id="shadowGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(56,189,248,0.36)" />
+              <stop offset="100%" stop-color="rgba(56,189,248,0)" />
+            </radialGradient>
+          </defs>
+
+          <ellipse cx="160" cy="168" rx="116" ry="13" fill="url(#shadowGrad)" />
+          <g id="petTail" style="transform-origin:76px 104px;">
+            <path d="M78 104 Q44 76 48 44 Q52 38 58 44 Q58 70 86 95 Z" fill="url(#furDark)" />
+          </g>
+
+          <path d="M104 128 L99 162 Q106 168 115 164 L119 130 Z" fill="url(#furDark)" />
+          <path d="M206 128 L202 162 Q209 168 218 164 L221 130 Z" fill="url(#furDark)" />
+
+          <path d="M74 102 C76 82, 118 76, 168 78 C210 80, 232 88, 240 104 C244 126, 226 138, 198 138 L104 138 C78 138, 71 122, 74 102 Z" fill="url(#furMain)" />
+          <path d="M104 124 Q162 135 216 122 Q204 138 158 138 Q118 138 104 124 Z" fill="url(#bellyGrad)" opacity=".72" />
+          <path d="M92 94 Q158 84 224 96" stroke="rgba(255,245,235,0.28)" stroke-width="6" fill="none" stroke-linecap="round" />
+
+          <path d="M88 128 L83 164 Q91 170 101 165 L106 129 Z" fill="url(#furMain)" />
+          <g id="petPaw" style="transform-origin:226px 130px;">
+            <path d="M218 128 L216 164 Q224 170 234 165 L236 129 Z" fill="url(#furMain)" />
+            <ellipse cx="226" cy="164" rx="11" ry="5" fill="#5c3016" />
+          </g>
+
+          <g id="petHead" style="transform-origin:236px 96px;">
+            <path d="M212 96 C214 68, 244 58, 268 70 C286 79, 298 90, 296 102 C294 114, 276 118, 254 118 C230 118, 211 112, 212 96 Z" fill="url(#furMain)" />
+            <ellipse cx="256" cy="79" rx="5" ry="3" fill="#e5b082" opacity=".85" />
+            <circle cx="258" cy="90" r="6.2" fill="#0b1928" />
+            <circle cx="260.3" cy="87.7" r="2.2" fill="#fff" />
+            <path id="petEyelid" d="M251 90 Q258 84 265 90" stroke="#7c4320" stroke-width="3" fill="none" stroke-linecap="round" opacity="0" />
+            <ellipse cx="293" cy="96" rx="6.2" ry="4.8" fill="#101820" />
+            <circle cx="291.5" cy="94.3" r="1.5" fill="rgba(255,255,255,0.65)" />
+            <path id="petTongue" d="M276 110 Q281 122 287 112 Z" fill="#fb7185" opacity="0" />
+            <g id="petEar" style="transform-origin:238px 82px;">
+              <path d="M236 80 C222 86, 216 116, 226 134 C234 142, 246 136, 248 118 C250 100, 248 86, 236 80 Z" fill="url(#furDark)" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
       <p class="muted" id="petStatus">Нажми на таксу, чтобы погладить</p>
       <div class="row">
         <button class="btn ghost sm" type="button" onclick="petAction('belly')">Пузико</button>
         <button class="btn ghost sm" type="button" onclick="petAction('nose')">Носик</button>
         <button class="btn ghost sm" type="button" onclick="petAction('paw')">Дай лапу</button>
+        <button class="btn ghost sm" type="button" id="petSleepBtn" onclick="togglePetSleep()">Спать 🌙</button>
         <button class="btn sos sm" type="button" onclick="openTelegram('Такса передаёт привет и просит обнять 🐾')">Привет от таксы</button>
       </div>
+      <button class="btn ghost sm" id="petSecretBtn" type="button" style="display:none;" onclick="openTelegram('Я открыла секрет таксы 🩵')">
+        Секрет открыт • Написать
+      </button>
     </div>
   </section>
 
@@ -335,7 +489,10 @@
         <h3>100 причин и воспоминаний</h3>
         <button class="btn sos sm" type="button" onclick="openTelegram('Мне грустно 🌧️')">Мне грустно 🌧️</button>
       </div>
-      <input class="search-input" id="reasonSearch" placeholder="Поиск по причинам..." oninput="renderReasons()" />
+      <div class="row" style="margin-top:10px;">
+        <input class="search-input" id="reasonSearch" placeholder="Поиск по причинам..." oninput="renderReasons()" style="flex:1;" />
+        <button class="btn ghost sm" type="button" onclick="pickRandomReason()">Случайное 🎲</button>
+      </div>
       <div class="reasons" id="reasonsList"></div>
     </div>
   </section>
@@ -380,6 +537,7 @@
   const TG_USER = 'nnska7nn';
   const ALBUM_CONFIG = { openCount: 6, secretCount: 3, pin: '3011' };
   const STORAGE_LIKES = 'katya_likes_v1';
+  const PET_KEY = 'katya_pet_love_v1';
 
   let previewAll = false;
   let badgeTaps = 0;
@@ -391,13 +549,15 @@
   let allPhotos = [];
   let lbIndex = 0;
   let likes = new Set(JSON.parse(localStorage.getItem(STORAGE_LIKES) || '[]'));
+  let petLove = Number(localStorage.getItem(PET_KEY) || 0);
+  let petSleeping = false;
 
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg;
     t.style.display = 'block';
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => { t.style.display = 'none'; }, 2200);
+    showToast._t = setTimeout(() => { t.style.display = 'none'; }, 2600);
   }
 
   function openTelegram(presetText) {
@@ -410,12 +570,14 @@
     document.body.classList.toggle('light');
   }
 
-  /* Аудиоплеер (не сбрасывается при смене вкладок) */
+  /* Аудиоплеер (БЕЗ автозапуска, не сбрасывается при смене вкладок) */
   const audio = document.getElementById('bgTrack');
   function syncAudioUI() {
     const playing = !audio.paused;
     document.getElementById('dockAudioBtn').textContent = playing ? '⏸' : '▶';
     document.getElementById('topAudioBtn').textContent = playing ? '⏸ Трек' : '▶ Трек';
+    const cardBtn = document.getElementById('cardAudioBtn');
+    if (cardBtn) cardBtn.textContent = playing ? '⏸ Пауза трека' : '▶ Включить трек';
     const cur = Math.floor(audio.currentTime || 0);
     const m = Math.floor(cur / 60);
     const s = String(cur % 60).padStart(2, '0');
@@ -446,7 +608,7 @@
     document.getElementById('trackTitle').textContent = 'track.mp3 не найден';
   });
 
-  /* Заставка с печатью текста */
+  /* Заставка с печатью текста (БЕЗ автозапуска музыки) */
   const introLines = ['Катя...', 'Главное тепло этого года — это ты.', 'Ты мой самый любимый человек 🩵'];
   let lIdx = 0, cIdx = 0;
   function typeIntro() {
@@ -496,7 +658,6 @@
     s.classList.add('hide');
     cancelAnimationFrame(splashAnimId);
     setTimeout(() => { s.style.display = 'none'; }, 520);
-    audio.play().then(syncAudioUI).catch(() => {});
   });
 
   function switchTab(name) {
@@ -538,15 +699,89 @@
     showToast(previewAll ? 'Режим проверки включён' : 'Обычный режим по дате');
   }
 
-  /* Такса */
+  /* Живая такса + режим сна */
+  function syncPetUI(bubbleText) {
+    const fill = document.getElementById('petMeterFill');
+    const mood = document.getElementById('petMood');
+    const bubble = document.getElementById('petBubble');
+    const secretBtn = document.getElementById('petSecretBtn');
+
+    const pct = Math.min(100, 15 + petLove * 8.5);
+    if (fill) fill.style.width = `${pct}%`;
+
+    const level =
+      petLove >= 10 ? 'Королева салона 👑' :
+      petLove >= 6  ? 'Турбо-хвост ⚡' :
+      petLove >= 3  ? 'Довольная 🩵' : 'Сонная';
+    if (mood) mood.textContent = `Уровень: ${level} (${petLove})`;
+    if (secretBtn && petLove >= 10) secretBtn.style.display = 'inline-block';
+
+    if (bubble && bubbleText) {
+      bubble.textContent = bubbleText;
+      bubble.classList.add('show');
+      clearTimeout(syncPetUI._t);
+      syncPetUI._t = setTimeout(() => bubble.classList.remove('show'), 1500);
+    }
+  }
+
+  function blinkPet() {
+    if (petSleeping) return;
+    const svg = document.getElementById('dachshundSvg');
+    if (!svg) return;
+    svg.classList.add('pet-blink');
+    setTimeout(() => svg.classList.remove('pet-blink'), 170);
+  }
+  setInterval(() => { if (!document.hidden) blinkPet(); }, 3400);
+
+  function togglePetSleep() {
+    const svgWrap = document.getElementById('petWrap');
+    const btn = document.getElementById('petSleepBtn');
+    const status = document.getElementById('petStatus');
+    petSleeping = !petSleeping;
+
+    svgWrap.classList.toggle('pet-sleeping', petSleeping);
+    btn.textContent = petSleeping ? 'Разбудить ☀️' : 'Спать 🌙';
+    status.textContent = petSleeping
+      ? 'Такса сладко сопит и видит сны про вкусняшки…'
+      : 'Такса потянулась и снова готова играть 🩵';
+    syncPetUI(petSleeping ? 'zZz…' : 'Доброе утро!');
+  }
+
   function petAction(type) {
+    if (petSleeping) togglePetSleep();
+    const svg = document.getElementById('dachshundSvg');
+    const heart = document.getElementById('petHeart');
+    petLove++;
+    localStorage.setItem(PET_KEY, String(petLove));
+
+    try { navigator.vibrate?.(type === 'nose' ? [12, 25, 12] : 18); } catch (_) {}
+
     const map = {
-      pet: 'Мур-мур, таксе понравилось поглаживание 🩵',
-      belly: 'Пузико почесали — хвост летает! 🐾',
-      nose: 'Апчхи! Мокрый носик проверен 😄',
-      paw: 'Такса дала лапу и ждёт вкусняшку 🦴'
+      pet:   ['Мур-гав! Таксе очень тепло от твоих рук 🩵', 'Обожаю тебя!'],
+      belly: ['Пузико почесали — лапы сами задрожали 🐾', 'Ещё!'],
+      nose:  ['Апчхи! Мокрый носик проверен 😄', 'Апчхи!'],
+      paw:   ['Такса тянет лапу и ждёт обнимашек 🦴', 'Держи лапу!']
     };
-    document.getElementById('petStatus').textContent = map[type] || 'Такса рядом';
+    const [statusText, bubbleText] = map[type] || ['Такса рядом', 'Гав!'];
+    document.getElementById('petStatus').textContent = statusText;
+
+    svg.classList.remove('pet-happy', 'pet-paw-up', 'pet-sneeze');
+    void svg.offsetWidth;
+    svg.classList.add('pet-happy');
+    if (type === 'paw') svg.classList.add('pet-paw-up');
+    if (type === 'nose') svg.classList.add('pet-sneeze');
+
+    heart.textContent = petLove >= 10 ? '👑' : (petLove % 4 === 0 ? '💖' : '🩵');
+    heart.classList.add('show');
+    syncPetUI(bubbleText);
+
+    if (petLove === 10) showToast('Секрет таксы разблокирован 🩵');
+
+    clearTimeout(petAction._t);
+    petAction._t = setTimeout(() => {
+      svg.classList.remove('pet-happy', 'pet-paw-up', 'pet-sneeze');
+      heart.classList.remove('show');
+    }, 1500);
   }
 
   /* Альбомы с fallback на .jpg.jpg */
@@ -638,26 +873,35 @@
     openLightbox(lbIndex);
   }
 
-  /* 100 причин с поиском */
-  const reasonTexts = [
-    'За твой взгляд, который сразу успокаивает.',
-    'За умение смеяться так, что хочется улыбаться рядом.',
-    'За характер, стиль и настоящую искренность.',
-    'За моменты, когда даже тишина рядом комфортная.'
+  /* 100 причин и воспоминаний */
+  const memories = [
+    'Тот самый взгляд, когда ты делаешь вид, что не злишься, но уже улыбаешься.',
+    'Ночные поездки и разговоры ни о чём, после которых не хочется расходиться.',
+    'Твой смех, который слышно раньше, чем ты успеваешь договорить шутку.',
+    'Моменты, когда рядом просто спокойно — без лишних слов и масок.',
+    'Как ты умеешь быть одновременно нежной и с характером.',
+    'Короткие сообщения, от которых сразу теплее.',
+    'Твоя привычка замечать детали, которые другие пропускают.',
+    'День, который хотелось бы поставить на повтор.'
   ];
   function renderReasons() {
     const q = (document.getElementById('reasonSearch').value || '').trim().toLowerCase();
     const el = document.getElementById('reasonsList');
-    const items = Array.from({ length: 100 }, (_, i) => {
-      const text = reasonTexts[i % reasonTexts.length];
-      return { num: i + 1, text };
-    }).filter(r => !q || r.text.toLowerCase().includes(q) || String(r.num).includes(q));
+    const items = Array.from({ length: 100 }, (_, i) => ({
+      num: i + 1,
+      tag: i % 3 === 0 ? 'воспоминание' : 'причина',
+      text: memories[i % memories.length]
+    })).filter(r => !q || r.text.toLowerCase().includes(q) || r.tag.includes(q) || String(r.num).includes(q));
     el.innerHTML = items.map(r =>
-      `<div class="reason"><strong>#${r.num}</strong> — ${r.text}</div>`
+      `<div class="reason"><span class="muted" style="font-size:11px;">#${r.num} • ${r.tag}</span><div style="margin-top:3px;">${r.text}</div></div>`
     ).join('') || '<div class="muted">Ничего не найдено</div>';
   }
+  function pickRandomReason() {
+    const idx = Math.floor(Math.random() * 100);
+    showToast(`#${idx + 1}: ${memories[idx % memories.length]}`);
+  }
 
-  /* 3D ASCII-роза из "Для Кати.html" в нежно-голубой гамме */
+  /* 3D ASCII-роза в нежно-голубой гамме */
   const roseCanvas = document.getElementById('roseCanvas');
   const roseCtx = roseCanvas.getContext('2d');
   const phrase = 'Катя, ты самая прекрасная • люблю тебя • ';
@@ -783,10 +1027,8 @@
   renderAdvent();
   renderAlbums();
   renderReasons();
+  syncPetUI();
   syncAudioUI();
 </script>
 </body>
 </html>
-
-
-
