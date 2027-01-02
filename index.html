@@ -25,7 +25,7 @@
     --accent-2: #0369a1;
     --border: rgba(2, 132, 199, 0.2);
   }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0; min-height: 100%;
     background: radial-gradient(circle at 20% 0%, rgba(56,189,248,0.22), transparent 50%), var(--bg);
@@ -298,23 +298,23 @@
   }
 
   function renderAlbums() {
-    const openEl = document.getElementById('openAlbum');
-    const secEl = document.getElementById('secretAlbum');
-    openEl.innerHTML = '';
-    secEl.innerHTML = '';
-    for (let i = 1; i <= 6; i++) {
-      const d = document.createElement('div');
-      d.className = 'photo-box';
-      d.innerHTML = `<img src="photos/${i}.jpg" alt="" onerror="this.style.opacity='.25'">`;
-      openEl.appendChild(d);
-    }
-    for (let i = 1; i <= 4; i++) {
-      const d = document.createElement('div');
-      d.className = 'photo-box';
-      d.innerHTML = `<img src="photos/secret_${i}.jpg" alt="" onerror="this.style.opacity='.25'">`;
-      secEl.appendChild(d);
-    }
+  const openEl = document.getElementById('openAlbum');
+  const secEl = document.getElementById('secretAlbum');
+  openEl.innerHTML = '';
+  secEl.innerHTML = '';
+  for (let i = 1; i <= 6; i++) {
+    const d = document.createElement('div');
+    d.className = 'photo-box';
+    d.innerHTML = `<img src="photos/${i}.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.opacity='.25'">`;
+    openEl.appendChild(d);
   }
+  for (let i = 1; i <= 4; i++) {
+    const d = document.createElement('div');
+    d.className = 'photo-box';
+    d.innerHTML = `<img src="photos/secret_${i}.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.opacity='.25'">`;
+    secEl.appendChild(d);
+  }
+}
 
   function unlockSecret() {
     if (document.getElementById('pinInput').value.trim() === '3011') {
